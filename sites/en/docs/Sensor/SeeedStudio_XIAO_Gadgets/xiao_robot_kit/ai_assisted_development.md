@@ -54,7 +54,7 @@ Three examples, easiest first. The first two are the same three moves: you descr
 
 - **[Example 1: Your Network, Then a Button](#example-1)** — two lines of config and one button. About ten minutes.
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
-- **[Example 3: More AI in the Loop](#example-3)** — one Bluetooth command set and one Markdown skill, so the assistant on your phone drives the car and its own camera gimbal together.
+- **[Example 3: More AI in the Loop](#example-3)** — flash a Bluetooth firmware, import one skill file, and the assistant on your phone drives the car and its own camera gimbal together. No prompt to paste.
 
 All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
 
@@ -208,89 +208,82 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 ## 3. More AI in the Loop {#example-3}
 
-Examples 1 and 2 run an agent on your computer. Example 3 runs one on your phone: you say it in a sentence, and the assistant turns that sentence into Bluetooth frames and sends them to the car.
+Examples 1 and 2 put an agent on your computer. Example 3 puts one on your phone: the car listens on Bluetooth, and the assistant does the thinking — including the camera gimbal on the phone itself.
 
-The firmware is already written — `examples/xiao_robot_kit_ble_control` in the same repository. What you add is a **skill**: one Markdown file that tells the phone's assistant which commands exist and when to send them. That file is the whole interface.
+The firmware and the skill are both written already. What you do here is flash, package and import.
 
-### Flash the BLE Firmware
+### What You Need
 
-ESP-IDF this time, not the Arduino IDE:
+- The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit)
+- **ESP-IDF v6.0.2** — this one is not the Arduino IDE
+- A phone with the **YOYO** assistant and a developer account on Honor's platform
+
+### Step 1: Flash the Firmware
 
 ```bash
-cd examples/xiao_robot_kit_ble_control
+cd examples/xiao_robot_kit_ble_skill
 idf.py set-target esp32s3
-idf.py build
 idf.py -p <serial-port> flash monitor
 ```
 
-`run.bat` does the build and the flash on Windows. Keep the monitor open: it prints the name the board advertises and every frame that arrives.
+On Windows `run.bat COM5` builds, flashes and opens the monitor in one go.
 
-:::note
-The board announces itself as `XIAO-Robot-Kit-` plus the last two bytes of its Bluetooth address, so a batch flashed from one binary never collides. `btname set XIAO-Robot-Kit-01` renames one for good — the name lives in NVS, not in the binary.
-:::
+### Step 2: Read the Name Off the Board
 
-### The Protocol the Phone Speaks
-
-Two UUIDs, the same on every kit:
-
-| Item | Value |
-| --- | --- |
-| Service | `a2f39c10-7e4b-4d21-8a61-0f3bc9d15001` |
-| Command and status | `a2f39c11-7e4b-4d21-8a61-0f3bc9d15001` |
-
-Frames are plain text, `utf-8`, written without response:
+Every board flashed from this one image announces itself as `XIAO-Robot-Kit-` plus the last two bytes of its Bluetooth address, so a batch never collides. The monitor prints it:
 
 ```text
-M|20|20|$      forward
-M|-20|-20|$    backward
-M|-20|20|$     left
-M|20|-20|$     right
-M|0|0|$        stop
+BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
 ```
 
-`-100..100` per wheel. A good frame comes back as `OK|M|left|right|$`, a bad one as `ERR|...|$`. The same command set runs over USB, so the monitor and the phone cannot disagree about what a command means.
+Write that name on the body, or give the car a nicer number and label it the same way:
 
-### The Skill Is One Markdown File
+```text
+btname set XIAO-Robot-Kit-01
+```
 
-`yoyo_skill/honor-robotphone-base/SKILL.md`. Four parts carry the work:
-
-- **Frontmatter** — `name`, a `description` the assistant matches your sentence against, and `allowed-tools`: the Bluetooth send tool plus the gimbal and music tools.
-- **The device name** — the skill never scans. The first time it needs the car it asks for the last four characters of the label, then keeps that name for the rest of the conversation.
-- **A command table** — one row per intent, one command per row. This is where *dance* becomes `dance_new_believer`.
-- **The rules that keep two machines in step** — the part that took the tuning, and the part worth copying.
-
-### Import It
+### Step 3: Package the Skill
 
 ```bash
-cd yoyo_skill/honor-robotphone-base
+cd skill/honor-robotphone-base
 zip -j ../honor-robotphone-base-skill.zip SKILL.md
 ```
 
-1. On Honor's developer platform, open **Management Center → Ecosystem Services → Agent Services → My Skills**. Create a skill, choose **Import**, upload the ZIP.
-2. Type the tool list into the skill's own **allowtools** field: `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The frontmatter alone is not enough — without this field the skill fails to load on the phone.
-3. Publish it privately, sign in to the assistant on the phone with the same account, and install it from the skill store.
+### Step 4: Import It
 
-### Try It
+1. On Honor's developer platform, open **Management Center → Ecosystem Services → Agent Services → My Skills**. Create a skill and choose **Import Skill**; upload the ZIP.
+2. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
+3. Publish it privately, sign in to the assistant with the same account, and install it from **Skill Store → My Skills → Private Skills**.
 
-Wheels off the ground the first time. Say it in your own words — the skill matches intent, not exact phrasing:
+### Step 5: Talk to It
+
+The first request asks for the last four characters of the name (`3C7A`) and keeps them. After that, plain sentences — the assistant matches intent, not exact wording:
 
 ```text
-Drive forward at 50 for two seconds
+Go forward for two seconds
 Left wheel 20, right wheel 80, for two seconds
 Say hello
 Dance
 Stop
 ```
 
+Wheels off the ground for the first one. The skill file itself is written against Chinese phrasing, and its own test list is in `skill/README.md` — fall back to those sentences when an English one is not picked up.
+
+### What It Can Do
+
+- Drive: speed in `-100..100` per wheel, with or without a duration
+- Arms: wave, handshake, both arms open, raised or closed
+- Greeting and the three emotions: the car moves, and the phone's gimbal nods, looks up or turns at the same time
+- Reverse park and dance: the same, plus a local track on the phone
+- Stop: stops the motors, the gimbal and the music together
+
 ### Where It Breaks
 
-Three limits worth knowing before you write your own skill:
+- **The assistant lives about ten seconds per turn.** A long move has to go out in one turn and end by itself; a "stop it later" step never runs.
+- **The gimbal takes no duration and no count.** Short moves get one gesture; long ones are described in beats.
+- **Nothing times out.** An untimed speed keeps running until you say stop or the Bluetooth link drops.
 
-- **The assistant lives about ten seconds per turn.** Anything long — a dance, a reversal with music — has to go out in one turn and finish by itself. A "stop it in thirty seconds" step never runs.
-- **The gimbal takes no duration and no count.** Give short moves one atomic gesture; describe long trajectories in beats, not seconds.
-- **Nothing times out.** `speed` keeps running until you say stop or the link drops. There is no auto-stop timer, so test with room around the car.
-
-The skill's own README, `yoyo_skill/README.md`, has the full import flow, the preset list and the timings each Bluetooth command actually takes.
+If you would rather send the frames yourself, the two UUIDs and the `M|left|right|$` format are in the example's own README.
 
 ## FAQs
 
