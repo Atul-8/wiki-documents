@@ -139,7 +139,7 @@ What you get may look different — the button lands wherever your agent decided
 
 Example 1 changed two lines and added a button. Now for something bigger: a car that drives a path you draw.
 
-The routine is the same — you describe it, the agent builds it and flashes it — but the project no longer fits in one diff, so the prompt also makes the agent prove the work with black-box tests before it hands you a URL.
+You describe it, the agent builds it and flashes it, then tests its own work before handing it over — which is why the prompt below is a little longer. You can also skip writing it: talk the idea through with the agent and let it write its own prompt and run it.
 
 ### What the Project Should Have
 
