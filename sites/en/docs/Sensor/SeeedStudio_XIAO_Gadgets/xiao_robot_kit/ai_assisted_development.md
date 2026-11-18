@@ -1,5 +1,5 @@
 ---
-description: Type a sentence and let a coding agent edit, flash and test the firmware. One prompt puts your own Wi-Fi network into the example, then adds a page button that prints hello world.
+description: Type a sentence and let a coding agent edit, flash and test the firmware. Two prompts — set your own Wi-Fi network and add a hello-world button, then hand over a brief and get a path-drawing remote that drives the car segment by segment.
 title: AI-Assisted Development
 keywords:
   - xiao robot kit
@@ -50,22 +50,24 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 
 An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or any other AI coding agent. It reads the project folder, runs the compiler and the uploader, and keeps the serial port open. You decide what should change; it types it, flashes it and tells you what came back.
 
-One prompt below does two jobs, in this order: it puts your own Wi-Fi network into the example and flashes the board until the car answers on your network, then it adds a button that prints hello world. The first job is two strings in one header file — a change you could make by hand in a minute — so it rides along with the second one instead of taking a section of its own, and the agent reports the network address and the button test in the same conversation.
+The **first** example below does two jobs in one prompt: it puts your own Wi-Fi network into the example and flashes the board until the car answers on your network, then it adds a button that prints hello world. The first job is two strings in one header file — a change you could make by hand in a minute — so it rides along with the second one instead of taking a section of its own, and the agent reports the network address and the button test in the same conversation.
+
+The **second** example is a project rather than an edit: a page where you draw a path, and the car drives it. That brief asks for a page, a protocol, a closed loop and a test pass, so it is written the way you would hand work to an engineer.
 
 ## What You Need
 
 - A **XIAO Robot Kit** with a charged battery on the **battery connector** — the motors pull more than a USB port can give
 - The **esp32 core 3.x** in the Arduino IDE — [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) walks through it. If it is missing, just say so: the agent sets it up for you, and asks before installing anything
-- The example code: [XIAO-Robot-Kit](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — you do not have to clone it yourself; the prompt below asks the agent to check for the repository and clone it when it is missing
+- The example code: [XIAO-Robot-Kit](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — you do not have to clone it yourself; both prompts below ask the agent to check for the repository and clone it when it is missing
 - One AI coding tool, installed and signed in with your own account — **Claude Code** or **Codex**, terminal agents, or **Cursor**, an editor with a chat panel next to the files
 
 Install whichever one you pick from the vendor's own page — everything below starts once it is running. Start it in any folder you can write to, not necessarily the repository. Say `test` first: an answer means the tool is running.
 
 :::tip
-The task below lets the agent flash the board and read its serial port twice — once for the network, once for the button. To upload by hand instead, follow the Arduino IDE steps in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/).
+Both examples below let the agent flash the board and read its serial port. To upload by hand instead, follow the Arduino IDE steps in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/).
 :::
 
-## The Task: Your Network, Then a Button {#task}
+## 1. Your Network, Then a Button {#example-1}
 
 ### The Prompt
 
@@ -125,6 +127,96 @@ Press the new button yourself and `hello world` shows up in the serial monitor. 
 :::note
 What you get may look different — the button lands wherever your agent decided to put it, so treat this as one possible result. What has to be true is the message: press the button, `hello world` shows up in the serial monitor.
 :::
+
+## 2. A Path-Drawing Remote {#example-2}
+
+You have seen the shape of it: you describe the change, the agent types it, flashes it and reads the log back. That is a taste. The next one is worth calling a project — a page where you draw the path with a mouse or a finger, and the car drives it segment by segment.
+
+Two things to change before you paste. The **serial port**: the brief below carries a port number, and a wrong one fails silently, so also tell the agent the port you actually see in the Arduino IDE. And the **network name and password**: they go into the agent's own config header, and they must not be committed — ask it to keep them out of git.
+
+### The Prompt
+
+```text
+First locate the repo: run git remote -v and check for github.com/Seeed-Projects/XIAO-Robot-Kit.
+If that remote is not there, clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git
+and do everything below inside it. Inside the repo use relative paths only — no absolute paths.
+
+You are a senior embedded firmware + web engineer and an autonomous lead. Own the whole
+feature end to end — do not ask for step-by-step details.
+
+Task. Build a "path-drawing remote" web page for the XIAO Robot Kit (ESP32-S3, Arduino):
+- Draw a path on a canvas (mouse + touch); scale in cm with a grid ruler, so changing the
+  scale changes the real distance.
+- The page turns the path into motion commands and drives the car segment by segment over
+  WebSocket.
+- Controls: zero/calibrate, start/run, e-stop, clear, plus live progress (done and remaining
+  cm, current segment).
+- A built-in log window that mirrors the firmware serial output and the protocol events, so
+  I can send you "log + symptom" for a round-two iteration.
+
+Reference and hardware reuse. examples/xiao_robot_kit_web_remote — reuse its hardware layer
+(pins, motors, encoders, IMU) and its drive / encoder-odometry / heading-hold code directly.
+Build in a new standalone folder; do not modify the example's original files. The page must
+also keep the example's original remote control working — direction keys or joystick,
+e-stop, calibrate.
+
+Environment. Board is suspended for debug — no real motion — so verify through logs and
+protocol acknowledgements, not movement. Serial port COM59, which may well be wrong: print
+`arduino-cli board list` and use the port that is really there. The car joins the same Wi-Fi
+as this PC: SSID MyHome-2.4G, password 12345678, kept in your own config header and never
+committed.
+
+Hard requirements. UI in cm, firmware in mm and degrees. Waypoint execution = turn angle,
+then a straight segment. Implement a closed-loop "drive N mm" on encoder odometry. Confirm
+each segment before sending the next one. Stop automatically on link loss or timeout.
+
+Deliverable. Flash the final firmware to the board yourself. Then give me (1) the URL or IP
+address the page is served at, taken from the serial log after the device joins Wi-Fi, and
+(2) a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop —
+so I can use it straight away. Mark clearly anything that is not hardware-verified.
+
+How to work. Read the requirements, write a full spec (architecture, protocol, units, task
+split), dispatch sub-agents per sub-task (firmware closed-loop drive, canvas, scale,
+send-down state machine, integration), and have each sub-task leave evidence: the real
+commands and their output. Create your own test agent and run black-box tests — drawing,
+scaling, send-down, e-stop, link loss — and release only after they pass. Then flash the
+firmware yourself and report the URL, the device IP and the usage guide.
+```
+
+Swap the port, the network name and the password for your own before you paste. The `COM59` in the brief is a placeholder, and the agent is told not to trust it: it prints the ports that are really attached and takes the one the board sits on.
+
+### What the Agent Builds
+
+Four pieces, each one a sub-task it can verify on its own:
+
+- **The page** — a canvas with a grid ruler running in centimetres, touch and mouse both drawing. The scale is the contract here: two grid squares mean two centimetres of carpet, not two pixels.
+- **The conversion** — the drawn path becomes waypoints, and each waypoint becomes a turn plus a straight run. The page speaks centimetres; the firmware speaks millimetres and degrees, and the handover happens once.
+- **The drive** — a closed-loop `drive N mm` on encoder odometry with heading hold, reused from the example rather than written from scratch, in a new folder so the original example still builds.
+- **The handshake** — one segment at a time, confirmed before the next, with an e-stop and a link-loss timeout that stops the motors on their own.
+
+All of it is built in a new folder beside the example, and the example's own remote control — direction keys, calibrate, e-stop — keeps working, so the manual page from [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/) is still the fallback.
+
+### What It Looks Like
+
+Open the address the agent reports, draw a path with your finger or the mouse, set the ruler so a square matches a real centimetre, calibrate, then run. The car turns, runs the straight, and the progress row counts the centimetres as it goes.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
+
+:::note
+This recording is one run of one generation of the brief above — your agent may lay the page out differently, name the buttons differently or pick another path. Treat it as a reference for what the feature looks like, not as a specification, and expect the details to differ.
+:::
+
+### When Something Is Off
+
+It will not be perfect on the first pass. Resist the urge to debug it by hand: the log window is there for exactly this. Copy its contents into the chat, describe the symptom in plain words, and let the agent read both.
+
+```text
+Run finished but the car stops about 3 cm short of every corner, and the progress bar
+jumps at each waypoint. Log below.
+<paste of the log window>
+```
+
+That is the loop the brief is built around: the agent wrote the tests, so it can read its own log, find the cause and patch itself. Symptoms worth phrasing plainly: it turns too far on each corner, it keeps driving after e-stop, it stops after the first segment, the ruler scale does not change the distance.
 
 ## FAQs
 
