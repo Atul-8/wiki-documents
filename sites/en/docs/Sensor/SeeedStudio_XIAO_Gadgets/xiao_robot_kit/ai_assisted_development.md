@@ -50,11 +50,11 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 
 ## Overview
 
-Three examples, easiest first. The first two are the same three moves: you describe the change, the agent types it and flashes the board, and you read the log it reports back. The third is not a prompt at all — it is a file you import.
+Three examples, easiest first. The first two are the same three moves: you describe the change, the agent types it and flashes the board, and you read the log it reports back. The third turns it around: the project is already written, and the AI only has to drive it.
 
 - **[Example 1: Your Network, Then a Button](#example-1)** — two lines of config and one button. About ten minutes.
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
-- **[Example 3: The Same Trick, Another Device](#example-3)** — the same car, a phone instead of a computer: one short prompt flashes a Bluetooth firmware, reads the name the board gave itself and makes the phone skill work in two languages. Swap the host, keep the contract.
+- **[Example 3: Driving What the AI Built](#example-3)** — no new project: the firmware stays as it is, and a phone assistant sends the sentences. The prompt only flashes it, widens the skill and packages it for import.
 
 All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
 
@@ -206,9 +206,9 @@ Expect bugs on the first pass. LLMs rarely get a complex project right in one go
 
 The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
 
-## 3. The Same Trick, Another Device {#example-3}
+## 3. Driving What the AI Built {#example-3}
 
-Examples 1 and 2 ran on your computer: the agent edited files, built them and flashed them. This one runs on a phone. The firmware is already on the car, so the assistant only has to send sentences over Bluetooth.
+Examples 1 and 2 were about building a project: you describe what you want, the agent writes the code, and you end up with firmware on the car. This one is about using that project. Nothing is compiled here — the firmware is already flashed, and an assistant sends sentences over Bluetooth. One AI drives what another AI wrote.
 
 The walkthrough uses the Honor Robot Phone, because the skill file and the Bluetooth capability in this example are written for it. Treat it as one instance of the pattern rather than a phone tutorial: the car keeps a command set, a text file describes that command set, and some host sends the sentences. With another phone, another assistant or a desktop script, the firmware side stays exactly as it is — only the description file has to be written for that host.
 
