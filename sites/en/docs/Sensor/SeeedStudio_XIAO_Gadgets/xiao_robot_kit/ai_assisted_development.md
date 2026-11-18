@@ -139,18 +139,18 @@ What you get may look different — the button lands wherever your agent decided
 
 Example 1 kept you inside the change: two lines in a header file, one handler, and a serial line you could read yourself.
 
-Example 2 does not fit in your head the same way. It is a page you draw on and a car that follows what you drew — a canvas, a WebSocket protocol, a closed loop for every segment, and tests. You cannot eyeball that from a diff. So the brief below does not ask for a change; it hands over the whole feature, names the four things it has to contain, and asks for the work to be proven by black-box tests before you get a URL.
+Example 2 does not fit in your head the same way. It is a page you draw on and a car that follows what you drew — a canvas, a WebSocket protocol, a closed loop for every segment, and tests. You cannot eyeball that from a diff. So the prompt below does not ask for a change; it hands over the whole feature, names the four things it has to contain, and asks for the work to be proven by black-box tests before you get a URL.
 
 ### What the Project Should Have
 
-Read the brief as a list of four things, and check them off when the work comes back.
+Read the prompt as a list of four things, and check them off when the work comes back.
 
 1. **A canvas you draw a path on** — with a mouse or a finger, a grid ruler in centimetres, and a scale that means something: change it and the car covers a different real distance.
 2. **A debug interface** — a log window that mirrors the firmware serial output and the protocol events, so a bad run leaves evidence you can copy out and send back.
 3. **The control buttons** — zero/calibrate, start/run, e-stop, clear, plus live progress: centimetres done, centimetres left, current segment. The original remote control has to keep working as well: direction keys or joystick, e-stop, calibrate.
 4. **Acceptance criteria, fixed before the code** — the page turns the path into motion commands and drives the car segment by segment over WebSocket; the UI speaks centimetres while the firmware speaks millimetres and degrees; a waypoint is a turn plus a straight segment; "drive N mm" closes the loop on encoder odometry; each segment is confirmed before the next one is sent; link loss or a timeout stops the car.
 
-The last one is the point of the brief. The agent has to prove those criteria with black-box tests of its own — drawing, scaling, send-down, e-stop, link loss — and release only after they pass.
+The last one is the point of the prompt. The agent has to prove those criteria with black-box tests of its own — drawing, scaling, send-down, e-stop, link loss — and release only after they pass.
 
 Underneath, the firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is.
 
@@ -161,17 +161,17 @@ The same page in a desktop browser: the drawn path and its length in centimetres
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
 
 :::note
-Both are one run of one attempt at the brief below — a still of the page in a desktop browser, and a recording of the run. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Read them as what the feature looks like, not as a specification.
+Both are one run of one attempt at the prompt below — a still of the page in a desktop browser, and a recording of the run. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Read them as what the feature looks like, not as a specification.
 :::
 
 ### Before You Paste
 
-The brief carries `COM59` and `HelloWorld`, the port and the network of the machine it was written on. Change both before you paste:
+The prompt carries `COM59` and `HelloWorld`, the port and the network of the machine it was written on. Change both before you paste:
 
 - The **serial port**. A wrong port fails quietly, so also tell the agent the port you see in the Arduino IDE.
 - The **Wi-Fi name and password**. They go into the agent's own config header, and they must stay out of git.
 
-### The Brief
+### The Prompt
 
 ```text
 First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
@@ -216,15 +216,15 @@ timeout.
 
 ### What You Get Back
 
-The brief declares the board suspended for debug, so the agent cannot show you motion. It verifies through logs and protocol acknowledgements instead, and has to mark whatever it could not test on hardware.
+The prompt declares the board suspended for debug, so the agent cannot show you motion. It verifies through logs and protocol acknowledgements instead, and has to mark whatever it could not test on hardware.
 
-What it owes you, per the brief: the URL or IP the page is served at, read from the serial log after the board joins Wi-Fi, and a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop.
+What it owes you, per the prompt: the URL or IP the page is served at, read from the serial log after the board joins Wi-Fi, and a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop.
 
-Before any of that, the brief asks it to leave real commands and their output behind each sub-task, and to run its own black-box tests — drawing, scaling, send-down, e-stop, link loss — releasing only after those pass. If a URL arrives without that evidence, ask for it.
+Before any of that, the prompt asks it to leave real commands and their output behind each sub-task, and to run its own black-box tests — drawing, scaling, send-down, e-stop, link loss — releasing only after those pass. If a URL arrives without that evidence, ask for it.
 
 ### If It Misbehaves
 
-A project this size comes back with small bugs; the brief assumes a second round, and the log window is what that round runs on.
+A project this size comes back with small bugs; the prompt assumes a second round, and the log window is what that round runs on.
 
 Do not debug it by hand. Copy the log window into the chat and say what you saw in your own words:
 
@@ -233,7 +233,7 @@ Do not debug it by hand. Copy the log window into the chat and say what you saw 
 <the contents of the log window, pasted>
 ```
 
-The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the brief are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
+The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
 
 ## FAQs
 
