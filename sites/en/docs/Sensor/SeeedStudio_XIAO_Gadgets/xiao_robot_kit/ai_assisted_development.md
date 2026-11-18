@@ -150,8 +150,6 @@ Four things to look for, and one of them decides whether the work is finished.
 3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
 4. **Acceptance criteria** — what counts as done, fixed before any code is written.
 
-The fourth is the point: the prompt makes the agent prove those criteria with black-box tests of its own, and release only after they pass. Underneath, it reuses the example's hardware and drive code in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is.
-
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
 The same page in a desktop browser: the drawn path and its length in centimetres on the left, the controls and the live counters on the right, the log window along the bottom with every `[tx]` / `[rx]` pair.
