@@ -143,8 +143,6 @@ You describe it, the agent builds it and flashes it, then tests its own work bef
 
 ### What the Project Should Have
 
-Four things to look for, and one of them decides whether the work is finished.
-
 1. **A canvas** — draw with a mouse or a finger, measure in centimetres, and the scale has to mean something.
 2. **A debug view** — a log window carrying the firmware serial output and the protocol events.
 3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
