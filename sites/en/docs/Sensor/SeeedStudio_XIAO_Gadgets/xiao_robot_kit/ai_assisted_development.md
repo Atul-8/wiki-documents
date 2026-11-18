@@ -148,7 +148,9 @@ You describe it, the agent builds it and flashes it, then tests its own work bef
 3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
 4. **Acceptance criteria** — what counts as done, fixed before any code is written.
 
-The pictures below are for illustration — what you actually get will differ with your prompt and with the AI you use.
+The picture below is for illustration — what you actually get will differ with your prompt and with the AI you use.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
 ### The Prompt
 
@@ -195,17 +197,11 @@ an encoder-odometry closed-loop "drive N mm"; confirm each segment before sendin
 timeout.
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
-
 ### What You Get Back
 
-The prompt declares the board suspended for debug, so the agent cannot show you motion. It verifies through logs and protocol acknowledgements instead, and has to mark whatever it could not test on hardware.
+Take the usage guide it hands back, open the page and start playing.
 
-What it owes you, per the prompt: the URL or IP the page is served at, read from the serial log after the board joins Wi-Fi, and a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop.
-
-Before any of that, the prompt asks it to leave real commands and their output behind each sub-task, and to run its own black-box tests — drawing, scaling, send-down, e-stop, link loss — releasing only after those pass. If a URL arrives without that evidence, ask for it.
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
 
 ### If It Misbehaves
 
