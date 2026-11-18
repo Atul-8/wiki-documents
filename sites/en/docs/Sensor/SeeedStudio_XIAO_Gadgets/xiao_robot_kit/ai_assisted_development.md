@@ -150,10 +150,14 @@ Example 2 does not fit in your head the same way. It is a page you draw on and a
 
 Two constraints ride along with those four. The firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is. And the original remote control has to keep working: direction keys or joystick, e-stop, calibrate.
 
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
+
+The same page in a desktop browser: the drawn path and its length in centimetres on the left, the controls and the live counters on the right, the log window along the bottom with every `[tx]` / `[rx]` pair.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
 
 :::note
-This is one run of one attempt at the brief below. Another agent, or the same agent on another day, will lay the page out and name the buttons differently, so read it as what the feature looks like, not as a specification.
+Both are one run of one attempt at the brief below — a still of the page in a desktop browser, and a recording of the run. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Read them as what the feature looks like, not as a specification.
 :::
 
 ### Before You Paste
