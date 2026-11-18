@@ -148,6 +148,8 @@ You describe it, the agent builds it and flashes it, then tests its own work bef
 3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
 4. **Acceptance criteria** — what counts as done, fixed before any code is written.
 
+The pictures below are for illustration — what you actually get will differ with your prompt and with the AI you use.
+
 ### The Prompt
 
 The prompt carries `COM59` and `HelloWorld` — the port and the network of the machine it was written on. Change both before you paste, and keep the password out of git.
@@ -192,8 +194,6 @@ the final firmware yourself** → then **report the URL and device IP** along wi
 an encoder-odometry closed-loop "drive N mm"; confirm each segment before sending the next; auto-stop on link loss /
 timeout.
 ```
-
-The pictures below are for illustration — what you actually get will differ with your prompt and with the AI you use.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
