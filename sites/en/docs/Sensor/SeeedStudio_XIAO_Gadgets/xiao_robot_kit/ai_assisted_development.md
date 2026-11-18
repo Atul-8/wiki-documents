@@ -137,18 +137,23 @@ What you get may look different — the button lands wherever your agent decided
 
 ## 2. A Path-Drawing Remote {#example-2}
 
-Example 1 was one edit. Example 2 is one project: a page where you draw a path, and the car drives it segment by segment. The agent writes the page, the firmware and its own tests.
+Example 1 kept you inside the change: two lines in a header file, one handler, and a serial line you could read yourself.
 
-### What You Get
+Example 2 does not fit in your head the same way. It is a page you draw on and a car that follows what you drew — a canvas, a WebSocket protocol, a closed loop for every segment, and tests. You cannot eyeball that from a diff. So the brief below does not ask for a change; it hands over the whole feature, names the four things it has to contain, and asks for the work to be proven by black-box tests before you get a URL.
 
-Open the page in a browser on the same Wi-Fi as the car. Draw a path on a canvas with a mouse or a finger, set the ruler so a grid square is one real centimetre, calibrate, then run.
+### What the Brief Asks For
+
+- **A canvas** you draw on with a mouse or a finger, with a grid ruler in centimetres. Changing the scale changes the real distance the car covers.
+- **The conversion** — the page turns your path into motion commands and drives the car segment by segment over WebSocket.
+- **The controls** — zero/calibrate, start/run, e-stop, clear, and live progress: centimetres done, centimetres left, current segment.
+- **A log window** that mirrors the firmware serial output and the protocol events, which is what makes a second round possible at all.
+
+Two constraints ride along with those four. The firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is. And the original remote control has to keep working: direction keys or joystick, e-stop, calibrate.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
 
-The page ships its own controls: zero or calibrate, start, e-stop and clear, plus live progress in centimetres. It also keeps a log window that mirrors the firmware serial output, so you can copy a run out of it.
-
 :::note
-This recording is one run of one attempt at the prompt below. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Treat it as a reference for what the feature looks like, not as a specification.
+This is one run of one attempt at the brief below. Another agent, or the same agent on another day, will lay the page out and name the buttons differently, so read it as what the feature looks like, not as a specification.
 :::
 
 ### Before You Paste
@@ -201,24 +206,26 @@ an encoder-odometry closed-loop "drive N mm"; confirm each segment before sendin
 timeout.
 ```
 
-### What the Agent Reports
+### What You Get Back
 
-The agent works in stages and reports between them: a spec first, then the firmware, the page and the tests, with the commands it ran. The last message is the one you want — the address the board printed after joining your network, and how to use the page.
+The brief declares the board suspended for debug, so the agent cannot show you motion. It verifies through logs and protocol acknowledgements instead, and has to mark whatever it could not test on hardware.
 
-The address is the same kind you saw in Example 1: one board on one network, so yours will differ.
+What it owes you, per the brief: the URL or IP the page is served at, read from the serial log after the board joins Wi-Fi, and a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop.
 
-### If Something Misbehaves
+Before any of that, the brief asks it to leave real commands and their output behind each sub-task, and to run its own black-box tests — drawing, scaling, send-down, e-stop, link loss — releasing only after those pass. If a URL arrives without that evidence, ask for it.
 
-It will not be perfect on the first pass. Do not debug it by hand: the page keeps that log window for exactly this. Copy its contents into the chat, then describe what you saw in plain words.
+### If It Misbehaves
+
+A project this size comes back with small bugs; the brief assumes a second round, and the log window is what that round runs on.
+
+Do not debug it by hand. Copy the log window into the chat and say what you saw in your own words:
 
 ```text
-The run finishes but the car stops about 3 cm short of every corner, and the progress row
-jumps at each waypoint. Log below.
-
-<paste of the log window>
+<the symptom, in one sentence — for example: it turns too far on each corner>
+<the contents of the log window, pasted>
 ```
 
-The agent wrote the tests, so it can read its own log, find the cause and patch it. Short symptoms work best: it turns too far on each corner, it keeps driving after e-stop, it stops after the first segment, the ruler does not change the distance.
+The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the brief are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
 
 ## FAQs
 
