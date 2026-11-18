@@ -54,7 +54,7 @@ Three examples, easiest first. The first two are the same three moves: you descr
 
 - **[Example 1: Your Network, Then a Button](#example-1)** — two lines of config and one button. About ten minutes.
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
-- **[Example 3: More AI in the Loop](#example-3)** — flash a Bluetooth firmware, import one skill file, and the assistant on your phone drives the car and its own camera gimbal together. No prompt to paste.
+- **[Example 3: More AI in the Loop](#example-3)** — one short prompt flashes a Bluetooth firmware, reads the name the board gives itself and makes the phone skill work in two languages. Then you import it, and the assistant on your phone drives the car and its own gimbal.
 
 All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
 
@@ -210,54 +210,66 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 Examples 1 and 2 put an agent on your computer. Example 3 puts one on your phone: the car listens on Bluetooth, and the assistant does the thinking — including the camera gimbal on the phone itself.
 
-The firmware and the skill are both written already. What you do here is flash, package and import.
+The firmware and the skill are both written already, so this one is a shorter prompt. It flashes the board, reads the name the board gives itself, and makes the skill answer in two languages. You import the file it hands back.
 
-### What You Need
+### Before You Start
 
 - The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit)
-- **ESP-IDF v6.0.2** — this one is not the Arduino IDE
-- A phone with the **YOYO** assistant and a developer account on Honor's platform
+- **ESP-IDF v6.0.2** installed and exported — this one is not the Arduino IDE. If it is missing, the agent can install it, but it is a long download
+- The **COM port** your board shows up on
+- A phone with the **YOYO** assistant and a developer account on Honor's platform — for the last two steps, which only you can do
 
-### Step 1: Flash the Firmware
+### The Prompt
 
-```bash
-cd examples/xiao_robot_kit_ble_skill
-idf.py set-target esp32s3
-idf.py -p <serial-port> flash monitor
+The prompt carries `COM5`. Change it before you paste.
+
+```text
+First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
+is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
+Inside the repo use relative paths only — no absolute paths.
+
+**Task.** Bring up `examples/xiao_robot_kit_ble_skill` and hand me a phone skill I can import. It is an ESP-IDF
+project, not Arduino.
+
+1. **Flash it.** Build with ESP-IDF v6.0.2 and flash the board on `COM5`. Keep the serial monitor open until the
+   board prints its BLE device name, then tell me that name, its last four characters, and the firmware line above it.
+   If the build fails, fix it and say what you changed.
+2. **Make the skill bilingual.** `skill/honor-robotphone-base/SKILL.md` is written for Chinese input only. Keep every
+   Chinese sentence and add the English equivalent beside it, so the phone understands either language: the
+   `description` in the frontmatter, the question it asks for the device name, the intent-to-command tables, and the
+   timing rules. Do not change the UUIDs, the command strings, the durations, or the tool names — only add words.
+3. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md` and
+   tell me the absolute path of the ZIP.
+
+Leave the other examples alone. When you are done, report three things: the BLE name you read from the log, the
+files you edited inside `skill/`, and the path of the ZIP.
 ```
 
-On Windows `run.bat COM5` builds, flashes and opens the monitor in one go.
+### What Comes Back
 
-### Step 2: Read the Name Off the Board
+- **The BLE name** off the monitor log, and its last four characters — the ones the phone will ask you for once.
+- **The files it edited** inside `skill/`, with the Chinese and English lines side by side.
+- **The ZIP path**, ready to upload.
 
-Every board flashed from this one image announces itself as `XIAO-Robot-Kit-` plus the last two bytes of its Bluetooth address, so a batch never collides. The monitor prints it:
+Write the name on the body while you have the board in your hand:
 
 ```text
 BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
 ```
 
-Write that name on the body, or give the car a nicer number and label it the same way:
+That name comes from the last two bytes of the Bluetooth address, so a batch flashed from this one image never collides. `btname set XIAO-Robot-Kit-01` renames the car if you want a number on the label instead.
 
-```text
-btname set XIAO-Robot-Kit-01
-```
+### Import It
 
-### Step 3: Package the Skill
+The agent has no way into your Honor account, so these three are yours:
 
-```bash
-cd skill/honor-robotphone-base
-zip -j ../honor-robotphone-base-skill.zip SKILL.md
-```
-
-### Step 4: Import It
-
-1. On Honor's developer platform, open **Management Center → Ecosystem Services → Agent Services → My Skills**. Create a skill and choose **Import Skill**; upload the ZIP.
+1. Open **Management Center → Ecosystem Services → Agent Services → My Skills**, create a skill, choose **Import Skill**, upload the ZIP.
 2. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
 3. Publish it privately, sign in to the assistant with the same account, and install it from **Skill Store → My Skills → Private Skills**.
 
-### Step 5: Talk to It
+### Talk to It
 
-The first request asks for the last four characters of the name (`3C7A`) and keeps them. After that, plain sentences — the assistant matches intent, not exact wording:
+The first request asks for those last four characters and keeps them. After that, plain sentences in either language — the assistant matches intent, not exact wording:
 
 ```text
 Go forward for two seconds
@@ -267,23 +279,16 @@ Dance
 Stop
 ```
 
-Wheels off the ground for the first one. The skill file itself is written against Chinese phrasing, and its own test list is in `skill/README.md` — fall back to those sentences when an English one is not picked up.
-
-### What It Can Do
-
-- Drive: speed in `-100..100` per wheel, with or without a duration
-- Arms: wave, handshake, both arms open, raised or closed
-- Greeting and the three emotions: the car moves, and the phone's gimbal nods, looks up or turns at the same time
-- Reverse park and dance: the same, plus a local track on the phone
-- Stop: stops the motors, the gimbal and the music together
+Wheels off the ground for the first one.
 
 ### Where It Breaks
 
 - **The assistant lives about ten seconds per turn.** A long move has to go out in one turn and end by itself; a "stop it later" step never runs.
 - **The gimbal takes no duration and no count.** Short moves get one gesture; long ones are described in beats.
 - **Nothing times out.** An untimed speed keeps running until you say stop or the Bluetooth link drops.
+- **The bilingual half is a prompt, not a switch.** If the phone ignores one of your sentences, add that phrasing to the `description` and the intent table — that is the only place the matching happens.
 
-If you would rather send the frames yourself, the two UUIDs and the `M|left|right|$` format are in the example's own README.
+If you would rather send the frames yourself, the UUIDs and the `M|left|right|$` format are in the example's own README.
 
 ## FAQs
 
