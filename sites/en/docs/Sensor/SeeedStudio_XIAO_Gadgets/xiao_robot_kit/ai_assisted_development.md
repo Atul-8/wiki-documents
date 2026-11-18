@@ -205,13 +205,11 @@ Take the usage guide it hands back, open the page and start playing.
 
 ### If It Misbehaves
 
-A project this size comes back with small bugs; the prompt assumes a second round, and the log window is what that round runs on.
-
-Do not debug it by hand. Copy the log window into the chat and say what you saw in your own words:
+On a project this size an LLM will not hand you something perfect and bug-free in one pass — that is how they work. You keep the conversation going: say what is wrong, and for the harder ones paste in the recent log output.
 
 ```text
 <the symptom, in one sentence — for example: it turns too far on each corner>
-<the contents of the log window, pasted>
+<the recent log output, pasted>
 ```
 
 The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
