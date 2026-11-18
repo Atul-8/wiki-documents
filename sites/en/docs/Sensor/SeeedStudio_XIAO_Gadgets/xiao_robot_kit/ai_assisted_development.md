@@ -214,10 +214,11 @@ The firmware and the skill are both written already, so this one is a shorter pr
 
 ### Before You Start
 
-- The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit)
+- The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). It is the V1.0 firmware from the event package, with the skill folder beside it
 - **ESP-IDF v6.0.2** installed and exported — this one is not the Arduino IDE. If it is missing, the agent can install it, but it is a long download
 - The **COM port** your board shows up on
-- A phone with the **YOYO** assistant and a developer account on Honor's platform — for the last two steps, which only you can do
+- An account on the [Honor developer platform](https://developer.honor.com/), real-name verified as a personal or a company developer. The YOYO agent console stays locked until that is done, and only you can do it
+- The **Robot Phone** signed in to the same account
 
 ### The Prompt
 
@@ -259,13 +260,19 @@ BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
 
 That name comes from the last two bytes of the Bluetooth address, so a batch flashed from this one image never collides. `btname set XIAO-Robot-Kit-01` renames the car if you want a number on the label instead.
 
-### Import It
+### Put It on the Phone
 
-The agent has no way into your Honor account, so these three are yours:
+The agent has no way into your Honor account, so the last stretch is yours.
 
-1. Open **Management Center → Ecosystem Services → Agent Services → My Skills**, create a skill, choose **Import Skill**, upload the ZIP.
-2. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
-3. Publish it privately, sign in to the assistant with the same account, and install it from **Skill Store → My Skills → Private Skills**.
+1. Sign in and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements the first time; on a company account, check that it has the YOYO agent permission.
+2. **Create an agent** — name, avatar, short description, category. That agent is the container the skill lives in.
+3. Inside it, open **My Skills → Import Skill** and upload the ZIP. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
+4. **Debug in the chat panel on the right.** Type one sentence, watch which tool it calls and which frame goes out. One sentence must map to exactly one action — if it hedges, tighten the `description` and the intent table, not the firmware.
+5. **Publish → Private Release.** Private release is the path this kit is meant for: fast iteration, no public listing. Then install it on the phone from **Skill Store → My Skills → Private Skills**.
+
+:::note
+Menu names and the BLE capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
+:::
 
 ### Talk to It
 
@@ -288,6 +295,8 @@ Wheels off the ground for the first one.
 - **Nothing times out.** An untimed speed keeps running until you say stop or the Bluetooth link drops.
 - **The bilingual half is a prompt, not a switch.** If the phone ignores one of your sentences, add that phrasing to the `description` and the intent table — that is the only place the matching happens.
 
+The skill maps a sentence straight onto the firmware's own commands — `speed 50 50 2000`, `greeting`, `dance_new_believer` — so adding a sentence never means re-flashing the board. Nothing has to be pre-baked as a `FORWARD` or a `WAVE` keyword in the firmware.
+
 If you would rather send the frames yourself, the UUIDs and the `M|left|right|$` format are in the example's own README.
 
 ## FAQs
@@ -299,6 +308,10 @@ A: Arduino caches builds. Ask for `compile --clean`, then upload again.
 ### Q2: The agent says it flashed, but the page does not open
 
 A: Read the serial log from the flashing step and use the address printed there, not a remembered one. If no address appears, the board never joined the network — check the name and the password, then the 2.4 GHz note above.
+
+### Q3: The board never shows up as a COM port
+
+A: Put it back into the bootloader: hold **BOOT** on the XIAO, plug the USB-C cable in, release, then flash again.
 
 ## Tech Support & Product Discussion
 
