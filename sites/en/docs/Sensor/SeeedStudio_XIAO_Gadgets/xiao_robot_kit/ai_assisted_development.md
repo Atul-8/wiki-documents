@@ -150,24 +150,19 @@ Four things to look for, and one of them decides whether the work is finished.
 3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
 4. **Acceptance criteria** — what counts as done, fixed before any code is written.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
+On a desktop browser it looks like this, then the same page during a run:
 
-The same page in a desktop browser: the drawn path and its length in centimetres on the left, the controls and the live counters on the right, the log window along the bottom with every `[tx]` / `[rx]` pair.
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
 
 :::note
-Both are one run of one attempt at the prompt below — a still of the page in a desktop browser, and a recording of the run. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Read them as what the feature looks like, not as a specification.
+Both are one run of one attempt at the prompt below. Another agent, or the same agent on another day, will lay the page out and name the buttons differently. Read them as what the feature looks like, not as a specification.
 :::
 
-### Before You Paste
-
-The prompt carries `COM59` and `HelloWorld`, the port and the network of the machine it was written on. Change both before you paste:
-
-- The **serial port**. A wrong port fails quietly, so also tell the agent the port you see in the Arduino IDE.
-- The **Wi-Fi name and password**. They go into the agent's own config header, and they must stay out of git.
-
 ### The Prompt
+
+The prompt carries `COM59` and `HelloWorld` — the port and the network of the machine it was written on. Change both before you paste, and keep the password out of git.
 
 ```text
 First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
