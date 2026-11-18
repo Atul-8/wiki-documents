@@ -208,9 +208,9 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 ## 3. The Same Trick, Another Device {#example-3}
 
-Examples 1 and 2 gave the AI a computer: an editor, a compiler, a flasher. This one gives it a phone's Bluetooth instead. The car does not change — what changes is who holds the other end.
+Examples 1 and 2 ran on your computer: the agent edited files, built them and flashed them. This one runs on a phone. The firmware is already on the car, so the assistant only has to send sentences over Bluetooth.
 
-That is the point of this section. Nothing here is specific to Honor, or to a phone. Once the car answers on a channel and something describes that channel in words, any device with a model can drive it.
+The walkthrough uses the Honor Robot Phone, because the skill file and the Bluetooth capability in this example are written for it. Treat it as one instance of the pattern rather than a phone tutorial: the car keeps a command set, a text file describes that command set, and some host sends the sentences. With another phone, another assistant or a desktop script, the firmware side stays exactly as it is — only the description file has to be written for that host.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
