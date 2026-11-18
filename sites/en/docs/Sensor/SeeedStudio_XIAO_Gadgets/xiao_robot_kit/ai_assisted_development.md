@@ -137,9 +137,9 @@ What you get may look different — the button lands wherever your agent decided
 
 ## 2. A Path-Drawing Remote {#example-2}
 
-Example 1 kept you inside the change: two lines in a header file, one handler, and a serial line you could read yourself.
+Example 1 changed two lines and added a button. Now for something bigger: a car that drives a path you draw.
 
-Example 2 does not fit in your head the same way. It is a page you draw on and a car that follows what you drew — a canvas, a WebSocket protocol, a closed loop for every segment, and tests. You cannot eyeball that from a diff. So the prompt below does not ask for a change; it hands over the whole feature, names the four things it has to contain, and asks for the work to be proven by black-box tests before you get a URL.
+The routine is the same — you describe it, the agent builds it and flashes it — but the project no longer fits in one diff, so the prompt also makes the agent prove the work with black-box tests before it hands you a URL.
 
 ### What the Project Should Have
 
