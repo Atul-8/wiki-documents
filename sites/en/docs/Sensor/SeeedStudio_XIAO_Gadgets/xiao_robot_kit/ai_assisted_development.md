@@ -141,14 +141,18 @@ Example 1 kept you inside the change: two lines in a header file, one handler, a
 
 Example 2 does not fit in your head the same way. It is a page you draw on and a car that follows what you drew — a canvas, a WebSocket protocol, a closed loop for every segment, and tests. You cannot eyeball that from a diff. So the brief below does not ask for a change; it hands over the whole feature, names the four things it has to contain, and asks for the work to be proven by black-box tests before you get a URL.
 
-### What the Brief Asks For
+### What the Project Should Have
 
-- **A canvas** you draw on with a mouse or a finger, with a grid ruler in centimetres. Changing the scale changes the real distance the car covers.
-- **The conversion** — the page turns your path into motion commands and drives the car segment by segment over WebSocket.
-- **The controls** — zero/calibrate, start/run, e-stop, clear, and live progress: centimetres done, centimetres left, current segment.
-- **A log window** that mirrors the firmware serial output and the protocol events, which is what makes a second round possible at all.
+Read the brief as a list of four things, and check them off when the work comes back.
 
-Two constraints ride along with those four. The firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is. And the original remote control has to keep working: direction keys or joystick, e-stop, calibrate.
+1. **A canvas you draw a path on** — with a mouse or a finger, a grid ruler in centimetres, and a scale that means something: change it and the car covers a different real distance.
+2. **A debug interface** — a log window that mirrors the firmware serial output and the protocol events, so a bad run leaves evidence you can copy out and send back.
+3. **The control buttons** — zero/calibrate, start/run, e-stop, clear, plus live progress: centimetres done, centimetres left, current segment. The original remote control has to keep working as well: direction keys or joystick, e-stop, calibrate.
+4. **Acceptance criteria, fixed before the code** — the page turns the path into motion commands and drives the car segment by segment over WebSocket; the UI speaks centimetres while the firmware speaks millimetres and degrees; a waypoint is a turn plus a straight segment; "drive N mm" closes the loop on encoder odometry; each segment is confirmed before the next one is sent; link loss or a timeout stops the car.
+
+The last one is the point of the brief. The agent has to prove those criteria with black-box tests of its own — drawing, scaling, send-down, e-stop, link loss — and release only after they pass.
+
+Underneath, the firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
