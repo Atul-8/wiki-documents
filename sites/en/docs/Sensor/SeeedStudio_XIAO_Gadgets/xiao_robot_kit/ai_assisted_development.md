@@ -107,21 +107,16 @@ Swap the two values for your own network before you paste. The board joins only 
 
 ### What Comes Back
 
-Three things: the file and the lines it touched, a sentence on what changed, and the address the board printed once it joined.
-
-The two values sit at the top of `examples/xiao_robot_kit_web_remote/src/app/car_config.h`, in `WIFI_SSID` and `WIFI_PASS` — check that those are the lines it edited and nothing else.
-
-Whatever address comes back belongs to one board on one network. Your router hands out its own, so yours will be different, and it changes again when the car joins a different network.
-
-The log also carries a name, `xiaorobot.local`. That is mDNS: it survives a new IP and is shorter to type, so try it first, and fall back to the IP when your network does not pass the name through.
-
-Open the address the agent reported and hold a direction key to drive. The car answers before the button exists, so the network is already checked by the time step 2 starts.
+- **The files and lines** it touched, and the address the board printed after joining.
+- **Where to check**: those two values sit at the top of `examples/xiao_robot_kit_web_remote/src/app/car_config.h`, in `WIFI_SSID` and `WIFI_PASS` — and nothing else should change.
+- **The address** is one board on one network, so yours will differ and changes with the network.
+- **`xiaorobot.local`** is the mDNS name: try it first, fall back to the IP when your network drops it.
+- **Drive it**: open the address and hold a direction key — the car answers before the button exists.
+- **Step 2**: it flashes, presses the new button over HTTP itself, and reports once the log says `hello world`.
 
 :::tip
 The board joins **2.4 GHz** networks only. If the name and the password are right and it still will not connect, your router is probably publishing one name for both bands — give the 2.4 GHz band its own SSID.
 :::
-
-Step 2 comes back the same way: it flashes, then knocks on the new control the way a browser would — opens the page and sends the button press as an HTTP request. The serial port stays open throughout. Its report is short — files touched, request sent, log line seen — and it arrives only after all three line up.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_hello_button_report.jpg" style={{width:700, height:'auto'}}/></div>
 
