@@ -121,9 +121,7 @@ Open the address the agent reported and hold a direction key to drive. The car a
 The board joins **2.4 GHz** networks only. If the name and the password are right and it still will not connect, your router is probably publishing one name for both bands — give the 2.4 GHz band its own SSID.
 :::
 
-### What You Should See
-
-The agent flashes, then knocks on the new control the way a browser would: it opens the page and sends the button press as an HTTP request. The serial port stays open throughout. Its report is short — files touched, request sent, log line seen — and it arrives only after all three line up.
+Step 2 comes back the same way: it flashes, then knocks on the new control the way a browser would — opens the page and sends the button press as an HTTP request. The serial port stays open throughout. Its report is short — files touched, request sent, log line seen — and it arrives only after all three line up.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_hello_button_report.jpg" style={{width:700, height:'auto'}}/></div>
 
@@ -197,7 +195,7 @@ an encoder-odometry closed-loop "drive N mm"; confirm each segment before sendin
 timeout.
 ```
 
-### What You Get Back
+### What Comes Back
 
 Take the usage guide it hands back, open the page and start playing.
 
