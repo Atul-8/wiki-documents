@@ -143,16 +143,14 @@ The routine is the same — you describe it, the agent builds it and flashes it 
 
 ### What the Project Should Have
 
-Read the prompt as a list of four things, and check them off when the work comes back.
+Four things to look for, and one of them decides whether the work is finished.
 
-1. **A canvas you draw a path on** — with a mouse or a finger, a grid ruler in centimetres, and a scale that means something: change it and the car covers a different real distance.
-2. **A debug interface** — a log window that mirrors the firmware serial output and the protocol events, so a bad run leaves evidence you can copy out and send back.
-3. **The control buttons** — zero/calibrate, start/run, e-stop, clear, plus live progress: centimetres done, centimetres left, current segment. The original remote control has to keep working as well: direction keys or joystick, e-stop, calibrate.
-4. **Acceptance criteria, fixed before the code** — the page turns the path into motion commands and drives the car segment by segment over WebSocket; the UI speaks centimetres while the firmware speaks millimetres and degrees; a waypoint is a turn plus a straight segment; "drive N mm" closes the loop on encoder odometry; each segment is confirmed before the next one is sent; link loss or a timeout stops the car.
+1. **A canvas** — draw with a mouse or a finger, measure in centimetres, and the scale has to mean something.
+2. **A debug view** — a log window carrying the firmware serial output and the protocol events.
+3. **The buttons** — calibrate, run, e-stop, clear, and progress. The old remote keeps working too.
+4. **Acceptance criteria** — what counts as done, fixed before any code is written.
 
-The last one is the point of the prompt. The agent has to prove those criteria with black-box tests of its own — drawing, scaling, send-down, e-stop, link loss — and release only after they pass.
-
-Underneath, the firmware reuses the example's hardware layer — pins, motors, encoders, IMU — and its drive, encoder-odometry and heading-hold code, but sits in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is.
+The fourth is the point: the prompt makes the agent prove those criteria with black-box tests of its own, and release only after they pass. Underneath, it reuses the example's hardware and drive code in a new folder, so `examples/xiao_robot_kit_web_remote` still builds as it is.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing_page.jpg" style={{width:620, height:'auto'}}/></div>
 
