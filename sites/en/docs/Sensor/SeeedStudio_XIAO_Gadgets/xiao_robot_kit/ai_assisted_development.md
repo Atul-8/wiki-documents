@@ -212,6 +212,10 @@ Examples 1 and 2 put an agent on your computer. Example 3 puts one on your phone
 
 The firmware and the skill are both written already, so this one is a shorter prompt. It flashes the board, reads the name the board gives itself, and makes the skill answer in two languages. You import the file it hands back.
 
+{/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
+*/}
+
 ### Before You Start
 
 - The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). It is the V1.0 firmware from the event package, with the skill folder beside it
@@ -260,6 +264,10 @@ BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
 
 That name comes from the last two bytes of the Bluetooth address, so a batch flashed from this one image never collides. `btname set XIAO-Robot-Kit-01` renames the car if you want a number on the label instead.
 
+{/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
+*/}
+
 ### Put It on the Phone
 
 The agent has no way into your Honor account, so the last stretch is yours.
@@ -269,6 +277,10 @@ The agent has no way into your Honor account, so the last stretch is yours.
 3. Inside it, open **My Skills → Import Skill** and upload the ZIP. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
 4. **Debug in the chat panel on the right.** Type one sentence, watch which tool it calls and which frame goes out. One sentence must map to exactly one action — if it hedges, tighten the `description` and the intent table, not the firmware.
 5. **Publish → Private Release.** Private release is the path this kit is meant for: fast iteration, no public listing. Then install it on the phone from **Skill Store → My Skills → Private Skills**.
+
+{/* IMAGE SLOT — screenshot: skill import page and the chat debug panel, with the allowed-tools field called out
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_platform.jpg" style={{width:700, height:'auto'}}/></div>
+*/}
 
 :::note
 Menu names and the BLE capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
@@ -287,6 +299,10 @@ Stop
 ```
 
 Wheels off the ground for the first one.
+
+{/* IMAGE SLOT — screenshot: one request and the reply on the phone, portrait
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_chat.jpg" style={{width:320, height:'auto'}}/></div>
+*/}
 
 ### Where It Breaks
 
