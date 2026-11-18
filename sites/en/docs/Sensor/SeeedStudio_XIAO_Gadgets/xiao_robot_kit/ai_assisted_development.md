@@ -111,8 +111,6 @@ Swap the two values for your own network before you paste. The board joins only 
 - **Where to check**: those two values sit at the top of `examples/xiao_robot_kit_web_remote/src/app/car_config.h`, in `WIFI_SSID` and `WIFI_PASS` — and nothing else should change.
 - **The address** is one board on one network, so yours will differ and changes with the network.
 - **`xiaorobot.local`** is the mDNS name: try it first, fall back to the IP when your network drops it.
-- **Drive it**: open the address and hold a direction key — the car answers before the button exists.
-- **Step 2**: it flashes, presses the new button over HTTP itself, and reports once the log says `hello world`.
 
 :::tip
 The board joins **2.4 GHz** networks only. If the name and the password are right and it still will not connect, your router is probably publishing one name for both bands — give the 2.4 GHz band its own SSID.
