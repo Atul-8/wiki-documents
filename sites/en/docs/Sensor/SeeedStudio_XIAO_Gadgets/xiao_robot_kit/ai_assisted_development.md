@@ -153,7 +153,7 @@ This recording is one run of one attempt at the prompt below. Another agent, or 
 
 ### Before You Paste
 
-Two values in the brief are placeholders, and both matter:
+The brief carries `COM59` and `HelloWorld`, the port and the network of the machine it was written on. Change both before you paste:
 
 - The **serial port**. A wrong port fails quietly, so also tell the agent the port you see in the Arduino IDE.
 - The **Wi-Fi name and password**. They go into the agent's own config header, and they must stay out of git.
@@ -161,50 +161,44 @@ Two values in the brief are placeholders, and both matter:
 ### The Brief
 
 ```text
-First locate the repo: run git remote -v and check for github.com/Seeed-Projects/XIAO-Robot-Kit.
-If that remote is not there, clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git
-and do everything below inside it. Inside the repo use relative paths only — no absolute paths.
+First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
+is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
+Inside the repo use relative paths only — no absolute paths.
 
-You are a senior embedded firmware + web engineer and an autonomous lead. Own the whole
-feature end to end — do not ask for step-by-step details.
+You are a senior embedded firmware + web engineer and an autonomous lead. Own the whole feature end to end — do not
+ask for step-by-step details.
 
-Task. Build a "path-drawing remote" web page for the XIAO Robot Kit (ESP32-S3, Arduino):
-- Draw a path on a canvas (mouse + touch); scale in cm with a grid ruler, so changing the
-  scale changes the real distance.
-- The page turns the path into motion commands and drives the car segment by segment over
-  WebSocket.
-- Controls: zero/calibrate, start/run, e-stop, clear, plus live progress (done and remaining
-  cm, current segment).
-- A built-in log window that mirrors the firmware serial output and the protocol events, so
-  I can send you "log + symptom" for a round-two iteration.
+**Task.** Build a "path-drawing remote" web page for the XIAO Robot Kit (ESP32-S3, Arduino):
+- Draw a path on a canvas (mouse + touch); scale in **cm** with a grid ruler (changing scale changes real distance).
+- The page converts the path to motion commands and drives the car segment-by-segment over WebSocket.
+- Controls: **zero/calibrate**, **start/run**, **e-stop**, clear — plus live progress (done/remaining cm, current
+segment).
+- Built-in **log window** (mirrors firmware serial + protocol events), so I can send you "log + symptom" for a
+round-2 iteration.
 
-Reference and hardware reuse. examples/xiao_robot_kit_web_remote — reuse its hardware layer
-(pins, motors, encoders, IMU) and its drive / encoder-odometry / heading-hold code directly.
-Build in a new standalone folder; do not modify the example's original files. The page must
-also keep the example's original remote control working — direction keys or joystick,
-e-stop, calibrate.
+**Reference & hardware reuse.** `examples/xiao_robot_kit_web_remote` — reuse its hardware layer (pins, motors,
+encoders, IMU) and its drive / encoder-odometry / heading-hold algorithm directly; implement in a **new standalone
+folder**, don't modify the example's original files. The new feature **must also keep the example's original remote
+control** working: directional keys / joystick, e-stop, calibrate, etc.
 
-Environment. Board is suspended for debug — no real motion — so verify through logs and
-protocol acknowledgements, not movement. Serial port COM59, which may well be wrong: print
-`arduino-cli board list` and use the port that is really there. The car joins the same Wi-Fi
-as this PC: SSID MyHome-2.4G, password 12345678, kept in your own config header and never
-committed.
+**Environment.** Board is **suspended for debug — no real motion**; verify via logs / protocol acks, not movement.
+Serial `COM59`. The car joins the same Wi-Fi as this PC: SSID `HelloWorld`, password `HelloWorld` (in your own config
+header; don't commit credentials).
 
-Hard requirements. UI in cm, firmware in mm and degrees. Waypoint execution = turn angle,
-then a straight segment. Implement a closed-loop "drive N mm" on encoder odometry. Confirm
-each segment before sending the next one. Stop automatically on link loss or timeout.
+**Deliverable.** Flash the final firmware to the board **yourself** (via COM59). Then provide me with: (1) the
+**URL / IP address** where the web page is served (e.g., `http://<device-ip>/`) , obtained from the serial log after
+the device joins Wi-Fi, and (2) a concise **usage guide** explaining how to open the page, draw a path, set the scale,
+calibrate, run, and e-stop — so I can open the page and use it directly. Mark clearly anything not hardware-verified.
 
-Deliverable. Flash the final firmware to the board yourself. Then give me (1) the URL or IP
-address the page is served at, taken from the serial log after the device joins Wi-Fi, and
-(2) a short usage guide — open the page, draw a path, set the scale, calibrate, run, e-stop —
-so I can use it straight away. Mark clearly anything that is not hardware-verified.
+**How to work.** Interpret the requirements → write a full spec (architecture, protocol, units, task split) →
+dispatch sub-agents per sub-task (firmware closed-loop drive, canvas, scale, send-down state machine, integration) →
+each sub-task leaves evidence (real commands + output) → **create your own test agent to run black-box tests**
+(drawing, scaling, send-down, e-stop, link-loss, etc.), **and only release after black-box tests pass** → **flash
+the final firmware yourself** → then **report the URL and device IP** along with usage instructions.
 
-How to work. Read the requirements, write a full spec (architecture, protocol, units, task
-split), dispatch sub-agents per sub-task (firmware closed-loop drive, canvas, scale,
-send-down state machine, integration), and have each sub-task leave evidence: the real
-commands and their output. Create your own test agent and run black-box tests — drawing,
-scaling, send-down, e-stop, link loss — and release only after they pass. Then flash the
-firmware yourself and report the URL, the device IP and the usage guide.
+**Hard requirements.** UI in cm, firmware in mm/deg; waypoint execution = turn angle + straight segment; implement
+an encoder-odometry closed-loop "drive N mm"; confirm each segment before sending the next; auto-stop on link loss /
+timeout.
 ```
 
 ### What the Agent Reports
