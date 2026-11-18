@@ -205,7 +205,7 @@ Take the usage guide it hands back, open the page and start playing.
 
 ### If It Misbehaves
 
-Expect bugs on the first pass. No LLM gets a project this size right in one go. Keep talking to it: say what went wrong, and for the harder ones paste in the recent log.
+Expect bugs on the first pass. LLMs rarely get a complex project right in one go. Keep talking to it: say what went wrong, and for the harder ones paste in the recent log.
 
 ```text
 <the symptom, in one sentence — for example: it turns too far on each corner>
