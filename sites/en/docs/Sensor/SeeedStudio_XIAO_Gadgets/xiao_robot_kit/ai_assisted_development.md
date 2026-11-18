@@ -1,5 +1,5 @@
 ---
-description: Type a sentence and let a coding agent edit, flash and test the firmware. Two tasks, easiest first — the Wi-Fi password, then a page button that prints hello world.
+description: Type a sentence and let a coding agent edit, flash and test the firmware. One prompt puts your own Wi-Fi network into the example, then adds a page button that prints hello world.
 title: AI-Assisted Development
 keywords:
   - xiao robot kit
@@ -16,10 +16,10 @@ slug: /xiao_robot_kit_ai_assisted_development
 sku: 100058302
 sidebar_position: 4
 last_update:
-  date: 11/17/2026
+  date: 11/18/2026
   author: Atul
 createdAt: '2026-11-13'
-updatedAt: '2026-11-17'
+updatedAt: '2026-11-18'
 url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 ---
 
@@ -50,26 +50,26 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 
 An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or any other AI coding agent. It reads the project folder, runs the compiler and the uploader, and keeps the serial port open. You decide what should change; it types it, flashes it and tells you what came back.
 
-Two tasks below, easiest first: change the Wi-Fi password, then add a button that prints hello world.
+One prompt below does two jobs, in this order: it puts your own Wi-Fi network into the example and flashes the board until the car answers on your network, then it adds a button that prints hello world. The first job is two strings in one header file — a change you could make by hand in a minute — so it rides along with the second one instead of taking a section of its own, and the agent reports the network address and the button test in the same conversation.
 
 ## What You Need
 
 - A **XIAO Robot Kit** with a charged battery on the **battery connector** — the motors pull more than a USB port can give
 - The **esp32 core 3.x** in the Arduino IDE — [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) walks through it. If it is missing, just say so: the agent sets it up for you, and asks before installing anything
-- The example code: [XIAO-Robot-Kit](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — you do not have to clone it yourself; both prompts below ask the agent to check for the repository and clone it when it is missing
+- The example code: [XIAO-Robot-Kit](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — you do not have to clone it yourself; the prompt below asks the agent to check for the repository and clone it when it is missing
 - One AI coding tool, installed and signed in with your own account — **Claude Code** or **Codex**, terminal agents, or **Cursor**, an editor with a chat panel next to the files
 
 Install whichever one you pick from the vendor's own page — everything below starts once it is running. Start it in any folder you can write to, not necessarily the repository. Say `test` first: an answer means the tool is running.
 
 :::tip
-Every task below lets the agent flash the board and read its serial port. To upload by hand instead, follow the Arduino IDE steps in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/).
+The task below lets the agent flash the board and read its serial port twice — once for the network, once for the button. To upload by hand instead, follow the Arduino IDE steps in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/).
 :::
 
-## 1. Change the Wi-Fi Password {#first-task}
+## The Task: Your Network, Then a Button {#task}
 
 ### The Prompt
 
-Plug the battery in, connect the USB cable, and paste this:
+Plug the battery in, connect the USB cable, and paste this — after swapping the network name and the password for your own:
 
 ```text
 First check where you are: run git remote -v and look for github.com/Seeed-Projects/XIAO-Robot-Kit.
@@ -78,48 +78,37 @@ everything below inside it.
 
 The repository holds two example projects: examples/xiao_robot_kit_web_remote (Arduino,
 a Wi-Fi remote control) and examples/xiao_robot_kit_ble_control (ESP-IDF, BLE commands).
-Read the Wi-Fi remote one and put my home network into it: name MyHome-2.4G, password
-12345678.
-Tell me which file and which lines you changed.
-Then flash the board, keep watching its serial port until it joins the network, and tell me
-the address it printed — both the IP and the name it answers to.
+Work on the Wi-Fi remote one.
+
+Step 1, the network: put my home network into it — name MyHome-2.4G, password 12345678.
+Tell me which file and which lines you changed. Then flash the board, keep watching its
+serial port until it joins the network, and tell me the address it printed — both the IP
+and the name it answers to.
+
+Step 2, the button: still in examples/xiao_robot_kit_web_remote, add a button to the web
+page. Pressing it prints hello world in the serial log. Leave the motors and the driving
+page alone. Then flash again, open the page, press the new button, and keep reading the
+serial port until hello world appears. Tell me which files you touched and whether the
+test passed.
 ```
 
 Swap the two values for your own network before you paste. The board joins only when the name and the password both match your router.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_wifi_change.jpg" style={{width:700, height:'auto'}}/></div>
-
 ### What Comes Back
 
-Three things, in the order you asked for them: the file and the lines it touched, a sentence on what changed, and the address the board printed once it joined.
+For step 1, three things in the order you asked for them: the file and the lines it touched, a sentence on what changed, and the address the board printed once it joined.
 
-The two values sit at the top of `examples/xiao_robot_kit_web_remote/src/app/car_config.h`, in `WIFI_SSID` and `WIFI_PASS` — check that those are the lines it edited and nothing else.
+The two values sit at the top of `examples/xiao_robot_kit_web_remote/src/app/car_config.h`, in `WIFI_SSID` and `WIFI_PASS` — check that those are the lines it edited and nothing else. That is all step 1 is: two strings, no new code, which is why it rides along with step 2 instead of holding a section of its own.
 
 Whatever address comes back belongs to one board on one network. Your router hands out its own, so yours will be different, and it changes again when the car joins a different network.
 
 The log also carries a name, `xiaorobot.local`. That is mDNS: it survives a new IP and is shorter to type, so try it first, and fall back to the IP when your network does not pass the name through.
 
-### Open the Page
-
-Open the address the agent reported and hold a direction key to drive.
+Open the address the agent reported and hold a direction key to drive. The car answers before the button exists, so the network is already checked by the time step 2 starts.
 
 :::tip
 The board joins **2.4 GHz** networks only. If the name and the password are right and it still will not connect, your router is probably publishing one name for both bands — give the 2.4 GHz band its own SSID.
 :::
-
-## 2. Add a Button {#extend}
-
-### The Second Prompt
-
-```text
-If you are not inside the XIAO Robot Kit repository yet — github.com/Seeed-Projects/XIAO-Robot-Kit
-— clone it first and work inside it.
-
-In examples/xiao_robot_kit_web_remote, add a button to the web page. Pressing it prints
-hello world in the serial log. Leave the motors and the driving page alone.
-Then flash it, open the page, press the new button, and keep reading the serial port until
-hello world appears. Tell me which files you touched and whether the test passed.
-```
 
 ### What the Agent Tests
 
