@@ -216,7 +216,7 @@ The walkthrough uses the Honor Robot Phone, because the skill file and the Bluet
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
 */}
 
-You need `examples/xiao_robot_kit_ble_skill/` from the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — the V1.0 firmware from the kit package, with the skill folder beside it — ESP-IDF v6.0.2, the COM port, and an Honor account past real-name verification.
+You need `examples/xiao_robot_kit_ble_skill/` from the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — the V1.0 firmware from the kit package, with the skill folder beside it — ESP-IDF v6.0.2 or newer, the COM port, and an Honor account past real-name verification.
 
 ### What Travels Between Hosts
 
@@ -240,7 +240,7 @@ Inside the repo use relative paths only — no absolute paths.
 **Task.** Bring up `examples/xiao_robot_kit_ble_skill` and hand me a phone skill I can import. It is an ESP-IDF
 project, not Arduino.
 
-1. **Flash it.** Build with ESP-IDF v6.0.2 and flash the board on `COM5`. Keep the serial monitor open until the
+1. **Flash it.** Build with ESP-IDF v6.0.2 or newer — whichever version you already have — and flash the board on `COM5`. Keep the serial monitor open until the
    board prints its BLE device name, then tell me that name, its last four characters, and the firmware line above it.
    If the build fails, fix it and say what you changed.
 2. **Make the skill bilingual.** `skill/honor-robotphone-base/SKILL.md` is written for Chinese input only. Keep every
