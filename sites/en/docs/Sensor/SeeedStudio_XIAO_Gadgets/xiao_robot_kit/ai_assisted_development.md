@@ -1,5 +1,5 @@
 ---
-description: Type a sentence and let a coding agent edit, flash and test the firmware. Three examples, easiest first — your Wi-Fi and a hello-world button, a page where you draw a path and the car drives it, then a Bluetooth skill that hands the car to the AI on your phone.
+description: Type a sentence and let a coding agent edit, flash and test the firmware. Three examples, easiest first — your Wi-Fi and a hello-world button, a page where you draw a path and the car drives it, then the same trick on a phone, where a Bluetooth skill hands the car to the AI in your pocket.
 title: AI-Assisted Development
 keywords:
   - xiao robot kit
@@ -54,7 +54,7 @@ Three examples, easiest first. The first two are the same three moves: you descr
 
 - **[Example 1: Your Network, Then a Button](#example-1)** — two lines of config and one button. About ten minutes.
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
-- **[Example 3: More AI in the Loop](#example-3)** — one short prompt flashes a Bluetooth firmware, reads the name the board gives itself and makes the phone skill work in two languages. Then you import it, and the assistant on your phone drives the car and its own gimbal.
+- **[Example 3: The Same Trick, Another Device](#example-3)** — the same car, a phone instead of a computer: one short prompt flashes a Bluetooth firmware, reads the name the board gave itself and makes the phone skill work in two languages. Swap the host, keep the contract.
 
 All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
 
@@ -206,27 +206,31 @@ Expect bugs on the first pass. LLMs rarely get a complex project right in one go
 
 The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
 
-## 3. More AI in the Loop {#example-3}
+## 3. The Same Trick, Another Device {#example-3}
 
-Examples 1 and 2 put an agent on your computer. Example 3 puts one on your phone: the car listens on Bluetooth, and the assistant does the thinking — including the camera gimbal on the phone itself.
+Examples 1 and 2 gave the AI a computer: an editor, a compiler, a flasher. This one gives it a phone's Bluetooth instead. The car does not change — what changes is who holds the other end.
 
-The firmware and the skill are both written already, so this one is a shorter prompt. It flashes the board, reads the name the board gives itself, and makes the skill answer in two languages. You import the file it hands back.
+That is the point of this section. Nothing here is specific to Honor, or to a phone. Once the car answers on a channel and something describes that channel in words, any device with a model can drive it.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
 */}
 
-### Before You Start
+You need `examples/xiao_robot_kit_ble_skill/` from the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit) — the V1.0 firmware from the kit package, with the skill folder beside it — ESP-IDF v6.0.2, the COM port, and an Honor account past real-name verification.
 
-- The example, `examples/xiao_robot_kit_ble_skill/`, in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). It is the V1.0 firmware from the event package, with the skill folder beside it
-- **ESP-IDF v6.0.2** installed and exported — this one is not the Arduino IDE. If it is missing, the agent can install it, but it is a long download
-- The **COM port** your board shows up on
-- An account on the [Honor developer platform](https://developer.honor.com/), real-name verified as a personal or a company developer. The YOYO agent console stays locked until that is done, and only you can do it
-- The **Robot Phone** signed in to the same account
+### What Travels Between Hosts
+
+Three things, and only the third one is replaceable:
+
+- **The contract.** The firmware keeps one dispatcher behind every channel: `speed 50 50 2000`, `greeting`, `dance_new_believer`, and the `M|left|right|$` frame over Bluetooth. Anything that can write to one of those channels drives the car — the USB serial console, the BLE characteristic, a Wi-Fi page like Example 2, or the Grove UART at `TX = D6` / `RX = D7`.
+- **The description file.** An agent has to be told what exists. On a phone it is `SKILL.md`; on a computer it is the prompt itself. Same content, different container.
+- **The host.** The phone brings a gimbal, a camera and its own model. A desktop agent brings a compiler and a flasher. Neither one changes the firmware.
+
+So the recipe is: keep a small command set, keep it reachable from more than one channel, and write down in plain words what each command does. Swap the host whenever you like.
 
 ### The Prompt
 
-The prompt carries `COM5`. Change it before you paste.
+The prompt carries `COM5`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the name, rewrite the skill, package it, draft the form text.
 
 ```text
 First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
@@ -240,55 +244,58 @@ project, not Arduino.
    board prints its BLE device name, then tell me that name, its last four characters, and the firmware line above it.
    If the build fails, fix it and say what you changed.
 2. **Make the skill bilingual.** `skill/honor-robotphone-base/SKILL.md` is written for Chinese input only. Keep every
-   Chinese sentence and add the English equivalent beside it, so the phone understands either language: the
-   `description` in the frontmatter, the question it asks for the device name, the intent-to-command tables, and the
-   timing rules. Do not change the UUIDs, the command strings, the durations, or the tool names — only add words.
-3. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md` and
-   tell me the absolute path of the ZIP.
+   Chinese sentence and add the English equivalent beside it: the `description` in the frontmatter, the question it
+   asks for the device name, the intent-to-command tables, and the timing rules.
+3. **Cover the whole command set.** Read the command dispatcher in `main/` and compare it with the skill's intent
+   table. Add every command the firmware actually accepts but the table never mentions, one example sentence each.
+   Do not invent commands, and do not change the UUIDs, the command strings, the durations or the tool names.
+4. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
+   give me a paste-ready block for the platform form: skill name, one-paragraph description, and the line
+   `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`.
 
-Leave the other examples alone. When you are done, report three things: the BLE name you read from the log, the
-files you edited inside `skill/`, and the path of the ZIP.
+Leave the other examples alone. When you are done, report the BLE name from the log, the files you edited inside
+`skill/`, the path of the ZIP, and that paste-ready block.
 ```
 
 ### What Comes Back
 
-- **The BLE name** off the monitor log, and its last four characters — the ones the phone will ask you for once.
-- **The files it edited** inside `skill/`, with the Chinese and English lines side by side.
-- **The ZIP path**, ready to upload.
-
-Write the name on the body while you have the board in your hand:
+- **The name** the board gave itself, and its last four characters — the phone asks for those once.
+- **The skill diff**, Chinese and English side by side, plus any command that was missing from the table.
+- **The ZIP path.**
+- **The form text**, ready to paste into the platform.
 
 ```text
 BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
 ```
 
-That name comes from the last two bytes of the Bluetooth address, so a batch flashed from this one image never collides. `btname set XIAO-Robot-Kit-01` renames the car if you want a number on the label instead.
+Write it on the body while the board is in your hand. That name comes from the last two bytes of the Bluetooth address, so a whole batch flashed from one image never collides; `btname set XIAO-Robot-Kit-01` renames one car if you would rather have a number on the label.
 
 {/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
 */}
 
-### Put It on the Phone
+### What Only You Can Do
 
-The agent has no way into your Honor account, so the last stretch is yours.
+Everything below needs your Honor account, so the agent stops here.
 
-1. Sign in and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements the first time; on a company account, check that it has the YOYO agent permission.
-2. **Create an agent** — name, avatar, short description, category. That agent is the container the skill lives in.
-3. Inside it, open **My Skills → Import Skill** and upload the ZIP. In the skill's basic information, fill the allowed-tools field with `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. The copy inside `SKILL.md` is not enough — without this field the skill fails to load on the phone.
-4. **Debug in the chat panel on the right.** Type one sentence, watch which tool it calls and which frame goes out. One sentence must map to exactly one action — if it hedges, tighten the `description` and the intent table, not the firmware.
-5. **Publish → Private Release.** Private release is the path this kit is meant for: fast iteration, no public listing. Then install it on the phone from **Skill Store → My Skills → Private Skills**.
+1. Sign in to the [Honor developer platform](https://developer.honor.com/) and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements on the first visit; on a company account, check that it carries the YOYO agent permission.
+2. **Create an agent** — name, avatar, short description, category. The agent is the container the skill lives in.
+3. Open **My Skills → Import Skill**, upload the ZIP, and paste the block the agent drafted. The allowed-tools line has to be saved in this form even though it also sits inside `SKILL.md` — without it the skill fails to load on the phone.
+4. **Debug in the chat panel on the right.** One sentence in, one action out. If it hedges, tighten the `description` and the intent table — not the firmware.
 
 {/* IMAGE SLOT — screenshot: skill import page and the chat debug panel, with the allowed-tools field called out
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_platform.jpg" style={{width:700, height:'auto'}}/></div>
 */}
 
+5. **Publish → Private Release**, then install it on the phone from **Skill Store → My Skills → Private Skills**. Private release is the path this kit is meant for: fast iteration, no public listing.
+
 :::note
-Menu names and the BLE capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
+Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
 :::
 
 ### Talk to It
 
-The first request asks for those last four characters and keeps them. After that, plain sentences in either language — the assistant matches intent, not exact wording:
+The first request asks for those last four characters and keeps them. After that, plain sentences in either language:
 
 ```text
 Go forward for two seconds
@@ -309,9 +316,9 @@ Wheels off the ground for the first one.
 - **The assistant lives about ten seconds per turn.** A long move has to go out in one turn and end by itself; a "stop it later" step never runs.
 - **The gimbal takes no duration and no count.** Short moves get one gesture; long ones are described in beats.
 - **Nothing times out.** An untimed speed keeps running until you say stop or the Bluetooth link drops.
-- **The bilingual half is a prompt, not a switch.** If the phone ignores one of your sentences, add that phrasing to the `description` and the intent table — that is the only place the matching happens.
+- **Bilingual is words, not a switch.** The matching happens in `description` and the intent table, so a sentence the model ignores is a sentence that is not in there yet.
 
-The skill maps a sentence straight onto the firmware's own commands — `speed 50 50 2000`, `greeting`, `dance_new_believer` — so adding a sentence never means re-flashing the board. Nothing has to be pre-baked as a `FORWARD` or a `WAVE` keyword in the firmware.
+The skill maps a sentence straight onto the firmware's own commands — `speed 50 50 2000`, `greeting`, `dance_new_believer` — so adding one never means re-flashing. Nothing has to be pre-baked as a `FORWARD` or a `WAVE` keyword.
 
 If you would rather send the frames yourself, the UUIDs and the `M|left|right|$` format are in the example's own README.
 
