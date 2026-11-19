@@ -1,5 +1,5 @@
 ---
-description: Type a sentence and let a coding agent edit, flash and test the firmware. Three examples, easiest first — your Wi-Fi and a hello-world button, a page where you draw a path and the car drives it, then the same trick on a phone, where a Bluetooth skill hands the car to the AI in your pocket.
+description: Type a sentence and let a coding agent edit, flash and test the firmware. Two examples, easiest first — your Wi-Fi and a hello-world button, then a page where you draw a path and the car drives it.
 title: AI-Assisted Development
 keywords:
   - xiao robot kit
@@ -50,13 +50,14 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 
 ## Overview
 
-Three examples, easiest first. The first two are the same three moves: you describe the change, the agent types it and flashes the board, and you read the log it reports back. The third turns it around: the project is already written, and the AI only has to drive it.
+Two examples, easiest first. Both are the same three moves: you describe the change, the agent types it and flashes the board, and you read the log it reports back.
 
 - **[Example 1: Your Network, Then a Button](#example-1)** — two lines of config and one button. About ten minutes.
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
-- **[Example 3: Driving What the AI Built](#example-3)** — no new project: the firmware stays as it is, and a phone assistant sends the sentences. The prompt only flashes it, widens the skill and packages it for import.
 
-All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/).
+Both work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/).
+
+The rover that runs on the Honor Robot Phone is a finished project on this base: see [Honor Robot Phone Case Study](https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/).
 
 An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or any other AI coding agent. It reads the project folder, runs the compiler and the uploader, and keeps the serial port open. You decide what should change; it types it, flashes it and tells you what came back.
 
@@ -207,90 +208,6 @@ Expect bugs on the first pass. LLMs rarely get a complex project right in one go
 ```
 
 The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
-
-## 3. Driving What the AI Built {#example-3}
-
-Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
-
-The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and combines them with the device's own peripherals — a gimbal, a camera, a microphone, whatever it carries.
-
-{/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
-*/}
-
-:::tip
-Nothing has to be changed before you start. The base skill already works as shipped and sits on the YOYO agent store — search the Chinese keyword **机甲小车**, install it, and the car answers. On the board side, flash `examples/xiao_robot_kit_ble_skill/` as it is. The prompt below is only for what you want to add on top.
-:::
-
-### The Prompt
-
-The prompt carries `COM59`. Change it before you paste. It builds, flashes, reads the firmware and rewrites the skill — everything on the board side of the account wall.
-
-```text
-Locate the repository: run `git remote -v`, confirm `github.com/Seeed-Projects/XIAO-Robot-Kit`, clone it if
-missing, and work inside it with relative paths. Read `AGENTS.md` and the project skill first.
-
-Rules: verify on the target; never guess hardware; keep the firmware layered and the ISRs short; do not commit or
-push; leave the other examples alone; put no machine-specific build steps, hosts or paths into the repo or the skill.
-
-1. Build and flash
-Build `examples/xiao_robot_kit_ble_skill` with the ESP-IDF already installed, adapting the project if the version
-differs. Only if it truly cannot build, ask permission, install the version the repo documents (v6.0.2 or newer), and
-say which errors forced it. Flash on `COM59`, read the monitor, and report the BLE name exactly as logged, plus the
-address. If the phone shows a truncated or lowercase name such as `xiao-robot-ki`, use it verbatim and confirm the
-device by service UUID; fix the prompt, not the firmware, unless the advertised name itself is wrong.
-
-2. Read the firmware
-Follow `main/main.c` into `ble_motor.c` (BLE writes use the same dispatcher), then `dance.c`, `chassis_action.c`,
-`arm_action.c` and `servo.c`. List every command it really accepts — name, arguments, effect, source line — and give
-each a Chinese and an English sentence. Include durations and interlocks: `stop` vs `armstop`, any chassis action
-cancels a dance, `forward` runs until `stop` while `move_forward` is one second.
-
-3. Skill
-Keep the base skill's layout, device-name question, UUIDs, command strings, durations and tool names; add beside
-them. Every Chinese line keeps an English twin, and mixed input such as `先跳舞 then play music` must resolve, not fall
-through. One request is one round: the whole BLE `command_array`, the music and the gimbal are dispatched together,
-BLE first (the phone agent stays alive for only about 10 seconds); never split a show, never schedule a trailing
-`stop`, and make every delay at least the previous action's duration. Describe long gimbal scripts in four-beat bars
-(466 ms per beat), never seconds; short emotions use one atomic `operateGimbal`. `happy_dance` makes the wheels turn
-so the car sways back and forth in place while both arms wave — no full spins; if the firmware still spins, change it
-to match. The skill contains no build, flash or deploy steps.
-
-4. Package and report
-In `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md` and verify the archive holds
-one root `SKILL.md`. Report the BLE name, the command list, every file edited under `skill/`, the ZIP path, and a
-paste-ready form block: skill name `xiao_robot-kit`, a one-paragraph description, and the tool line
-`basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. State what was
-verified on hardware and what was not.
-```
-
-{/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
-*/}
-
-### What Comes Back
-
-Load the new skill, deploy it, and that is the whole step done.
-
-Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer up", "happy dance". It works out the intent by itself and the car starts moving. The clip below is that.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_demo.gif" style={{width:320, height:'auto'}}/></div>
-
-### How to Deploy a Custom Skill in YOYO
-
-Everything below needs your Honor account, so the agent stops here.
-
-1. Sign in to the [Honor developer platform](https://developer.honor.com/) and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements on the first visit; on a company account, check that it carries the YOYO agent permission.
-2. Open **My Skills → Import Skill** and upload the ZIP.
-3. **Review, then publish.** Click the security review, publish, and choose **Private Release**.
-
-{/* IMAGE SLOT — screenshot: skill import page and the chat debug panel, with the allowed-tools field called out
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_platform.jpg" style={{width:700, height:'auto'}}/></div>
-*/}
-
-:::note
-Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
-:::
 
 ## FAQs
 
