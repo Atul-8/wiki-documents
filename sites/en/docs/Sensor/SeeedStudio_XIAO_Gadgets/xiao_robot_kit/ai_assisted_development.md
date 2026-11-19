@@ -262,19 +262,19 @@ paste-ready form block: skill name `xiao_robot-kit`, a one-paragraph description
 verified on hardware and what was not.
 ```
 
-### What Comes Back
-
-- **The BLE name** exactly as the monitor logged it, plus the address.
-- **The command list** it pulled out of `main/`, with durations and interlocks.
-- **What ran on hardware** and what it could only reason about.
-- **The files edited** under `skill/`, and the ZIP path.
-- **The form block**, skill name `xiao_robot-kit`, ready to paste into the platform.
-
 {/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
 */}
 
-### What Only You Can Do
+### What Comes Back
+
+Load the new skill, deploy it, and that is the whole step done.
+
+Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer up", "happy dance". It works out the intent by itself and the car starts moving. The clip below is that.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_demo.gif" style={{width:320, height:'auto'}}/></div>
+
+### How to Deploy a Custom Skill in YOYO
 
 Everything below needs your Honor account, so the agent stops here.
 
