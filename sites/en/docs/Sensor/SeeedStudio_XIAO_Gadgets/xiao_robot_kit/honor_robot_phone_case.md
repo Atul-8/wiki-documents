@@ -52,17 +52,27 @@ What connects the two is the Bluetooth command set. The phone turns a spoken sen
 
 For the full story and the motion on stage, read Seeed Studio's post: **[Seeed Studio put the Honor Robot Phone in motion](https://x.com/seeedstudio/status/2089915461253402929)**.
 
-## What You Need
+## Getting Started
 
-The base skill already works as shipped. It sits on the YOYO agent store — search the Chinese keyword **机甲小车**, install it, and the car answers.
+### Hardware Preparation
 
-On the board side, flash `examples/xiao_robot_kit_ble_skill/` as it is. It is one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit), written for ESP-IDF.
+You need the **[XIAO Robot Kit](https://www.seeedstudio.com/XIAO-Robot-Kit-p-100058302.html?utm_source=wiki)**, a USB-C **data** cable, and an Honor phone running the YOYO agent — the **Robot Phone** is what the demo uses, and any Honor phone with YOYO will do.
 
-Nothing has to be edited before you try it.
+:::tip
+Motors and servos draw a large current. Power the kit from the **battery connector** when you drive them — a computer's USB port alone can be too weak.
+:::
+
+The car body is the open part. If you want to print it, the 3D files are in the **Resources** section of [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources), under **Mechanical Design**. The kit works as it ships too.
+
+### Software Preparation
+
+On the board, `examples/xiao_robot_kit_ble_skill/` is an **ESP-IDF** project, one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Install ESP-IDF and the **ESP-IDF extension** for VS Code, then build and flash the folder as it is — [Application, Application 2](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) walks through that install, the target and the flash.
+
+On the phone, install the base skill from the YOYO agent store. Open it, search the Chinese keyword **机甲小车** and install. The car answers as soon as it is connected, and no developer account is needed for this part.
 
 ## What Comes Back
 
-Load the skill and deploy it. That is the whole step.
+Install it from the store, connect, and the car is ready — that is the whole step.
 
 Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer up", "happy dance". It works out the intent by itself and the car starts moving. The clip below is from the launch stage.
 
