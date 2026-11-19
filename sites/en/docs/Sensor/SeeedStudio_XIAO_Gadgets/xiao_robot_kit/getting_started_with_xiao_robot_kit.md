@@ -690,7 +690,7 @@ A: The Motor_5V rail is starved when running on USB power alone. Use a lithium b
 
 A: Make sure the cable is pushed fully into its socket and locked. If `rpm` still stays at 0, swap in a motor that has never been dropped or knocked — a damaged encoder inside the motor stops reporting.
 
-## Resources
+## Resources {#resources}
 
 **Hardware Design**
 - **📄[Schematic]** [XIAO Robot Board V1.0 Schematic](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/XIAO_Robot_Board_V1_0_SCH_261111.pdf)
