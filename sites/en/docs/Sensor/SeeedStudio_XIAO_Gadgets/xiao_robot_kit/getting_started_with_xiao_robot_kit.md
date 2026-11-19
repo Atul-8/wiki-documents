@@ -668,6 +668,30 @@ Now look at the **Serial Monitor** — the same run looks like this:
 `kCountsPerRev = 7200` = 12 PPR × 4 (quadrature ×4 decoding) × 150 (gear ratio). If you swap the gear motor, update this constant so the rpm reading stays correct.
 :::
 
+## Example 5: A Phone Can Be a Robot Too {#example-5-robot-phone}
+
+The **Honor Robot Phone** is the AI brain. The **XIAO Robot Kit** is the body. Together they make a co-branded rover: the phone decides, the kit moves.
+
+At the Honor Robot Phone launch in Guangzhou on August 12, the rover waved, danced, drove and parked on the stage. The design is open, so you can reproduce it, remix it and take it further.
+
+What connects the two is the Bluetooth command set. The phone turns a spoken sentence into firmware commands and sends them over one characteristic — the same commands the `robot>` shell accepts, so nothing has to be re-flashed for a new behaviour.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_honor_robot_phone_demo.gif" style={{width:1000, height:'auto'}}/></div>
+
+For the full story, read Seeed Studio's post: **[Seeed Studio put the Honor Robot Phone in motion](https://x.com/seeedstudio/status/2089915461253402929)**.
+
+### How to Use
+
+1. On the board, flash `examples/xiao_robot_kit_ble_skill/` as it is — an ESP-IDF project; [Application, Application 2](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) covers the install, the target and the flash.
+2. On the phone, install the base skill from the YOYO agent store — search the Chinese keyword **机甲小车**. The car answers once it is connected, and no developer account is needed for this part.
+3. Talk to YOYO the way you would talk to a person: "cheer up", "happy dance". It works out the intent by itself and the car starts moving.
+
+To publish a version of your own, sign in to the [Honor developer platform](https://developer.honor.com/) and open **Management Center → Ecosystem Services → Agent Services**. Then **My Skills → Import Skill**, upload the ZIP, and review and publish with **Private Release**.
+
+:::note
+Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
+:::
+
 ## FAQs
 
 ### Q1: No COM port appears after I plug in the board

@@ -57,7 +57,7 @@ Two examples, easiest first. Both are the same three moves: you describe the cha
 
 Both work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/).
 
-The rover that runs on the Honor Robot Phone is a finished project on this base: see [Honor Robot Phone Case Study](https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/).
+The rover that runs on the Honor Robot Phone is a finished project on this base — see [Example 5](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#example-5-robot-phone) in Getting Started.
 
 An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or any other AI coding agent. It reads the project folder, runs the compiler and the uploader, and keeps the serial port open. You decide what should change; it types it, flashes it and tells you what came back.
 
