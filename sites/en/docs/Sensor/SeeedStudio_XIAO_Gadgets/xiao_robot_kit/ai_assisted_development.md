@@ -240,9 +240,13 @@ Inside the repo use relative paths only — no absolute paths.
 **Task.** Bring up `examples/xiao_robot_kit_ble_skill` and hand me a phone skill I can import. It is an ESP-IDF
 project, not Arduino.
 
-1. **Flash it.** Use the ESP-IDF already installed here. v6.0.2 or newer is what the example expects, but do not install a second toolchain to match it: if this one differs, adapt the project instead — `CMakeLists.txt`, `sdkconfig.defaults`, any API that changed — and tell me what you had to change. Then flash the board on `COM5`. Keep the serial monitor open until the
-   board prints its BLE device name, then tell me that name, its last four characters, and the firmware line above it.
-   If the build fails, fix it and say what you changed.
+1. **Flash it.** Start with the ESP-IDF already installed on this machine — v6.0.2 or newer is what the example
+   expects. Adapt the project to it if needed (`CMakeLists.txt`, `sdkconfig.defaults`, APIs that changed) rather
+   than switching toolchains. Only if that build is genuinely unusable after a real attempt — a missing component,
+   an API the version never had — install the recommended ESP-IDF v6.0.2, and tell me which build errors made you
+   do it. Then flash the board on `COM5`, keep the serial monitor open until it prints the BLE device name, and
+   give me that name, its last four characters and the firmware line above it. If the build fails, fix it and say
+   what you changed.
 2. **Make the skill bilingual.** `skill/honor-robotphone-base/SKILL.md` is written for Chinese input only. Keep every
    Chinese sentence and add the English equivalent beside it: the `description` in the frontmatter, the question it
    asks for the device name, the intent-to-command tables, and the timing rules.
