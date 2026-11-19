@@ -279,15 +279,12 @@ Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer u
 Everything below needs your Honor account, so the agent stops here.
 
 1. Sign in to the [Honor developer platform](https://developer.honor.com/) and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements on the first visit; on a company account, check that it carries the YOYO agent permission.
-2. **Create an agent** — name, avatar, short description, category. The agent is the container the skill lives in.
-3. Open **My Skills → Import Skill**, upload the ZIP, and paste the block the agent drafted. The allowed-tools line has to be saved in this form even though it also sits inside `SKILL.md` — without it the skill fails to load on the phone.
-4. **Debug in the chat panel on the right.** One sentence in, one action out. If it hedges, tighten the `description` and the intent table — not the firmware.
+2. Open **My Skills → Import Skill**, upload the ZIP, and paste the block the agent drafted. The allowed-tools line has to be saved in this form even though it also sits inside `SKILL.md` — without it the skill fails to load on the phone.
+3. **Save, review, publish.** Save the skill and try it in the chat panel on the right — one sentence in, one action out; if it hedges, tighten the `description` and the intent table, not the firmware. Then send it through the security review and publish, choosing **Private Release**. Install it on the phone from **Skill Store → My Skills → Private Skills**. Private release is the path this kit is meant for: fast iteration, no public listing.
 
 {/* IMAGE SLOT — screenshot: skill import page and the chat debug panel, with the allowed-tools field called out
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_platform.jpg" style={{width:700, height:'auto'}}/></div>
 */}
-
-5. **Publish → Private Release**, then install it on the phone from **Skill Store → My Skills → Private Skills**. Private release is the path this kit is meant for: fast iteration, no public listing.
 
 :::note
 Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
