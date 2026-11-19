@@ -210,13 +210,15 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
 
-The **Honor Robot Phone** is the demonstration. The car keeps a command set, the skill file describes it, and the host sends the sentences. On another AI device the firmware stays the same; only the description file is rewritten.
+The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: writing one skill for the AI device you already carry, so it understands what you ask in plain words, breaks the request down, and schedules its own tools plus whatever this firmware supports.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
 */}
 
-You need `examples/xiao_robot_kit_ble_skill/` in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit), ESP-IDF v6.0.2 or newer, the COM port, and a verified Honor developer account.
+:::tip
+Publishing a skill to Honor devices needs your own Honor developer account. Sign in at [developer.honor.com](https://developer.honor.com/), then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the skill Claude Code or Codex wrote for you.
+:::
 
 ### What Travels Between Hosts
 
