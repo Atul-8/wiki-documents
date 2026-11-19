@@ -208,9 +208,9 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 ## 3. Driving What the AI Built {#example-3}
 
-Examples 1 and 2 were about building a project: you describe what you want, the agent writes the code, and you end up with firmware on the car. This one is about using that project. Nothing is compiled here — the firmware is already flashed, and an assistant sends sentences over Bluetooth. One AI drives what another AI wrote.
+Examples 1 and 2 were about building a project: you describe what you want, the agent writes the code, and you end up with firmware on the car. This one is about linking that project to another AI. The car already answers on Bluetooth, so nothing is compiled here. What is missing is the piece that tells a third-party assistant what the car can do. That is what the agent writes — a skill file the other device loads. One AI drives what another AI wrote.
 
-The walkthrough uses the Honor Robot Phone, because the skill file and the Bluetooth capability in this example are written for it. Treat it as one instance of the pattern rather than a phone tutorial: the car keeps a command set, a text file describes that command set, and some host sends the sentences. With another phone, another assistant or a desktop script, the firmware side stays exactly as it is — only the description file has to be written for that host.
+The device shown here is the **Honor Robot Phone**, and the skill is written for its assistant. Read it as a demonstration rather than a phone tutorial: the car keeps a command set, the file describes that command set, and the host sends the sentences. Move to another AI device and the firmware stays exactly as it is — only the description file has to be written again.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
