@@ -153,8 +153,84 @@ First locate the repo: run `git remote -v` and check for `github.com/Seeed-Proje
 is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
 Inside the repo use relative paths only — no absolute paths.
 
-**Task.** Bring up `examples/xiao_robot_kit_ble_skill`, add one command of my own, and hand me a phone skill I can
-import. It is an ESP-IDF project, not Arduino.
+You are a senior embedded firmware + web engineer and an autonomous lead. Own the whole feature end to end — do not
+ask for step-by-step details.
+
+**Task.** Build a "path-drawing remote" web page for the XIAO Robot Kit (ESP32-S3, Arduino):
+- Draw a path on a canvas (mouse + touch); scale in **cm** with a grid ruler (changing scale changes real distance).
+- The page converts the path to motion commands and drives the car segment-by-segment over WebSocket.
+- Controls: **zero/calibrate**, **start/run**, **e-stop**, clear — plus live progress (done/remaining cm, current
+segment).
+- Built-in **log window** (mirrors firmware serial + protocol events), so I can send you "log + symptom" for a
+round-2 iteration.
+
+**Reference & hardware reuse.** `examples/xiao_robot_kit_web_remote` — reuse its hardware layer (pins, motors,
+encoders, IMU) and its drive / encoder-odometry / heading-hold algorithm directly; implement in a **new standalone
+folder**, don't modify the example's original files. The new feature **must also keep the example's original remote
+control** working: directional keys / joystick, e-stop, calibrate, etc.
+
+**Environment.** Board is **suspended for debug — no real motion**; verify via logs / protocol acks, not movement.
+Serial `COM59`. The car joins the same Wi-Fi as this PC: SSID `HelloWorld`, password `HelloWorld` (in your own config
+header; don't commit credentials).
+
+**Deliverable.** Flash the final firmware to the board **yourself** (via COM59). Then provide me with: (1) the
+**URL / IP address** where the web page is served (e.g., `http://<device-ip>/`) , obtained from the serial log after
+the device joins Wi-Fi, and (2) a concise **usage guide** explaining how to open the page, draw a path, set the scale,
+calibrate, run, and e-stop — so I can open the page and use it directly. Mark clearly anything not hardware-verified.
+
+**How to work.** Interpret the requirements → write a full spec (architecture, protocol, units, task split) →
+dispatch sub-agents per sub-task (firmware closed-loop drive, canvas, scale, send-down state machine, integration) →
+each sub-task leaves evidence (real commands + output) → **create your own test agent to run black-box tests**
+(drawing, scaling, send-down, e-stop, link-loss, etc.), **and only release after black-box tests pass** → **flash
+the final firmware yourself** → then **report the URL and device IP** along with usage instructions.
+
+**Hard requirements.** UI in cm, firmware in mm/deg; waypoint execution = turn angle + straight segment; implement
+an encoder-odometry closed-loop "drive N mm"; confirm each segment before sending the next; auto-stop on link loss /
+timeout.
+```
+
+### What Comes Back
+
+Take the usage guide it hands back, open the page and start playing.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
+
+### If It Misbehaves
+
+Expect bugs on the first pass. LLMs rarely get a complex project right in one go. Keep talking to it: say what went wrong, and for the harder ones paste in the recent log.
+
+```text
+<the symptom, in one sentence — for example: the path turns left but the car turns right>
+<the recent log output, pasted>
+```
+
+The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
+
+## 3. Driving What the AI Built {#example-3}
+
+Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
+
+The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and combines them with the device's own peripherals — a gimbal, a camera, a microphone, whatever it carries.
+
+{/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
+*/}
+
+:::tip
+Publishing a skill to Honor devices needs your own Honor developer account. Sign in at **[developer.honor.com](https://developer.honor.com/)**, then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the Honor Robot Phone skill package you already built with Claude Code or Codex.
+:::
+
+### The Prompt
+
+The prompt carries `COM59`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the code, write the skill, package it, draft the form text.
+
+```text
+First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
+is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
+Inside the repo use relative paths only — no absolute paths.
+
+**Task.** Bring up `examples/xiao_robot_kit_ble_skill`, add one command of my own, and hand me a phone skill I
+can import. It is an ESP-IDF project, not Arduino.
 
 1. **Flash it.** Start with the ESP-IDF already installed on this machine — v6.0.2 or newer is what the example
    expects. Adapt the project to it if needed (`CMakeLists.txt`, `sdkconfig.defaults`, APIs that changed) rather
