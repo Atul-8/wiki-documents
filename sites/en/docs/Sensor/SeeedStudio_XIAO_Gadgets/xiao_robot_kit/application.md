@@ -118,6 +118,7 @@ This one is an ESP-IDF project rather than an Arduino sketch. It makes the kit a
 - A **XIAO Robot Kit** and a USB-C cable
 - **VS Code** with the **ESP-IDF extension** and ESP-IDF **v6.1**
 - A BLE scanner app on your phone, such as nRF Connect
+- The car body this runs on — if you want to print it, the 3D files are in the **Resources** section of [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources), under **Mechanical Design**
 
 ### Flash the Firmware
 
