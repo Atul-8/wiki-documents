@@ -225,48 +225,35 @@ Publishing a skill to Honor devices needs your own Honor developer account. Sign
 The prompt carries `COM59`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the code, write the skill, package it, draft the form text.
 
 ```text
-First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
-is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
-Inside the repo use relative paths only — no absolute paths.
+First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`; clone it if it
+is missing, then work inside it with relative paths only.
 
-**Task.** Bring up `examples/xiao_robot_kit_ble_skill`, add one command of my own, and hand me a phone skill I
-can import. It is an ESP-IDF project, not Arduino.
+**Task.** Bring up `examples/xiao_robot_kit_ble_skill` (ESP-IDF, not Arduino), add one command of my own, and hand me
+a phone skill I can import.
 
-1. **Flash it.** Start with the ESP-IDF already installed on this machine — v6.0.2 or newer is what the example
-   expects. Adapt the project to it if needed (`CMakeLists.txt`, `sdkconfig.defaults`, APIs that changed) rather
-   than switching toolchains. Only if that build is genuinely unusable after a real attempt — a missing component,
-   an API the version never had — install the recommended ESP-IDF v6.0.2, and tell me which build errors made you
-   do it. Flash the board on `COM59`, keep the serial monitor open until it prints the BLE device name, and give me
-   that name plus the firmware line above it. If the build fails, fix it and say what you changed.
-2. **Read the firmware from `main()`.** Start at `main/main.c` and walk the call chain down: the console command
-   table, `main/ble_motor.c` (anything written over Bluetooth lands in the same dispatcher), then `main/dance.c`,
-   `main/chassis_action.c`, `main/arm_action.c` and `main/servo.c` behind it. Build a table of every command the
-   firmware really accepts — the name, the arguments, what it does, the line you took it from — and turn that table
-   into the skill's intents: one row per command, the Chinese sentence, the English sentence, the exact command
-   string. Nothing the firmware accepts may be missing, and nothing it does not accept may appear.
-3. **Add `happy_dance`.** Take the existing greeting/wave dance in `main/dance.c` and the clockwise spin in
-   `main/chassis_action.c` (`CHASSIS_ACTION_SPIN_CLOCKWISE`, one turn per run), and make one new command do both at
-   the same time: the arms wave while the chassis turns clockwise five times in place. Name it `happy_dance` and
-   register it in the console table beside the other dance commands. Compile it, flash it on `COM59`, and run it
-   over Bluetooth yourself — it has to wave and spin at once, not one after the other. Then put `happy_dance` in the
-   skill's intent table with its Chinese and English sentence.
-4. **Teach it to chain.** One sentence often needs several commands in order, not one. Write few-shot examples for
-   that: "dance for me and play some music" is the dance command first and the music tool after it, with the dance
-   left running; "drive forward while the gimbal follows" is the drive command plus the gimbal tool. The timing
-   between them belongs in the skill as well.
-5. **Stay compatible with the base skill.** `skill/honor-robotphone-base/SKILL.md` is the base skill that ships with
-   the example. Keep its layout, its device-name question, its UUIDs, its command strings, its durations and its
-   tool names exactly as they are — add beside them, never in place of them, so the stock file still works.
-6. **Three ways to talk.** Chinese, English, and the two mixed inside one sentence (`先跳舞 then play music`). Every
-   Chinese line keeps its English twin, the intent table matches on either language, and mixed input must not fall
-   through to an unknown intent.
-7. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
-   give me a paste-ready block for the platform form: skill name, one-paragraph description, and the line
+1. **Flash it.** Build with the ESP-IDF already installed here, adapting the project if the version differs. Only if
+   that really fails, install v6.0.2 and say which errors forced it. Flash on `COM59` and give me the BLE device
+   name from the monitor.
+2. **Read the firmware.** From `main/main.c` follow the console command table into `ble_motor.c` (Bluetooth writes
+   hit the same dispatcher), then `dance.c`, `chassis_action.c`, `arm_action.c` and `servo.c`. List every command it
+   really accepts — name, arguments, effect, source line — and make that list the skill's intents, each with its
+   Chinese and English sentence.
+3. **Add `happy_dance`.** Combine the greeting/wave dance in `dance.c` with the clockwise spin in `chassis_action.c`
+   (one turn per run), so the arms wave while the car spins clockwise five times in place. Register it next to the
+   other dance commands, build, flash, run it over Bluetooth yourself, then add it to the skill.
+4. **Chain commands.** One sentence can need several calls in order: "dance and play some music" is the dance command
+   then the music tool, dance still running; "drive forward while the gimbal follows" is drive plus gimbal. Write
+   those few-shot examples into the skill, timing included.
+5. **Keep the base skill working.** `skill/honor-robotphone-base/SKILL.md` ships with the example — keep its layout,
+   its device-name question, its UUIDs, its command strings, its durations and its tool names, and add beside them.
+6. **Chinese, English, mixed.** Every Chinese line keeps its English twin, the intent table matches either language,
+   and `先跳舞 then play music` must not fall through to an unknown intent.
+7. **Package it.** In `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, and give
+   me a paste-ready form block: skill name, one-paragraph description, and the tool line
    `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`.
 
-Leave the other examples alone. When you are done, report the BLE name from the log, the command table you pulled
-out of `main/`, the `happy_dance` diff and how it behaved on the board, the files you edited inside `skill/`, the
-path of the ZIP, and that paste-ready block.
+Leave the other examples alone. Report the BLE name, the command list from `main/`, the `happy_dance` diff and how it
+ran, the files you edited under `skill/`, the ZIP path, and that form block.
 ```
 
 ### What Comes Back
