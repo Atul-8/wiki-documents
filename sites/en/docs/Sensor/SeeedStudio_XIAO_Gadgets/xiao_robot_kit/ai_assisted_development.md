@@ -210,7 +210,7 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
 
-The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: writing one skill for the AI device you already carry, so it understands what you ask in plain words, breaks the request down, and schedules its own tools plus whatever this firmware supports.
+The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and joins them with the device's own gimbal, camera and voice.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
@@ -219,14 +219,6 @@ The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into y
 :::tip
 Publishing a skill to Honor devices needs your own Honor developer account. Sign in at **[developer.honor.com](https://developer.honor.com/)**, then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the Honor Robot Phone skill package you already built with Claude Code or Codex.
 :::
-
-### The Core Is the Command Set
-
-**Short and clear.** The Bluetooth commands are the bridge of this project. Everything else is a wrapper around them.
-
-A skill for an AI device does one thing: it acts for you, the way a debugger would — sending those commands to the board — and then joins them with whatever else your device can do, its gimbal, its camera, its voice.
-
-So the command set is the part to get right. Keep it short, keep it described in plain words, and the host can be whatever you like.
 
 ### The Prompt
 
