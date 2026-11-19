@@ -1,6 +1,6 @@
 ---
-description: Hardware usage guide for the XIAO Robot Kit — IMU zero calibration with Euler-angle fusion, BLE control of the encoder motor, and a button-switched WS2812 light board.
-title: Hardware Usage
+description: Hardware experiments for the XIAO Robot Kit — IMU zero calibration with Euler-angle fusion, BLE control of the encoder motor, and a button-switched WS2812 light board.
+title: Hardware Experiments
 keywords:
   - xiao robot kit
   - esp32s3
@@ -13,7 +13,7 @@ keywords:
   - encoder motor
   - ws2812
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
-slug: /xiao_robot_kit_hardware_usage
+slug: /xiao_robot_kit_hardware_experiments
 sku: 100058302
 sidebar_position: 2
 last_update:
@@ -21,10 +21,10 @@ last_update:
   author: Atul
 createdAt: '2026-11-11'
 updatedAt: '2026-11-11'
-url: https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/
+url: https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/
 ---
 
-# Hardware Usage
+# Hardware Experiments
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/XIAO_Robot_Board_Overview_all_annotated.jpg" style={{width:700, height:'auto'}} /></div>
 
@@ -441,7 +441,7 @@ Tilt the board forward and back, then roll it side to side, and watch which angl
 
 Now look at the **Serial Monitor** — the same tilting, as numbers:
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment1_imu_euler_log.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment1_imu_euler_log.gif" style={{width:700, height:'auto'}}/></div>
 
 Set the board down flat and press the on-board **KEY** button: the sketch prints `re-cal (keep still...)`, measures the offset again, and the angles return to near zero.
 
@@ -475,7 +475,7 @@ The position loop is the interesting part. `execCmd()` takes the reference from 
 
 The hardware side is one cable — no jumpers, no breadboard:
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_hardware_connection.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_hardware_connection.jpg" style={{width:700, height:'auto'}}/></div>
 
 **Step 1. Create the sketch**
 
@@ -788,12 +788,12 @@ Then follow the four screenshots: scan for **XIAO Robot Kit** and connect, open 
 
 <table align="center" style={{display:'table', tableLayout:'fixed', width:'100%'}}>
 <tr>
-  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_nrfconnect_scan_and_connect.jpg" style={{width:'100%', height:'auto'}}/></div></td>
-  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_nrfconnect_open_characteristic.jpg" style={{width:'100%', height:'auto'}}/></div></td>
+  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_nrfconnect_scan_and_connect.jpg" style={{width:'100%', height:'auto'}}/></div></td>
+  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_nrfconnect_open_characteristic.jpg" style={{width:'100%', height:'auto'}}/></div></td>
 </tr>
 <tr>
-  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_nrfconnect_write_format.jpg" style={{width:'100%', height:'auto'}}/></div></td>
-  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_nrfconnect_send_command.jpg" style={{width:'100%', height:'auto'}}/></div></td>
+  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_nrfconnect_write_format.jpg" style={{width:'100%', height:'auto'}}/></div></td>
+  <td style={{padding:'4px'}}><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_nrfconnect_send_command.jpg" style={{width:'100%', height:'auto'}}/></div></td>
 </tr>
 </table>
 
@@ -824,7 +824,7 @@ state=FWD count=14400 rpm=150.0 remain=57600 (8.00 rev) target=72000
 done: 10.00 rev, enc=72000 (0.00 rev past target)
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment2_ble_encoder_motor_log.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_ble_encoder_motor_log.gif" style={{width:700, height:'auto'}}/></div>
 
 ## Experiment 3: Button-Switched RGB LED {#exp-3-led}
 
@@ -980,7 +980,7 @@ The board starts dark. Every press of **KEY** advances the palette by one step, 
 - Third press: blue
 - Fourth press: off again
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Usage/Image/experiment3_button_rgb_sweep.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment3_button_rgb_sweep.gif" style={{width:700, height:'auto'}}/></div>
 
 :::tip
 A press that lands while a sweep is still running is ignored — wait until the last LED has changed color before pressing again.

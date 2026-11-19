@@ -56,7 +56,7 @@ Three examples, easiest first. The first two are the same three moves: you descr
 - **[Example 2: A Path-Drawing Remote](#example-2)** — a page where you draw a path in centimetres and the car drives it segment by segment. Longer, and the agent does most of the work.
 - **[Example 3: Driving What the AI Built](#example-3)** — no new project: the firmware stays as it is, and a phone assistant sends the sentences. The prompt only flashes it, widens the skill and packages it for import.
 
-All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
+All three work in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Pins, wiring and power are in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/).
 
 An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or any other AI coding agent. It reads the project folder, runs the compiler and the uploader, and keeps the serial port open. You decide what should change; it types it, flashes it and tells you what came back.
 

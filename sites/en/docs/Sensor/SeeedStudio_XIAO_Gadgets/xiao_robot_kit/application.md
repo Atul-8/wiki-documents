@@ -49,7 +49,7 @@ Two examples, easiest first — drive the car from a browser page, then from a B
 - **[Application 1: Drive from a Browser](#app-1-browser)** — the board serves its own page over Wi-Fi. Nothing to install.
 - **[Application 2: Send BLE Commands](#app-2-ble)** — the board becomes a BLE peripheral, and any BLE client can write commands to it.
 
-Both projects live in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit), one folder each. Open it when you want to change how the car moves. Pins, wiring and power are covered in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/).
+Both projects live in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit), one folder each. Open it when you want to change how the car moves. Pins, wiring and power are covered in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) and [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/).
 
 ## Application 1: Drive from a Browser over Wi-Fi {#app-1-browser}
 
@@ -132,7 +132,7 @@ Open the monitor when the flash finishes — it drops into a `robot>` prompt. Ty
 
 ### Connect and Write
 
-1. Scan for **XIAO Robot Kit** and connect — the screenshots below use **nRF Connect**, and [Experiment 2 in Hardware Usage](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_usage/#experiment-2-ble-control-of-the-encoder-motor) covers that app in more detail.
+1. Scan for **XIAO Robot Kit** and connect — the screenshots below use **nRF Connect**, and [Experiment 2 in Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/#experiment-2-ble-control-of-the-encoder-motor) covers that app in more detail.
 2. Open the service `a2f39c10-7e4b-4d21-8a61-0f3bc9d15001`, pick the single characteristic `a2f39c11-7e4b-4d21-8a61-0f3bc9d15001` under it, and subscribe to notifications.
 3. Keep the write format at **UTF-8** and write `drive 20 20`.
 
