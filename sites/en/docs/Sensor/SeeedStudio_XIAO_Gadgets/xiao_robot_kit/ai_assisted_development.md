@@ -153,84 +153,8 @@ First locate the repo: run `git remote -v` and check for `github.com/Seeed-Proje
 is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
 Inside the repo use relative paths only — no absolute paths.
 
-You are a senior embedded firmware + web engineer and an autonomous lead. Own the whole feature end to end — do not
-ask for step-by-step details.
-
-**Task.** Build a "path-drawing remote" web page for the XIAO Robot Kit (ESP32-S3, Arduino):
-- Draw a path on a canvas (mouse + touch); scale in **cm** with a grid ruler (changing scale changes real distance).
-- The page converts the path to motion commands and drives the car segment-by-segment over WebSocket.
-- Controls: **zero/calibrate**, **start/run**, **e-stop**, clear — plus live progress (done/remaining cm, current
-segment).
-- Built-in **log window** (mirrors firmware serial + protocol events), so I can send you "log + symptom" for a
-round-2 iteration.
-
-**Reference & hardware reuse.** `examples/xiao_robot_kit_web_remote` — reuse its hardware layer (pins, motors,
-encoders, IMU) and its drive / encoder-odometry / heading-hold algorithm directly; implement in a **new standalone
-folder**, don't modify the example's original files. The new feature **must also keep the example's original remote
-control** working: directional keys / joystick, e-stop, calibrate, etc.
-
-**Environment.** Board is **suspended for debug — no real motion**; verify via logs / protocol acks, not movement.
-Serial `COM59`. The car joins the same Wi-Fi as this PC: SSID `HelloWorld`, password `HelloWorld` (in your own config
-header; don't commit credentials).
-
-**Deliverable.** Flash the final firmware to the board **yourself** (via COM59). Then provide me with: (1) the
-**URL / IP address** where the web page is served (e.g., `http://<device-ip>/`) , obtained from the serial log after
-the device joins Wi-Fi, and (2) a concise **usage guide** explaining how to open the page, draw a path, set the scale,
-calibrate, run, and e-stop — so I can open the page and use it directly. Mark clearly anything not hardware-verified.
-
-**How to work.** Interpret the requirements → write a full spec (architecture, protocol, units, task split) →
-dispatch sub-agents per sub-task (firmware closed-loop drive, canvas, scale, send-down state machine, integration) →
-each sub-task leaves evidence (real commands + output) → **create your own test agent to run black-box tests**
-(drawing, scaling, send-down, e-stop, link-loss, etc.), **and only release after black-box tests pass** → **flash
-the final firmware yourself** → then **report the URL and device IP** along with usage instructions.
-
-**Hard requirements.** UI in cm, firmware in mm/deg; waypoint execution = turn angle + straight segment; implement
-an encoder-odometry closed-loop "drive N mm"; confirm each segment before sending the next; auto-stop on link loss /
-timeout.
-```
-
-### What Comes Back
-
-Take the usage guide it hands back, open the page and start playing.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_path_drawing.gif" style={{width:320, height:'auto'}}/></div>
-
-### If It Misbehaves
-
-Expect bugs on the first pass. LLMs rarely get a complex project right in one go. Keep talking to it: say what went wrong, and for the harder ones paste in the recent log.
-
-```text
-<the symptom, in one sentence — for example: the path turns left but the car turns right>
-<the recent log output, pasted>
-```
-
-The agent wrote the tests and the log lines, so it can read its own output and patch it. The five black-box tests in the prompt are also the first things to suspect: drawing, scaling, send-down, e-stop, link loss.
-
-## 3. Driving What the AI Built {#example-3}
-
-Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
-
-The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and combines them with the device's own peripherals — a gimbal, a camera, a microphone, whatever it carries.
-
-{/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
-*/}
-
-:::tip
-Publishing a skill to Honor devices needs your own Honor developer account. Sign in at **[developer.honor.com](https://developer.honor.com/)**, then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the Honor Robot Phone skill package you already built with Claude Code or Codex.
-:::
-
-### The Prompt
-
-The prompt carries `COM59`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the code, write the skill, package it, draft the form text.
-
-```text
-First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
-is not there, `git clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git` and do everything below inside it.
-Inside the repo use relative paths only — no absolute paths.
-
-**Task.** Bring up `examples/xiao_robot_kit_ble_skill` and hand me a phone skill I can import. It is an ESP-IDF
-project, not Arduino.
+**Task.** Bring up `examples/xiao_robot_kit_ble_skill`, add one command of my own, and hand me a phone skill I can
+import. It is an ESP-IDF project, not Arduino.
 
 1. **Flash it.** Start with the ESP-IDF already installed on this machine — v6.0.2 or newer is what the example
    expects. Adapt the project to it if needed (`CMakeLists.txt`, `sdkconfig.defaults`, APIs that changed) rather
@@ -244,28 +168,36 @@ project, not Arduino.
    firmware really accepts — the name, the arguments, what it does, the line you took it from — and turn that table
    into the skill's intents: one row per command, the Chinese sentence, the English sentence, the exact command
    string. Nothing the firmware accepts may be missing, and nothing it does not accept may appear.
-3. **Teach it to chain.** One sentence often needs several commands in order, not one. Write few-shot examples for
+3. **Add `happy_dance`.** Take the existing greeting/wave dance in `main/dance.c` and the clockwise spin in
+   `main/chassis_action.c` (`CHASSIS_ACTION_SPIN_CLOCKWISE`, one turn per run), and make one new command do both at
+   the same time: the arms wave while the chassis turns clockwise five times in place. Name it `happy_dance` and
+   register it in the console table beside the other dance commands. Compile it, flash it on `COM59`, and run it
+   over Bluetooth yourself — it has to wave and spin at once, not one after the other. Then put `happy_dance` in the
+   skill's intent table with its Chinese and English sentence.
+4. **Teach it to chain.** One sentence often needs several commands in order, not one. Write few-shot examples for
    that: "dance for me and play some music" is the dance command first and the music tool after it, with the dance
    left running; "drive forward while the gimbal follows" is the drive command plus the gimbal tool. The timing
    between them belongs in the skill as well.
-4. **Stay compatible with the base skill.** `skill/honor-robotphone-base/SKILL.md` is the base skill that ships with
+5. **Stay compatible with the base skill.** `skill/honor-robotphone-base/SKILL.md` is the base skill that ships with
    the example. Keep its layout, its device-name question, its UUIDs, its command strings, its durations and its
    tool names exactly as they are — add beside them, never in place of them, so the stock file still works.
-5. **Three ways to talk.** Chinese, English, and the two mixed inside one sentence (`先跳舞 then play music`). Every
+6. **Three ways to talk.** Chinese, English, and the two mixed inside one sentence (`先跳舞 then play music`). Every
    Chinese line keeps its English twin, the intent table matches on either language, and mixed input must not fall
    through to an unknown intent.
-6. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
+7. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
    give me a paste-ready block for the platform form: skill name, one-paragraph description, and the line
    `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`.
 
 Leave the other examples alone. When you are done, report the BLE name from the log, the command table you pulled
-out of `main/`, the files you edited inside `skill/`, the path of the ZIP, and that paste-ready block.
+out of `main/`, the `happy_dance` diff and how it behaved on the board, the files you edited inside `skill/`, the
+path of the ZIP, and that paste-ready block.
 ```
 
 ### What Comes Back
 
 - **The name** the board gave itself, and its last four characters — the phone asks for those once.
 - **The command table** it pulled out of `main/`, next to the rows it added to the skill.
+- **`happy_dance`**, the diff it needed, and the log line from the run.
 - **The chained examples**, so you can see how two commands follow one another.
 - **The ZIP path.**
 - **The form text**, ready to paste into the platform.
