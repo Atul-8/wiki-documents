@@ -217,7 +217,7 @@ The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into y
 */}
 
 :::tip
-Publishing a skill to Honor devices needs your own Honor developer account. Sign in at **[developer.honor.com](https://developer.honor.com/)**, then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the Honor Robot Phone skill package you already built with Claude Code or Codex.
+Nothing has to be changed before you start. The base skill already works as shipped and sits on the YOYO agent store — search the Chinese keyword **机甲小车**, install it, and the car answers. On the board side, flash `examples/xiao_robot_kit_ble_skill/` as it is. The prompt below is only for what you want to add on top.
 :::
 
 ### The Prompt
@@ -261,8 +261,6 @@ paste-ready form block: skill name `xiao_robot-kit`, a one-paragraph description
 `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. State what was
 verified on hardware and what was not.
 ```
-
-None of that is required to use the car. The base skill already works as shipped, and it is on the YOYO agent store — search the Chinese keyword **机甲小车**, install it, and the car answers. The prompt above is only for what you want to add on top.
 
 ### What Comes Back
 
