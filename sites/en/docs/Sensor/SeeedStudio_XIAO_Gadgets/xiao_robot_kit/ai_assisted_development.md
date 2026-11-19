@@ -281,8 +281,8 @@ Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer u
 Everything below needs your Honor account, so the agent stops here.
 
 1. Sign in to the [Honor developer platform](https://developer.honor.com/) and open **Management Center → Ecosystem Services → Agent Services**. Accept the agreements on the first visit; on a company account, check that it carries the YOYO agent permission.
-2. Open **My Skills → Import Skill**, upload the ZIP, and paste the block the agent drafted. The allowed-tools line has to be saved in this form even though it also sits inside `SKILL.md` — without it the skill fails to load on the phone.
-3. **Save, review, publish.** Save the skill and try it in the chat panel on the right — one sentence in, one action out; if it hedges, tighten the `description` and the intent table, not the firmware. Then send it through the security review and publish, choosing **Private Release**. Install it on the phone from **Skill Store → My Skills → Private Skills**. Private release is the path this kit is meant for: fast iteration, no public listing.
+2. Open **My Skills → Import Skill** and upload the ZIP.
+3. **Review, then publish.** Click the security review, publish, and choose **Private Release**. Install it on the phone from **Skill Store → My Skills → Private Skills**.
 
 {/* IMAGE SLOT — screenshot: skill import page and the chat debug panel, with the allowed-tools field called out
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_platform.jpg" style={{width:700, height:'auto'}}/></div>
