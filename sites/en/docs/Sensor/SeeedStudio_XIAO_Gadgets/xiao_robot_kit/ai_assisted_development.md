@@ -220,9 +220,9 @@ The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into y
 Publishing a skill to Honor devices needs your own Honor developer account. Sign in at [developer.honor.com](https://developer.honor.com/), then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the skill Claude Code or Codex wrote for you.
 :::
 
-### What the Project Is Really About
+### The Core Is the Command Set
 
-**Clear, short commands.** The Bluetooth commands are the bridge of this project. Everything else is a wrapper around them.
+**Short and clear.** The Bluetooth commands are the bridge of this project. Everything else is a wrapper around them.
 
 A skill for an AI device does one thing: it acts for you, the way a debugger would — sending those commands to the board — and then joins them with whatever else your device can do, its gimbal, its camera, its voice.
 
