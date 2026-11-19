@@ -66,22 +66,22 @@ The car body is the open part. If you want to print it, the 3D files are in the 
 
 ### Software Preparation
 
-The board side is one ESP-IDF project, `examples/xiao_robot_kit_ble_skill/`, one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Build and flash it as it is.
+Four pages cover the paths around this project:
 
 - [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) — the kit, the tools and the first flash, if the board is new.
 - [Application](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) — Application 2 walks the ESP-IDF install, the target and the commands that put this project on the board.
 - [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/) — pins, motors and servos, when you want to change what the car does.
 - [AI-Assisted Development](https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/) — the agent route, if you would rather describe a change than type it.
 
-On the phone, install the base skill from the YOYO agent store: search the Chinese keyword **机甲小车** and install. The car answers once it is connected, and no developer account is needed for this part.
+## How to Use
 
-## What Comes Back
+On the board, `examples/xiao_robot_kit_ble_skill/` is an ESP-IDF project, one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Install ESP-IDF and the **ESP-IDF extension** for VS Code, then build and flash the folder as it is — [Application, Application 2](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) walks through that install, the target and the flash.
 
-Install it from the store, connect, and the car is ready — that is the whole step.
+On the phone, install the base skill from the YOYO agent store. Open it, search the Chinese keyword **机甲小车** and install. The car answers as soon as it is connected, and no developer account is needed for this part.
 
 Then talk to YOYO the way you would talk to a person: **开心一下**, "cheer up", "happy dance". It works out the intent by itself and the car starts moving. The clip below is from the launch stage.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_honor_robot_phone_demo.gif" style={{width:320, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_honor_robot_phone_demo.gif" style={{width:520, height:'auto'}}/></div>
 
 ## How to Deploy a Custom Skill in YOYO
 
