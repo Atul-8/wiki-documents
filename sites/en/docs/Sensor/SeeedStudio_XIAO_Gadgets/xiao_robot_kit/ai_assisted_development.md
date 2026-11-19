@@ -69,7 +69,7 @@ An *agent* here is a tool that acts on its own: Claude Code, Codex, Cursor or an
 
 Install whichever one you pick from the vendor's own page — everything below starts once it is running. Start it in any folder you can write to, not necessarily the repository. Say `test` first: an answer means the tool is running.
 
-Every example runs on the same car body. If you want to print it yourself, the 3D files are under **Mechanical Design** in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources).
+Every example runs on the same car body. If you want to print it yourself, the 3D files are in the **Resources** section of [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources), under **Mechanical Design**.
 
 :::tip
 Examples 1 and 2 let the agent flash the board and read its serial port. To upload by hand instead, follow the Arduino IDE steps in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/).

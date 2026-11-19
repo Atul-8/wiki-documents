@@ -60,7 +60,7 @@ Upload one project and the kit becomes a web server: the page it serves is the e
 - A **XIAO Robot Kit** with a charged battery on the **battery connector** — the motors pull more than a USB port can give
 - A phone or laptop on the same Wi-Fi network as the board
 - Arduino IDE with the **esp32 core 3.x** installed, as described in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/)
-- The car body this runs on — if you want to print it, the 3D files are under **Mechanical Design** in [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources)
+- The car body this runs on — if you want to print it, the 3D files are in the **Resources** section of [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/#resources), under **Mechanical Design**
 
 ### Set Your Wi-Fi
 
