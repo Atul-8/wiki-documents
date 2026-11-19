@@ -98,7 +98,7 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
 
 ### XIAO Robot Board
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/XIAO_Robot_Board_Overview_all_annotated.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/XIAO_Robot_Board_Overview_all_annotated.png" style={{width:700, height:'auto'}}/></div>
 
 Motor and servo connectors, the IMU, the two USB-C ports, the power switch and the battery connector all sit on this board. Later sections use the same names.
 
@@ -152,13 +152,13 @@ A `Dxx` marking is **not** a GPIO number. For example, `D11` maps to `GPIO38`.
 
 Use a **USB-C data cable** to connect the USB-C port on the **XIAO ESP32-S3 Plus** to your computer, then feed the kit's bottom USB-C / battery port from a separate power source such as a power bank or a battery.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/demo_hardware_connection1.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/demo_hardware_connection1.png" style={{width:700, height:'auto'}}/></div>
 
 ##### Method 2
 
 Use a **USB-C data cable** to connect the kit to your computer through the bottom USB-C port, leaving the USB-C port on the **XIAO ESP32-S3 Plus** unplugged. Slide the power switch to **ON**. Note: this method requires the computer's USB-C port to be backed by a self-powered dock or hub, so that the supply current is sufficient.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/demo_hardware_connection2.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/demo_hardware_connection2.png" style={{width:700, height:'auto'}}/></div>
 
 :::caution Use a data cable
 A charge-only cable shows up as no COM port, or the device does not respond at all — swap in a data cable first.
