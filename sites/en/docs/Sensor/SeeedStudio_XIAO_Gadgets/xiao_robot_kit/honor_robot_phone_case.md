@@ -23,23 +23,6 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/
 
 # Honor Robot Phone Case Study
 
-<div class="table-center">
-<table align="center">
-  <tr>
-    <th>XIAO Robot Kit</th>
-    <th>XIAO Robot Board</th>
-  </tr>
-  <tr>
-    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/bazaar_xiao_robot_board1.jpg" style={{width:320, height:'auto'}}/></div></td>
-    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/bazaar_xiao_robot_board1.jpg" style={{width:320, height:'auto'}}/></div></td>
-  </tr>
-  <tr>
-    <td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/" target="_blank"><strong><span><font color={'FFFFFF'} size={'4'}> Get One Now 🖱️</font></span></strong></a></div></td>
-    <td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/" target="_blank"><strong><span><font color={'FFFFFF'} size={'4'}> Get One Now 🖱️</font></span></strong></a></div></td>
-  </tr>
-</table>
-</div>
-
 ## Overview
 
 The **Honor Robot Phone** is the AI brain. The **XIAO Robot Kit** is the body. Together they make a co-branded rover: the phone decides, the kit moves.
@@ -58,6 +41,23 @@ For the full story and the motion on stage, read Seeed Studio's post: **[Seeed S
 
 You need the **[XIAO Robot Kit](https://www.seeedstudio.com/XIAO-Robot-Kit-p-100058302.html?utm_source=wiki)**, a USB-C **data** cable, and an Honor phone running the YOYO agent — the **Robot Phone** is what the demo uses, and any Honor phone with YOYO will do.
 
+<div class="table-center">
+<table align="center">
+  <tr>
+    <th>XIAO Robot Kit</th>
+    <th>XIAO Robot Board</th>
+  </tr>
+  <tr>
+    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/bazaar_xiao_robot_board1.jpg" style={{width:320, height:'auto'}}/></div></td>
+    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/bazaar_xiao_robot_board1.jpg" style={{width:320, height:'auto'}}/></div></td>
+  </tr>
+  <tr>
+    <td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/" target="_blank"><strong><span><font color={'FFFFFF'} size={'4'}> Get One Now 🖱️</font></span></strong></a></div></td>
+    <td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://wiki.seeedstudio.com/xiao_robot_kit_honor_robot_phone_case/" target="_blank"><strong><span><font color={'FFFFFF'} size={'4'}> Get One Now 🖱️</font></span></strong></a></div></td>
+  </tr>
+</table>
+</div>
+
 :::tip
 Motors and servos draw a large current. Power the kit from the **battery connector** when you drive them — a computer's USB port alone can be too weak.
 :::
@@ -66,9 +66,14 @@ The car body is the open part. If you want to print it, the 3D files are in the 
 
 ### Software Preparation
 
-On the board, `examples/xiao_robot_kit_ble_skill/` is an **ESP-IDF** project, one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Install ESP-IDF and the **ESP-IDF extension** for VS Code, then build and flash the folder as it is — [Application, Application 2](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) walks through that install, the target and the flash.
+The board side is one ESP-IDF project, `examples/xiao_robot_kit_ble_skill/`, one folder in the [example repository](https://github.com/Seeed-Projects/XIAO-Robot-Kit). Build and flash it as it is.
 
-On the phone, install the base skill from the YOYO agent store. Open it, search the Chinese keyword **机甲小车** and install. The car answers as soon as it is connected, and no developer account is needed for this part.
+- [Getting Started](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) — the kit, the tools and the first flash, if the board is new.
+- [Application](https://wiki.seeedstudio.com/xiao_robot_kit_application/#app-2-ble) — Application 2 walks the ESP-IDF install, the target and the commands that put this project on the board.
+- [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/) — pins, motors and servos, when you want to change what the car does.
+- [AI-Assisted Development](https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/) — the agent route, if you would rather describe a change than type it.
+
+On the phone, install the base skill from the YOYO agent store: search the Chinese keyword **机甲小车** and install. The car answers once it is connected, and no developer account is needed for this part.
 
 ## What Comes Back
 
