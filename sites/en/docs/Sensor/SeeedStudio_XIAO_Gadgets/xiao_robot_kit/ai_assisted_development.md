@@ -16,10 +16,10 @@ slug: /xiao_robot_kit_ai_assisted_development
 sku: 100058302
 sidebar_position: 4
 last_update:
-  date: 11/18/2026
+  date: 11/19/2026
   author: Atul
 createdAt: '2026-11-13'
-updatedAt: '2026-11-18'
+updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/
 ---
 
@@ -222,48 +222,55 @@ Publishing a skill to Honor devices needs your own Honor developer account. Sign
 
 ### The Prompt
 
-The prompt carries `COM59`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the code, write the skill, package it, draft the form text.
+The prompt carries `COM59`. Change it before you paste. It builds, flashes, reads the firmware and rewrites the skill — everything on the board side of the account wall.
 
 ```text
-First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`; clone it if it
-is missing, then work inside it with relative paths only.
+Locate the repository: run `git remote -v`, confirm `github.com/Seeed-Projects/XIAO-Robot-Kit`, clone it if
+missing, and work inside it with relative paths. Read `AGENTS.md` and the project skill first.
 
-**Task.** Bring up `examples/xiao_robot_kit_ble_skill` (ESP-IDF, not Arduino), add one command of my own, and hand me
-a phone skill I can import.
+Rules: verify on the target; never guess hardware; keep the firmware layered and the ISRs short; do not commit or
+push; leave the other examples alone; put no machine-specific build steps, hosts or paths into the repo or the skill.
 
-1. **Flash it.** Build with the ESP-IDF already installed here, adapting the project if the version differs. Only if
-   that really fails, install v6.0.2 and say which errors forced it. Flash on `COM59` and give me the BLE device
-   name from the monitor.
-2. **Read the firmware.** From `main/main.c` follow the console command table into `ble_motor.c` (Bluetooth writes
-   hit the same dispatcher), then `dance.c`, `chassis_action.c`, `arm_action.c` and `servo.c`. List every command it
-   really accepts — name, arguments, effect, source line — and make that list the skill's intents, each with its
-   Chinese and English sentence.
-3. **Add `happy_dance`.** Combine the greeting/wave dance in `dance.c` with the clockwise spin in `chassis_action.c`
-   (one turn per run), so the arms wave while the car spins clockwise five times in place. Register it next to the
-   other dance commands, build, flash, run it over Bluetooth yourself, then add it to the skill.
-4. **Chain commands.** One sentence can need several calls in order: "dance and play some music" is the dance command
-   then the music tool, dance still running; "drive forward while the gimbal follows" is drive plus gimbal. Write
-   those few-shot examples into the skill, timing included.
-5. **Keep the base skill working.** `skill/honor-robotphone-base/SKILL.md` ships with the example — keep its layout,
-   its device-name question, its UUIDs, its command strings, its durations and its tool names, and add beside them.
-6. **Chinese, English, mixed.** Every Chinese line keeps its English twin, the intent table matches either language,
-   and `先跳舞 then play music` must not fall through to an unknown intent.
-7. **Package it.** In `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, and give
-   me a paste-ready form block: skill name, one-paragraph description, and the tool line
-   `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`.
+1. Build and flash
+Build `examples/xiao_robot_kit_ble_skill` with the ESP-IDF already installed, adapting the project if the version
+differs. Only if it truly cannot build, ask permission, install the version the repo documents (v6.0.2 or newer), and
+say which errors forced it. Flash on `COM59`, read the monitor, and report the BLE name exactly as logged, plus the
+address. If the phone shows a truncated or lowercase name such as `xiao-robot-ki`, use it verbatim and confirm the
+device by service UUID; fix the prompt, not the firmware, unless the advertised name itself is wrong.
 
-Leave the other examples alone. Report the BLE name, the command list from `main/`, the `happy_dance` diff and how it
-ran, the files you edited under `skill/`, the ZIP path, and that form block.
+2. Read the firmware
+Follow `main/main.c` into `ble_motor.c` (BLE writes use the same dispatcher), then `dance.c`, `chassis_action.c`,
+`arm_action.c` and `servo.c`. List every command it really accepts — name, arguments, effect, source line — and give
+each a Chinese and an English sentence. Include durations and interlocks: `stop` vs `armstop`, any chassis action
+cancels a dance, `forward` runs until `stop` while `move_forward` is one second.
+
+3. Skill
+Keep the base skill's layout, device-name question, UUIDs, command strings, durations and tool names; add beside
+them. Every Chinese line keeps an English twin, and mixed input such as `先跳舞 then play music` must resolve, not fall
+through. One request is one round: the whole BLE `command_array`, the music and the gimbal are dispatched together,
+BLE first (the phone agent stays alive for only about 10 seconds); never split a show, never schedule a trailing
+`stop`, and make every delay at least the previous action's duration. Describe long gimbal scripts in four-beat bars
+(466 ms per beat), never seconds; short emotions use one atomic `operateGimbal`. `happy_dance` makes the wheels turn
+so the car sways back and forth in place while both arms wave — no full spins; if the firmware still spins, change it
+to match. The skill contains no build, flash or deploy steps.
+
+4. Package and report
+In `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md` and verify the archive holds
+one root `SKILL.md`. Report the BLE name, the command list, every file edited under `skill/`, the ZIP path, and a
+paste-ready form block: skill name `xiao_robot-kit`, a one-paragraph description, and the tool line
+`basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`. State what was
+verified on hardware and what was not.
 ```
+
+None of that is required to use the car. The base skill already works as shipped, and it is on the YOYO agent store — search the Chinese keyword **机甲小车**, install it, and the car answers. The prompt above is only for what you want to add on top.
 
 ### What Comes Back
 
-- **The name** the board gave itself, and its last four characters — the phone asks for those once.
-- **The command table** it pulled out of `main/`, next to the rows it added to the skill.
-- **`happy_dance`**, the diff it needed, and the log line from the run.
-- **The chained examples**, so you can see how two commands follow one another.
-- **The ZIP path.**
-- **The form text**, ready to paste into the platform.
+- **The BLE name** exactly as the monitor logged it, plus the address.
+- **The command list** it pulled out of `main/`, with durations and interlocks.
+- **What ran on hardware** and what it could only reason about.
+- **The files edited** under `skill/`, and the ZIP path.
+- **The form block**, skill name `xiao_robot-kit`, ready to paste into the platform.
 
 {/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
