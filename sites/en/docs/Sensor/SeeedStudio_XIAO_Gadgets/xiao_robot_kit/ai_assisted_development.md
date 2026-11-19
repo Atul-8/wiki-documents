@@ -290,35 +290,6 @@ Everything below needs your Honor account, so the agent stops here.
 Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
 :::
 
-### Talk to It
-
-The first request asks for those last four characters and keeps them. After that, plain sentences in either language:
-
-```text
-Go forward for two seconds
-Left wheel 20, right wheel 80, for two seconds
-Say hello
-Dance
-Stop
-```
-
-Wheels off the ground for the first one.
-
-{/* IMAGE SLOT — screenshot: one request and the reply on the phone, portrait
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_chat.jpg" style={{width:320, height:'auto'}}/></div>
-*/}
-
-### Where It Breaks
-
-- **The assistant lives about ten seconds per turn.** A long move has to go out in one turn and end by itself; a "stop it later" step never runs.
-- **The gimbal takes no duration and no count.** Short moves get one gesture; long ones are described in beats.
-- **Nothing times out.** An untimed speed keeps running until you say stop or the Bluetooth link drops.
-- **Bilingual is words, not a switch.** The matching happens in `description` and the intent table, so a sentence the model ignores is a sentence that is not in there yet.
-
-The skill maps a sentence straight onto the firmware's own commands — `speed 50 50 2000`, `greeting`, `dance_new_believer` — so adding one never means re-flashing. Nothing has to be pre-baked as a `FORWARD` or a `WAVE` keyword.
-
-If you would rather send the frames yourself, the UUIDs and the `M|left|right|$` format are in the example's own README.
-
 ## FAQs
 
 ### Q1: It reports the edit, but nothing changed
