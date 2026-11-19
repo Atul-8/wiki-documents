@@ -217,7 +217,7 @@ The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into y
 */}
 
 :::tip
-Publishing a skill to Honor devices needs your own Honor developer account. Sign in at [developer.honor.com](https://developer.honor.com/), then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the skill Claude Code or Codex wrote for you.
+Publishing a skill to Honor devices needs your own Honor developer account. Sign in at **[developer.honor.com](https://developer.honor.com/)**, then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the Honor Robot Phone skill package you already built with Claude Code or Codex.
 :::
 
 ### The Core Is the Command Set
