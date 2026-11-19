@@ -99,10 +99,6 @@ Everything below needs your Honor account.
 Menu names and the Bluetooth capability follow Honor's own guide — check [the skill integration guide](https://developer.honor.com/cn/doc/guides/101776) when a label has moved.
 :::
 
-:::tip
-The UUIDs and the `M|left|right|$` frame format are in the example's own README, under `examples/xiao_robot_kit_ble_skill/`.
-:::
-
 ## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
