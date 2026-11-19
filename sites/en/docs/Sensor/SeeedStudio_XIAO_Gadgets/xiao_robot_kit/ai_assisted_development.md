@@ -268,12 +268,6 @@ Leave the other examples alone. When you are done, report the BLE name from the 
 - **The ZIP path.**
 - **The form text**, ready to paste into the platform.
 
-```text
-BLE device name: XIAO-Robot-Kit-3C7A (default from MAC)
-```
-
-Write it on the body while the board is in your hand. That name comes from the last two bytes of the Bluetooth address, so a whole batch flashed from one image never collides; `btname set XIAO-Robot-Kit-01` renames one car if you would rather have a number on the label.
-
 {/* IMAGE SLOT — screenshot: SKILL.md with the Chinese and the English line side by side
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_bilingual.jpg" style={{width:700, height:'auto'}}/></div>
 */}
