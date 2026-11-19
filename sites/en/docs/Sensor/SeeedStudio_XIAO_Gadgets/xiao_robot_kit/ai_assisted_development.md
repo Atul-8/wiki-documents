@@ -220,15 +220,13 @@ The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into y
 Publishing a skill to Honor devices needs your own Honor developer account. Sign in at [developer.honor.com](https://developer.honor.com/), then **Management Center → Ecosystem Services → Agent Services → My Skills → Import Skill**, and load the skill Claude Code or Codex wrote for you.
 :::
 
-### What Travels Between Hosts
+### What the Project Is Really About
 
-Three things, and only the third one is replaceable:
+**Clear, short commands.** The Bluetooth commands are the bridge of this project. Everything else is a wrapper around them.
 
-- **The contract.** The firmware keeps one dispatcher behind every channel: `speed 50 50 2000`, `greeting`, `dance_new_believer`, and the `M|left|right|$` frame over Bluetooth. Anything that can write to one of those channels drives the car — the USB serial console, the BLE characteristic, a Wi-Fi page like Example 2, or the Grove UART at `TX = D6` / `RX = D7`.
-- **The description file.** An agent has to be told what exists. On a phone it is `SKILL.md`; on a computer it is the prompt itself. Same content, different container.
-- **The host.** The phone brings a gimbal, a camera and its own model. A desktop agent brings a compiler and a flasher. Neither one changes the firmware.
+A skill for an AI device does one thing: it acts for you, the way a debugger would — sending those commands to the board — and then joins them with whatever else your device can do, its gimbal, its camera, its voice.
 
-So the recipe is: keep a small command set, keep it reachable from more than one channel, and write down in plain words what each command does. Swap the host whenever you like.
+So the command set is the part to get right. Keep it short, keep it described in plain words, and the host can be whatever you like.
 
 ### The Prompt
 
