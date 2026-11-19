@@ -210,7 +210,7 @@ The agent wrote the tests and the log lines, so it can read its own output and p
 
 Examples 1 and 2 showed how to build a project with AI. This one shows how to link that project to a third-party AI device — how to make the AI write the connection.
 
-The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and joins them with the device's own gimbal, camera and voice.
+The **Honor Robot Phone** is what we demonstrate with, but you can DIY it into your own AI device. What this really is: one skill for the AI device you already carry, so it understands plain words, breaks the request down and schedules its own tools. The core is the command set — the Bluetooth commands are the bridge. The skill only sends them for you, the way a debugger would, and combines them with the device's own peripherals — a gimbal, a camera, a microphone, whatever it carries.
 
 {/* IMAGE SLOT — product shot: the kit and the Robot Phone in one frame, car mid-move
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_skill_kit.jpg" style={{width:620, height:'auto'}}/></div>
