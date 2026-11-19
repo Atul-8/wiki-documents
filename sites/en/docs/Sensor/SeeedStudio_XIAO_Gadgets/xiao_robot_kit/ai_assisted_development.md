@@ -222,7 +222,7 @@ Publishing a skill to Honor devices needs your own Honor developer account. Sign
 
 ### The Prompt
 
-The prompt carries `COM5`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the name, rewrite the skill, package it, draft the form text.
+The prompt carries `COM59`. Change it before you paste. It does everything on this side of the account wall — build, flash, read the code, write the skill, package it, draft the form text.
 
 ```text
 First locate the repo: run `git remote -v` and check for `github.com/Seeed-Projects/XIAO-Robot-Kit`. If that remote
@@ -236,27 +236,37 @@ project, not Arduino.
    expects. Adapt the project to it if needed (`CMakeLists.txt`, `sdkconfig.defaults`, APIs that changed) rather
    than switching toolchains. Only if that build is genuinely unusable after a real attempt — a missing component,
    an API the version never had — install the recommended ESP-IDF v6.0.2, and tell me which build errors made you
-   do it. Then flash the board on `COM5`, keep the serial monitor open until it prints the BLE device name, and
-   give me that name, its last four characters and the firmware line above it. If the build fails, fix it and say
-   what you changed.
-2. **Make the skill bilingual.** `skill/honor-robotphone-base/SKILL.md` is written for Chinese input only. Keep every
-   Chinese sentence and add the English equivalent beside it: the `description` in the frontmatter, the question it
-   asks for the device name, the intent-to-command tables, and the timing rules.
-3. **Cover the whole command set.** Read the command dispatcher in `main/` and compare it with the skill's intent
-   table. Add every command the firmware actually accepts but the table never mentions, one example sentence each.
-   Do not invent commands, and do not change the UUIDs, the command strings, the durations or the tool names.
-4. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
+   do it. Flash the board on `COM59`, keep the serial monitor open until it prints the BLE device name, and give me
+   that name plus the firmware line above it. If the build fails, fix it and say what you changed.
+2. **Read the firmware from `main()`.** Start at `main/main.c` and walk the call chain down: the console command
+   table, `main/ble_motor.c` (anything written over Bluetooth lands in the same dispatcher), then `main/dance.c`,
+   `main/chassis_action.c`, `main/arm_action.c` and `main/servo.c` behind it. Build a table of every command the
+   firmware really accepts — the name, the arguments, what it does, the line you took it from — and turn that table
+   into the skill's intents: one row per command, the Chinese sentence, the English sentence, the exact command
+   string. Nothing the firmware accepts may be missing, and nothing it does not accept may appear.
+3. **Teach it to chain.** One sentence often needs several commands in order, not one. Write few-shot examples for
+   that: "dance for me and play some music" is the dance command first and the music tool after it, with the dance
+   left running; "drive forward while the gimbal follows" is the drive command plus the gimbal tool. The timing
+   between them belongs in the skill as well.
+4. **Stay compatible with the base skill.** `skill/honor-robotphone-base/SKILL.md` is the base skill that ships with
+   the example. Keep its layout, its device-name question, its UUIDs, its command strings, its durations and its
+   tool names exactly as they are — add beside them, never in place of them, so the stock file still works.
+5. **Three ways to talk.** Chinese, English, and the two mixed inside one sentence (`先跳舞 then play music`). Every
+   Chinese line keeps its English twin, the intent table matches on either language, and mixed input must not fall
+   through to an unknown intent.
+6. **Package it.** From `skill/honor-robotphone-base` run `zip -j ../honor-robotphone-base-skill.zip SKILL.md`, then
    give me a paste-ready block for the platform form: skill name, one-paragraph description, and the line
    `basicGimbal,operateGimbal,generateGimbal,playMusic,operateMusic,ble_send_command,skill_exit`.
 
-Leave the other examples alone. When you are done, report the BLE name from the log, the files you edited inside
-`skill/`, the path of the ZIP, and that paste-ready block.
+Leave the other examples alone. When you are done, report the BLE name from the log, the command table you pulled
+out of `main/`, the files you edited inside `skill/`, the path of the ZIP, and that paste-ready block.
 ```
 
 ### What Comes Back
 
 - **The name** the board gave itself, and its last four characters — the phone asks for those once.
-- **The skill diff**, Chinese and English side by side, plus any command that was missing from the table.
+- **The command table** it pulled out of `main/`, next to the rows it added to the skill.
+- **The chained examples**, so you can see how two commands follow one another.
 - **The ZIP path.**
 - **The form text**, ready to paste into the platform.
 
