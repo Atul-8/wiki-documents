@@ -81,7 +81,7 @@ On the phone, install the base skill from the YOYO agent store. Open it, search 
 
 Then talk to YOYO the way you would talk to a person: "cheer up", "happy dance". It works out the intent by itself and the car starts moving. The clip below is from the launch stage.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_honor_robot_phone_demo.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/AI_Assisted_Development/Image/ai_agent_honor_robot_phone_demo.gif" style={{width:1000, height:'auto'}}/></div>
 
 ## How to Deploy a Custom Skill in YOYO
 
