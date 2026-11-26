@@ -51,8 +51,8 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
     <tr><th>Component</th><th>Specification</th><th>Details</th></tr>
   </thead>
   <tbody>
-    <tr><td rowspan="21">XIAO Robot Board</td><td>Main Controller</td><td>Seeed Studio XIAO ESP32-S3 Plus</td></tr>
-    <tr><td>Processor</td><td>Xtensa LX7 Dual-Core 32-bit Processor, up to 240 MHz</td></tr>
+    <tr><td rowspan="22"><strong>XIAO Robot Board</strong></td><td>Main Controller</td><td>Seeed Studio XIAO ESP32-S3 Plus</td></tr>
+    <tr><td>Processor</td><td>ESP32-S3R8, Xtensa LX7 Dual-Core 32-bit Processor, up to 240 MHz</td></tr>
     <tr><td>PSRAM</td><td>8 MB</td></tr>
     <tr><td>Flash</td><td>16 MB</td></tr>
     <tr><td>Wireless Connectivity</td><td>2.4 GHz Wi-Fi (802.11 b/g/n), Bluetooth LE 5.0</td></tr>
@@ -72,7 +72,8 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
     <tr><td>Onboard Buttons</td><td>1 × User Button<br />1 × Reset Button</td></tr>
     <tr><td>Status Indicators</td><td>1 × Power LED<br />1 × Charging LED</td></tr>
     <tr><td>Development Environment</td><td>Arduino / ESP-IDF</td></tr>
-    <tr><td rowspan="11">N20 Encoder Motors</td><td>Motor Type</td><td>Brushed DC Geared Motor with Quadrature Encoder</td></tr>
+    <tr><td>Dimensions</td><td>65 × 72 × 10 mm</td></tr>
+    <tr><td rowspan="11"><strong>N20 Encoder Motors</strong></td><td>Motor Type</td><td>Brushed DC Geared Motor with Quadrature Encoder</td></tr>
     <tr><td>Operating Voltage</td><td>2.5–5.5 V DC</td></tr>
     <tr><td>Gear Ratio</td><td>101:1</td></tr>
     <tr><td>No-Load Speed</td><td>170 RPM ±10%</td></tr>
@@ -83,7 +84,7 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
     <tr><td>Output Shaft</td><td>Ø3 mm D-Shaft, 8 mm Length</td></tr>
     <tr><td>Connection</td><td>6-Pin Motor &amp; Encoder Harness</td></tr>
     <tr><td>Weight</td><td>Approx. 14.8 g</td></tr>
-    <tr><td rowspan="16">Feetech FT1190M Servos</td><td>Model</td><td>Customized FT1190M (FT-1190-C016)</td></tr>
+    <tr><td rowspan="16"><strong>Feetech FT1190M Servos</strong></td><td>Model</td><td>Customized FT1190M (FT-1190-C016)</td></tr>
     <tr><td>Motor &amp; Gears</td><td>Coreless Motor, Metal Gears</td></tr>
     <tr><td>Input Voltage</td><td>3.3–7.4 V DC</td></tr>
     <tr><td>Control Method</td><td>PWM</td></tr>
@@ -99,10 +100,12 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
     <tr><td>Cable Length</td><td>150 ± 5 mm</td></tr>
     <tr><td>Dimensions</td><td>23.2 × 12.1 × 25.25 mm</td></tr>
     <tr><td>Weight</td><td>13 ± 2 g</td></tr>
-    <tr><td rowspan="2">Wheels</td><td>Drive Wheels</td><td>Ø34 × 6.5 mm, 3 mm D-Shaft Mount</td></tr>
+    <tr><td rowspan="2"><strong>Wheels</strong></td><td>Drive Wheels</td><td>Ø34 × 6.5 mm, 3 mm D-Shaft Mount</td></tr>
     <tr><td>Ball Casters</td><td>25 × 25 × 13 mm (L × W × H), with Steel Ball</td></tr>
   </tbody>
 </table>
+
+> **Note:** The servo ports on the XIAO Robot Board provide 5V power. Motor and servo performance varies depending on the supply voltage and mechanical load.
 
 ### Features
 
