@@ -88,11 +88,25 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
 
 ### Features
 
-- **Build your own robot**: the electronics are done, so the structure is the part you get to invent. Print a wheeled chassis, or a character with moving arms.
-- **More ways to move, sense and interact**: two independently driven wheels, four servo channels and a 6-axis IMU, plus the two FT1190M metal-gear servos that come in the kit.
-- **Encoder feedback**: each N20 motor reports how far its wheel has actually turned, so a sketch can measure motion instead of assuming it from a delay.
-- **Wireless**: Wi-Fi and Bluetooth LE on the ESP32-S3 Plus, enough for a phone-controlled robot or a link to an external AI application.
-- **AI-assisted coding**: describe the behavior you want and let a coding agent such as Codex or Claude Code write the Arduino sketch with you.
+- **All-in-One Robot Controller**<br/>
+  Designed specifically for robotics, the XIAO Robot Board brings processing, motor control, servo control, motion sensing, wireless connectivity, and power management together on a single board. Spend less time wiring separate modules and more time building the robot you actually want.
+
+- **Move with Feedback. Act with Freedom.**<br/>
+  Go beyond basic motor driving. Two independent DC motor channels with quadrature encoder interfaces provide the foundation for speed measurement, distance estimation, and closed-loop motion control. Four additional PWM servo channels let you add robotic arms, grippers, moving joints, and other custom mechanisms.
+
+- **Sense More. Build More.**<br/>
+  Give your robot a sense of motion and room to grow. The onboard 6-axis IMU combines a 3-axis accelerometer and a 3-axis gyroscope for motion and orientation sensing. Four dedicated Grove expansion ports let you connect compatible distance sensors, displays, communication modules, and RGB lighting.
+
+- **Power Your Robot, Your Way.**<br/>
+  Power your robot with the flexibility of 5V USB-C or a 7.4V LiPo battery. Use a compatible USB power bank, power adapter, or computer for development and lighter-load projects, or choose a suitable LiPo battery for more demanding builds. Integrated battery charging and power management simplify the power design for your controller, motors, and servos.
+
+- **Connected by Design**<br/>
+  With built-in 2.4 GHz Wi-Fi and Bluetooth LE powered by the ESP32-S3, your robot can communicate beyond its physical boundaries. Develop wireless remote controls, exchange sensor data, or connect your robot to external applications and AI systems through your own software.
+
+- **From Code to Motion**<br/>
+  Build with the tools you already know, or explore a new way to create. Develop robot behaviors with Arduino or ESP-IDF, and use AI coding agents such as Codex or Claude Code to assist with programming, debugging, and prototyping. Turn your ideas into code, and your code into real-world motion.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/all_in_one_robot_controller.png" style={{width:700, height:'auto'}}/></div>
 
 ## Hardware Overview
 
