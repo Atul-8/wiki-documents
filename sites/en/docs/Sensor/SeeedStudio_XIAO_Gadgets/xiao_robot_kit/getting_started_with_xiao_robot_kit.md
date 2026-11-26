@@ -110,7 +110,7 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
   Designed specifically for robotics, the XIAO Robot Board brings processing, motor control, servo control, motion sensing, wireless connectivity, and power management together on a single board. Spend less time wiring separate modules and more time building the robot you actually want.
 
 - **Move with Feedback. Act with Freedom.**<br/>
-  Go beyond basic motor driving. Two independent DC motor channels with quadrature encoder interfaces provide the foundation for speed measurement, distance estimation, and closed-loop motion control. Four additional PWM servo channels let you add robotic arms, grippers, moving joints, and other custom mechanisms.
+  Go beyond basic motor driving. Two independent DC motor channels with quadrature encoder interfaces provide the foundation for speed measurement, distance estimation, and closed-loop motion control. Four PWM servo channels let you create pan-tilt systems, steering mechanisms, moving joints, and other custom robotic mechanisms.
 
 - **Sense More. Build More.**<br/>
   Give your robot a sense of motion and room to grow. The onboard 6-axis IMU combines a 3-axis accelerometer and a 3-axis gyroscope for motion and orientation sensing. Four dedicated Grove expansion ports let you connect compatible distance sensors, displays, communication modules, and RGB lighting.
