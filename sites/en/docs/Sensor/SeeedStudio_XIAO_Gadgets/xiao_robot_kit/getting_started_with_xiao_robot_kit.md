@@ -95,7 +95,10 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
 - **From Code to Motion**<br/>
   Build with the tools you already know, or explore a new way to create. Develop robot behaviors with Arduino or ESP-IDF, and use AI coding agents such as Codex or Claude Code to assist with programming, debugging, and prototyping. Turn your ideas into code, and your code into real-world motion.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/all_in_one_robot_controller.png" style={{width:700, height:'auto'}}/></div>
+<div style={{display:'flex', justifyContent:'space-between', alignItems:'center', width:'90%', marginLeft:'5%'}}>
+  <div style={{flex:1}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/all_in_one_robot_controller.png" style={{width:'100%', height:'auto'}}/></div>
+  <div style={{flex:1}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/one_kit_endless_creations.png" style={{width:'100%', height:'auto'}}/></div>
+</div>
 
 ## Hardware Overview
 
