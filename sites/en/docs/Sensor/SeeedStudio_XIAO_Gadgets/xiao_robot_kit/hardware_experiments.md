@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/
 
 # Hardware Experiments
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/XIAO_Robot_Board_Overview_all_annotated.png" style={{width:700, height:'auto'}} /></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/XIAO_Robot_Board_Overview_all_annotated_251126.png" style={{width:700, height:'auto'}} /></div>
 
 ## Overview
 
