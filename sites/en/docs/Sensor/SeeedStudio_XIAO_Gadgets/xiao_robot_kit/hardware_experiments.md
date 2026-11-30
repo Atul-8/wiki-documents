@@ -42,7 +42,7 @@ Experiments 1 and 3 need nothing beyond the kit. Experiment 2 also needs the mot
 
 ### Hardware Preparation
 
-You need the **[XIAO Robot Kit](https://www.seeedstudio.com/XIAO-Robot-Kit-p-100058302.html?utm_source=wiki)**, a USB-C **data** cable, and a computer — that covers Experiments 1 and 2. Experiment 3 adds one part: a WS2812 light board wired to `D13` (the photos use one from CH Maker Ed; any board works, and `LED_COUNT` must match its number of LEDs).
+You need the **XIAO Robot Kit**, a USB-C **data** cable, and a computer — that covers Experiments 1 and 2. Experiment 3 adds one part: a WS2812 light board wired to `D13` (the photos use one from CH Maker Ed; any board works, and `LED_COUNT` must match its number of LEDs).
 
 <div class="table-center">
 <table align="center">
