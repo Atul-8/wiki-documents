@@ -12,7 +12,7 @@ keywords:
   - servo
   - encoder motor
   - ws2812
-image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
+image: https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.webp
 slug: /xiao_robot_kit_hardware_experiments
 sku: 100058302
 sidebar_position: 2
@@ -270,6 +270,7 @@ static void calibrateImu() {
             }
         }
     }
+    if (n == 0) return;                 /* no sample landed - keep the old offsets */
     float inv = 1.0f / n;
     float gxm = gxs * inv, gym = gys * inv, gzm = gzs * inv;
     float axm = axs * inv, aym = ays * inv, azm = azs * inv;
@@ -471,7 +472,7 @@ Four `#define`s at the top of the sketch cover the cases where the defaults do n
 
 The sketch makes the board a BLE peripheral and moves the M1 motor by counting encoder edges, so a command travels an exact number of revolutions instead of running for a fixed time. Write `set 1` and it turns ten revolutions and stops; write `set 1 20` and it turns twenty.
 
-The position loop is the interesting part. `execCmd()` takes the reference from the encoder count at that moment (`gTarget = gStart + dir × revs × 7200`) and `loop()` stops the motor when the count gets there, so an overshoot never accumulates into the next move. Encoder edges are decoded in an interrupt with a 16-entry quadrature table. BLE writes arrive in the Bluetooth task, so they are pushed into a 4-slot queue and executed by `loop()` — the motor is only ever driven from one thread. `MOTOR_INVERT` fixes the drive polarity so +duty always increases the count, and a guard aborts the move if the count runs the wrong way instead.
+The position loop is the interesting part. `execCmd()` takes the reference from the encoder count at that moment (`gTarget = gStart + dir × revs × 4848`) and `loop()` stops the motor when the count gets there, so an overshoot never accumulates into the next move. Encoder edges are decoded in an interrupt with a 16-entry quadrature table. BLE writes arrive in the Bluetooth task, so they are pushed into a 4-slot queue and executed by `loop()` — the motor is only ever driven from one thread. `MOTOR_INVERT` fixes the drive polarity so +duty always increases the count, and a guard aborts the move if the count runs the wrong way instead.
 
 The hardware side is one cable — no jumpers, no breadboard:
 
@@ -490,9 +491,9 @@ In the Arduino IDE, open **File > New Sketch**, delete the template code, and pa
 /* Experiment 2: BLE Encoder Motor, BLE | Serial -> M1 encoder motor, exact position move.
  *   set 1  forward 10 rev    set 0  stop (coast)    set 1 20  forward 20 rev
  *   set -1 reverse 10 rev    revs = 1..255, default REVS_PER_CMD
- * target = count_now + dir * revs * 7200 counts, so overshoot never accumulates.
+ * target = count_now + dir * revs * 4848 counts, so overshoot never accumulates.
  * The move is measured when the command is executed (BLE writes are queued, so
- * that is at most one loop period after arrival). Encoder: 7200 counts/rev (x4
+ * that is at most one loop period after arrival). Encoder: 4848 counts/rev (x4
  * quadrature). Commands are case-insensitive.
  * BLE: "XIAO Robot Kit", service d3f1e2a4-0000-..., char d3f1e2a4-0001-... (WRITE|WRITE_NR). */
 
@@ -519,7 +520,7 @@ In the Arduino IDE, open **File > New Sketch**, delete the template code, and pa
 #define MOTOR_INVERT        1
 
 #define REVS_PER_CMD        10     /* default travel of `set ±1`; `set 1 <n>` overrides */
-#define COUNTS_PER_REV      7200   /* 12 PPR x 4 quadrature x 150 gear */
+#define COUNTS_PER_REV      4848   /* 12 PPR x 4 quadrature x 101 gear */
 #define GUARD_REVS          2      /* max wrong-way travel before abort (capped by revs) */
 #define CMD_MAX_LEN         32     /* longest accepted command line, Serial and BLE */
 
@@ -819,9 +820,9 @@ Open the **Serial Monitor** at **115200**. The sketch prints its BLE name and UU
 
 ```
 [BLE] connected
-go fwd 10 rev (from 0 target 72000)
-state=FWD count=14400 rpm=150.0 remain=57600 (8.00 rev) target=72000
-done: 10.00 rev, enc=72000 (0.00 rev past target)
+go fwd 10 rev (from 0 target 48480)
+state=FWD count=14400 rpm=150.0 remain=34080 (7.03 rev) target=48480
+done: 10.00 rev, enc=48480 (0.00 rev past target)
 ```
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Hardware_Experiments/Image/experiment2_ble_encoder_motor_log.gif" style={{width:700, height:'auto'}}/></div>

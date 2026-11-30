@@ -8,7 +8,7 @@ keywords:
   - servo
   - encoder motor
   - imu
-image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
+image: https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.webp
 slug: /xiao_robot_kit_getting_started
 sku: 100058302
 sidebar_position: 1
@@ -109,23 +109,17 @@ The XIAO Robot Kit is a modular robotics development kit built around the **Seee
 
 ### Features
 
-- **All-in-One Robot Controller**<br/>
-  Designed specifically for robotics, the XIAO Robot Board brings processing, motor control, servo control, motion sensing, wireless connectivity, and power management together on a single board. Spend less time wiring separate modules and more time building the robot you actually want.
+- **All-in-One Robot Controller**
 
-- **Move with Feedback. Act with Freedom.**<br/>
-  Go beyond basic motor driving. Two independent DC motor channels with quadrature encoder interfaces provide the foundation for speed measurement, distance estimation, and closed-loop motion control. Four PWM servo channels let you create pan-tilt systems, steering mechanisms, moving joints, and other custom robotic mechanisms.
+- **Move with Feedback. Act with Freedom.**
 
-- **Sense More. Build More.**<br/>
-  Give your robot a sense of motion and room to grow. The onboard 6-axis IMU combines a 3-axis accelerometer and a 3-axis gyroscope for motion and orientation sensing. Four dedicated Grove expansion ports let you connect compatible distance sensors, displays, communication modules, and RGB lighting.
+- **Sense More. Build More.**
 
-- **Power Your Robot, Your Way.**<br/>
-  Power your robot with the flexibility of 5V USB-C or a 7.4V LiPo battery. Use a compatible USB power bank, power adapter, or computer for development and lighter-load projects, or choose a suitable LiPo battery for more demanding builds. Integrated battery charging and power management simplify the power design for your controller, motors, and servos.
+- **Power Your Robot, Your Way.**
 
-- **Connected by Design**<br/>
-  With built-in 2.4 GHz Wi-Fi and Bluetooth LE powered by the ESP32-S3, your robot can communicate beyond its physical boundaries. Develop wireless remote controls, exchange sensor data, or connect your robot to external applications and AI systems through your own software.
+- **Connected by Design**
 
-- **From Code to Motion**<br/>
-  Build with the tools you already know, or explore a new way to create. Develop robot behaviors with Arduino or ESP-IDF, and use AI coding agents such as Codex or Claude Code to assist with programming, debugging, and prototyping. Turn your ideas into code, and your code into real-world motion.
+- **From Code to Motion**
 
 <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', width:'90%', marginLeft:'5%'}}>
   <div style={{flex:1}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/all_in_one_robot_controller.png" style={{width:'100%', height:'auto'}}/></div>
@@ -270,7 +264,7 @@ void loop()
      * becomes one line instead of a burst of them. */
     if (now - lastChange >= 10 && cur != lastStable) {
         lastStable = cur;
-        if (lastStable) {               /* count on release, not on press */
+        if (lastStable) {               /* count on press */
             presses++;
             Serial.print("button pressed = ");
             Serial.println(presses);
@@ -560,7 +554,7 @@ The three macros `SERVO_PULSE_MIN / CENTER / MAX` map a normalized position to a
 
 Spins the **M1** gear motor with a sine-shaped duty cycle and reads its quadrature encoder, so the Serial Monitor can print the commanded duty, the encoder count and the measured speed.
 
-`motorSet()` takes -100 to +100 and puts the magnitude on one of the two direction pins. The encoder is decoded in an interrupt: `onEncoderChange()` reads both channels and adds -1, 0 or +1 from a 16-entry quadrature table, while `readEnc()` copies the total with interrupts off so a 32-bit read cannot be torn. Speed comes from the counts gained between two prints, divided by the 7200 counts one wheel revolution produces.
+`motorSet()` takes -100 to +100 and puts the magnitude on one of the two direction pins. The encoder is decoded in an interrupt: `onEncoderChange()` reads both channels and adds -1, 0 or +1 from a 16-entry quadrature table, while `readEnc()` copies the total with interrupts off so a 32-bit read cannot be torn. Speed comes from the counts gained between two prints, divided by the 4848 counts one wheel revolution produces.
 
 ### Hardware Setup
 
@@ -591,8 +585,8 @@ Create a new sketch and paste the full code below:
 #define TWO_PI       6.2831853f
 #define DEAD_ZONE    15     /* duty below this cannot move the gearbox */
 
-/* 12 pulses per motor revolution x 4 (quadrature x4) x 150 (gear ratio). */
-const uint32_t kCountsPerRev = 7200;
+/* 12 pulses per motor revolution x 4 (quadrature x4) x 101 (gear ratio). */
+const uint32_t kCountsPerRev = 4848;
 
 /* Quadrature table: index = (previous state << 2) | new state, where a state
  * is (A << 1) | B. The value is the direction of that one step: -1, 0 or +1. */
@@ -703,7 +697,7 @@ Now look at the **Serial Monitor** — the same run looks like this:
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/example4_motor_log.gif" style={{width:700, height:'auto'}}/></div>
 
 :::tip Counts per revolution
-`kCountsPerRev = 7200` = 12 PPR × 4 (quadrature ×4 decoding) × 150 (gear ratio). If you swap the gear motor, update this constant so the rpm reading stays correct.
+`kCountsPerRev = 4848` = 12 PPR × 4 (quadrature ×4 decoding) × 101 (gear ratio). If you swap the gear motor, update this constant so the rpm reading stays correct.
 :::
 
 ## Example 5: A Phone Can Be a Robot Too {#example-5-robot-phone}
@@ -759,7 +753,7 @@ A: Make sure the cable is pushed fully into its socket and locked. If `rpm` stil
 - **🗃️[PCB Design Files]**
   - [XIAO Robot Board V1.0 KiCad Project](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/XIAO_Robot_Board_V1_0_KICAD_261111.zip)
 - **📄[Datasheet]** [N20 Encoder Motor with Cable Harness Spec (5 V / 170 RPM)](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/HR-N20-1218-5V-170-101_Encoder_Motor_with_Cable_Spec_261111.pdf)
-- **📄[Datasheet]** [FT-1190-C016 Digital Servo Spec (6 V / 1.8 kg·cm)](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/FT-1190-C016_Servo_6V_1.8kgcm_Spec_261111.pdf)
+- **📄[Datasheet]** [FT-1190-C016 Digital Servo Spec (6 V / 3.5 kg·cm)](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/FT-1190-C016_Servo_6V_1.8kgcm_Spec_261111.pdf)
 <!-- - **[PDF]** [HD-N20 Encoder Motor Datasheet (6 V / 270 RPM, short shaft)](https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Resources/HD_N20_Encoder_Motor_1218_ShortShaft_6V_270RPM_Datasheet_261111.pdf) -->
 
 **Mechanical Design**

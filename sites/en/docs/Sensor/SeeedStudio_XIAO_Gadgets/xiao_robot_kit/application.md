@@ -11,7 +11,7 @@ keywords:
   - esp-idf
   - arduino sketch
   - robot application
-image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
+image: https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.webp
 slug: /xiao_robot_kit_application
 sku: 100058302
 sidebar_position: 3
@@ -134,7 +134,7 @@ Open the monitor when the flash finishes — it drops into a `robot>` prompt. Ty
 
 ### Connect and Write
 
-1. Scan for **XIAO Robot Kit** and connect — the screenshots below use **nRF Connect**, and [Experiment 2 in Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/#experiment-2-ble-control-of-the-encoder-motor) covers that app in more detail.
+1. Scan for **XIAO Robot Kit** and connect — the screenshots below use **nRF Connect**, and [Experiment 2 in Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/#exp-2-ble) covers that app in more detail.
 2. Open the service `a2f39c10-7e4b-4d21-8a61-0f3bc9d15001`, pick the single characteristic `a2f39c11-7e4b-4d21-8a61-0f3bc9d15001` under it, and subscribe to notifications.
 3. Keep the write format at **UTF-8** and write `drive 20 20`.
 
@@ -173,7 +173,7 @@ The board leaves the factory called **XIAO Robot Kit**. Rename it by writing `bt
   </tbody>
 </table>
 
-The firmware accepts 45 commands in total, and `docs/BLE_COMMANDS.md` in the repository documents every one of them. Each also works in the `robot>` shell, which is the fastest place to debug.
+The firmware accepts 45 commands in total, and `examples/xiao_robot_kit_ble_control/README.md` in the repository documents every one of them. Each also works in the `robot>` shell, which is the fastest place to debug.
 
 ### Safety
 

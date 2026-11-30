@@ -11,7 +11,7 @@ keywords:
   - cursor
   - beginner
   - esp32s3
-image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
+image: https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.webp
 slug: /xiao_robot_kit_ai_assisted_development
 sku: 100058302
 sidebar_position: 4
@@ -93,8 +93,9 @@ First check where you are: run git remote -v and look for github.com/Seeed-Proje
 If that remote is not there, clone https://github.com/Seeed-Projects/XIAO-Robot-Kit.git and do
 everything below inside it.
 
-The repository holds two example projects: examples/xiao_robot_kit_web_remote (Arduino,
-a Wi-Fi remote control) and examples/xiao_robot_kit_ble_control (ESP-IDF, BLE commands).
+The repository holds three example projects: examples/xiao_robot_kit_web_remote (Arduino,
+a Wi-Fi remote control), examples/xiao_robot_kit_ble_control (ESP-IDF, BLE commands) and
+examples/xiao_robot_kit_ble_skill (the BLE firmware plus a phone agent skill).
 Work on the Wi-Fi remote one.
 
 Step 1, the network: put my home network into it — name MyHome-2.4G, password 12345678.
