@@ -7,7 +7,7 @@ last_update:
   date: 07/15/2026
   author: Seraphina
 createdAt: '2025-04-11'
-updatedAt: '2026-09-24'
+updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/Jetson_FAQ/
 ---
 
@@ -135,6 +135,10 @@ For details, please click [here](/jetpack72_ax210_ax200_wifi_setup_guide)
 #### Q24: What AI models can I deploy on my Jetson device and how?
 
 For details, please click [here](/ai_robotics_deploy_ai_models_on_jetson)
+
+#### Q25: Why can selected reComputer/reServer devices running JetPack 5.1.3 stop booting after repeated startups, and how can I fix it?
+
+For details, please click [here](/jetpack5_uefi_boot_failure_fix)
 
 ## Tech support
 

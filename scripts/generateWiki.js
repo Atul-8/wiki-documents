@@ -26,12 +26,17 @@ const excludedPaths = [
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'Courses', 'Paper_Reading'), // 10.22 排除 Paper_Reading 目录
   path.join(docsDirectory, 'Contribution', 'Fusion'), // 10.21 排除 Fusion 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses', 'SO_ARM_Tutorial'), // 10.19 排除 SO_ARM_Tutorial 目录
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses'), // 11.16 排除 SO_ARM101 课程目录
 
   // 排除指定文档
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Technical_Deep_Dives', 'Jetson_Boot_Log_Analysis.md'), //11.2
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Technical_Deep_Dives', 'Jetson_Camera_Data_Chain.md'), //11.2
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Technical_Deep_Dives', 'Jetson_Device_Tree.md'), //11.2
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Technical_Deep_Dives', 'Jetson_USB_Issue.md'), //11.2
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_control_mit.md'), //11.19
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_pinocchio.md'), //11.19
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_vr.md'), //11.19
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'MeshTracker_X1', 'MeshCore', 'Application', 'zephcore_x1.md'), //11.24
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Solar_Node', 'MeshCore_Network', 'Application', 'zephcore_p1.md'), //11.24
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'T1000-E', 'MeshCore_Network', 'Application', 'zephcore_t1000e.md'), //11.24
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Wio_Tracker_L1', 'MeshCore_Network', 'Application', 'zephcore_l1.md'), //11.24
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_ESP32C6', 'XIAO_ESP32C6_with_Visual_Studio.md'), //11.23
 ];
 
 // 语言目录/文件名前缀映射（语言 docs 在 sites/<lang>/docs 下）

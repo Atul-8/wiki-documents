@@ -12,7 +12,7 @@ last_update:
   date: 10/26/2026
   author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-10-26'
+updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/ja/meshtastic_wio_tracker_l2_intro/
 ---
 
@@ -25,36 +25,18 @@ url: https://wiki.seeedstudio.com/ja/meshtastic_wio_tracker_l2_intro/
     </a>
 </div>
 
-Wio Tracker L2 シリーズは、高い拡張性を備えた [Meshtastic®](https://meshtastic.org/) ノードであり、LoRa（862–930 MHz）、高効率な処理を行う ESP32S3、そして高精度な位置追跡を実現する L76K GPS モジュールを搭載しています。柔軟性を重視した設計により、QSPI タッチスクリーン、E-Ink ディスプレイ、TF カードに加え、ソーラーパネルおよびバッテリー電源をサポートし、幅広い IoT やオフグリッド用途に最適です。
+Wio Tracker L2 シリーズは、高い拡張性を備えた [Meshtastic®](https://meshtastic.org/) ノードであり、LoRa（862–930 MHz）、効率的な処理を行う ESP32S3、そして高精度な位置情報取得のための L76K GPS モジュールを搭載しています。柔軟性を重視した設計により、QSPI タッチスクリーン、E-Ink ディスプレイ、TF カードに加え、ソーラーパネルおよびバッテリー電源をサポートし、幅広い IoT およびオフグリッド用途に最適です。
 
-## L2 シリーズモデル
-
-Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 と、筐体および内蔵バッテリーを備えた Wio Tracker L2 Pro が含まれます。
-
-### バージョン比較
-
-|製品名|Wio Tracker L2|Wio Tracker L2 Pro|
-|------------------|--------------------------|-----------------------|
-|画像|<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/3-100026809-Wio-Tracker-L2.jpg" alt="pir" width={900} height="auto" /></p>|<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/3-wio-tracke-l2-pro_1.avif" alt="pir" width={900} height="auto" /></p>|
-|購入リンク|<p style={{textAlign: 'center'}}>近日公開</p>|<p style={{textAlign: 'center'}}>[今すぐ入手!](https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html)</p>|
-|プロセッサ|<p style={{textAlign: 'center'}}>ESP32-S3</p>|<p style={{textAlign: 'center'}}>ESP32-S3</p>|
-|LoRa|<p style={{textAlign: 'center'}}>SX1262</p>|<p style={{textAlign: 'center'}}>SX1262</p>|
-|GPS|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
-|画面|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
-|MicroSD カードスロット|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
-|ソーラー入力|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
-|バッテリー|<p style={{textAlign: 'center'}}>コネクタ経由の外部 Li-ion バッテリー</p>|<p style={{textAlign: 'center'}}>内蔵 3000mAh バッテリー</p>|
-|筐体|<p style={{textAlign: 'center'}}>—</p>|<p style={{textAlign: 'center'}}>✅</p>|
 
 ## 特長
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/01 (8).jpg" alt="pir" width={900} height="auto"/></p>
 
-- **1つのハードウェアで無限の可能性** 独自のインターフェース、ダッシュボード、ゲーム、マップツール、インタラクティブな体験など、思いのままに作成できます。L2 Pro は、あなたが作りたいものに対応できるよう準備されています。
+- **1つのハードウェアで無限の可能性** 独自のインターフェース、ダッシュボード、ゲーム、マップツール、インタラクティブな体験など、思いのままに構築できます。L2 Pro は、あなたが作りたいものにいつでも対応できるよう設計されています。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/100029766_2.webp" alt="pir" width={900} height="auto"/></p>
 
-- **3.2インチ高品質タッチスクリーン**: 320×240 の高精細ディスプレイを採用し、MUI と Base UI を切り替え可能です。スマートフォンなしでも、メッセージング、マッピング、制御などのスムーズなオンデバイス操作を実現します。
+- **3.2インチ高品質タッチスクリーン**: 320×240 の高精細ディスプレイを搭載し、MUI と Base UI を切り替え可能です。スマートフォンなしでも、メッセージング、マッピング、制御などのスムーズなオンデバイス操作を実現します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/01 (1).jpg" alt="pir" width={900} height="auto" /></p>
 
@@ -62,7 +44,7 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/01 (2).jpg" alt="pir" width={900} height="auto"/></p>
 
-- **GNSS 位置情報対応オフラインマップ**: オフラインマップを事前に MicroSD カードへダウンロードしておけば、携帯電話回線やインターネット接続がなくても、デバイス上でリアルタイムの GNSS 位置を直接確認できます。
+- **GNSS 位置情報対応オフラインマップ**: オフラインマップをあらかじめ MicroSD カードにダウンロードしておけば、携帯電話回線やインターネット接続がなくても、デバイス上でリアルタイムの GNSS 位置を直接確認できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/01 (4).jpg" alt="pir" width={900} height="auto"/></p>
 
@@ -76,9 +58,26 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
 
 - **CodeCraft でプロトタイピングを加速**
 
-アイデアを数行で説明するだけで、Seeed Studio の CodeCraft AI コーディングアシスタントが、数分でコードの初稿を生成します。それを確認して Wio Tracker L2 に書き込み、ボード上でテストできます。
+アイデアを数行のテキストで記述するだけで、Seeed Studio の CodeCraft AI コーディングアシスタントが、数分でコードの初稿を生成します。それを確認して Wio Tracker L2 に書き込み、ボード上でテストできます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/feature/08.jpg" alt="pir" width={900} height="auto"/></p>
+
+## L2 シリーズモデル
+
+Wio Tracker L2 シリーズには、カスタムビルド向けの Wio Tracker L2 と、筐体および内蔵バッテリーを備えた Wio Tracker L2 Pro が含まれます。
+
+|製品名|Wio Tracker L2|Wio Tracker L2 Pro|
+|------------------|--------------------------|-----------------------|
+|画像|<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/3-100026809-Wio-Tracker-L2.jpg" alt="pir" width={900} height="auto" /></p>|<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/3-wio-tracke-l2-pro_1.avif" alt="pir" width={900} height="auto" /></p>|
+|購入リンク|<p style={{textAlign: 'center'}}>近日公開</p>|<p style={{textAlign: 'center'}}>[今すぐ入手!](https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html)</p>|
+|プロセッサ|<p style={{textAlign: 'center'}}>ESP32-S3</p>|<p style={{textAlign: 'center'}}>ESP32-S3</p>|
+|LoRa|<p style={{textAlign: 'center'}}>SX1262</p>|<p style={{textAlign: 'center'}}>SX1262</p>|
+|GPS|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
+|画面|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
+|MicroSD カードスロット|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
+|ソーラー入力|<p style={{textAlign: 'center'}}>✅</p>|<p style={{textAlign: 'center'}}>✅</p>|
+|バッテリー|<p style={{textAlign: 'center'}}>コネクタ経由の外部 Li-ion バッテリー</p>|<p style={{textAlign: 'center'}}>3000mAh 内蔵バッテリー</p>|
+|筐体|<p style={{textAlign: 'center'}}>—</p>|<p style={{textAlign: 'center'}}>✅</p>|
 
 ## 仕様
 
@@ -93,7 +92,7 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
   </tr>
     <tr>
     <td colspan="1">**LoRa**</td>
-    <td colspan="1">863-928 MHz<br/>最大送信電力: 20dBm@US915,14dBm@EU868</td>
+    <td colspan="1">863-928 MHz<br/>最大送信電力: 22dBm@US915, 14dBm@EU868</td>
   </tr>
     <tr>
     <td colspan="1">**GNSS**</td>
@@ -129,10 +128,10 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
   </tr>
   <tr>
     <td colspan="1" rowspan="3">**電源入力**</td>
-    <td colspan="1">USB Type-C: 5V — 1A</td>
+    <td colspan="1">USB Type-C: 5V⎓1.5A</td>
   </tr>
   <tr>
-    <td colspan="1">ソーラー:JST-PH 2P-2.0mm, 5V ~ 13V</td>
+    <td colspan="1">ソーラー: JST-PH 2P-2.0mm, 5V ~ 13V</td>
   </tr>
   <tr>
     <td colspan="1">Li-ion バッテリー (2P-1.25mm): 3.7V</td>
@@ -157,7 +156,7 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
     <td colspan="1">I2S コーデック</td>
   </tr>
   <tr>
-    <td colspan="1">マイク</td>
+    <td colspan="1">マイク (MIC)</td>
   </tr>
     <tr>
     <td colspan="1">スピーカー: 6Ω 0.8W</td>
@@ -180,7 +179,7 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
   </tr>
   <tr>
     <td colspan="1">**認証**</td>
-    <td colspan="1">FCC,CE,RoHS,Telec</td>
+    <td colspan="1">FCC, CE, RoHS, Telec</td>
   </tr>
 </table>
 
@@ -197,7 +196,7 @@ Wio Tracker L2 シリーズには、カスタム構成向けの Wio Tracker L2 �
 
 **消費電力**
 
-画面モード、LoRa 周波数帯およびモデムプリセット、GPS 使用状況など、さまざまな構成における詳細な消費電力データと推定バッテリー寿命については、[Wio Tracker L2 Power Consumption Table](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%202026-11-03.xlsx) を参照してください。
+画面モード、LoRa 周波数帯およびモデムプリセット、GPS の使用状況など、さまざまな構成における詳細な消費電力データと推定バッテリー寿命については、[Wio Tracker L2 Power Consumption Table](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx) を参照してください。
 
 ## ピン一覧
 

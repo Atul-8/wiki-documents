@@ -67,6 +67,7 @@ const sensorCategory = {
       items: [
         'Robotics/Robot_Sensor/Camera/Getting_Start_with_AC1',
         'Robotics/Robot_Sensor/Camera/Getting_Start_with_Orbbec_Gemini2_3D_Camera',
+        'Robotics/Robot_Sensor/Camera/Getting_Start_with_Orbbec_Gemini_305',
         'Robotics/Robot_Sensor/Camera/Getting_Start_with_Orbbec_Gemini_336',
         'Robotics/Robot_Sensor/Camera/Orbbec_Depth_Camera',
         'Robotics/Robot_Sensor/Camera/realsense_3D_seg',
@@ -220,6 +221,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Quick Start & Tools',
+      className: 'robotics-section-title',
       collapsible: false,
       collapsed: false,
       items: [
@@ -232,13 +234,13 @@ const sidebars = {
     {
       type: 'category',
       label: 'Applications',
+      className: 'robotics-section-title',
       collapsible: false,
       collapsed: false,
       items: [
         `${K}/Lerobot/Complete_Guide_to_Bimanual_SO-ARM_Training`,
         `${K}/Lerobot/SOARM101_XIAO_MicroROS_Wireless_Teleoperation`,
         `${K}/Lerobot/Fine_tune_GR00T_N1.5_for_LeRobot_SO_Arm_and_Deploy_on_Jetson_Thor`,
-        `${K}/Lerobot/Lerobot_SO_ARM101_DAMO`,
         `${K}/Lerobot/SOARM101_Isaac_Sim_DLI`,
       ],
     },
@@ -299,6 +301,10 @@ const sidebars = {
   T701HtSidebar: [
     backToRobotics(),
     `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_Getting_Started`,
+    `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_control_mit`,
+    `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_pinocchio`,
+    `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_ros2`,
+    `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_vr`,
   ],
 
   StackForceSidebar: [

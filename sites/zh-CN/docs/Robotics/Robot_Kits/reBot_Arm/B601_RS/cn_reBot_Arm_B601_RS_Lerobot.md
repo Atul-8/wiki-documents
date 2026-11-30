@@ -85,6 +85,10 @@ import TabItem from '@theme/TabItem';
   ariaLabel="在 GitHub 上为 LeRobot 点亮 Star"
 />
 
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1guxD68E2B&autoplay=0&muted=1" title="reBot Arm B601-RS LeRobot 模仿学习实战教程" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 
 本维基提供了 reBot-DevArm 调试教程，并在 Lerobot 框架内实现数据收集和训练。
 
@@ -539,6 +543,16 @@ RealSense 深度相机可以为 LeRobot 提供 RGB-D 感知能力，适用于目
     <img width={420}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD405/D405.jpg" />
 </div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html" target="_blank" rel="noopener noreferrer" aria-label="购买 RealSense D405">
+    <span>点击立即获取</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 RealSense D405 是一款短距离双目深度相机，专为高精度近距离任务（如桌面机器人操作）设计，典型工作范围为 **7 cm 到 50 cm**。
 
@@ -547,6 +561,16 @@ RealSense D405 是一款短距离双目深度相机，专为高精度近距离�
 <div align="center">
     <img width={420}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD435i/D435i_1.jpg" />
+</div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html" target="_blank" rel="noopener noreferrer" aria-label="购买 RealSense D435i">
+    <span>点击立即获取</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
 </div>
 
 RealSense D435i 集成了深度感知、RGB 成像以及 IMU，适用于中近距离应用，例如 3D 重建、SLAM 以及机器人环境感知。
@@ -711,7 +735,7 @@ lerobot-teleoperate \
 
 </TabItem>
 
-<TabItem value="orbbec-gemini2" label="Orbbec Gemini2">
+<TabItem value="orbbec-gemini2" label="Orbbec Gemini 2 / 305 / 336">
 
 <div align="center">
     <img width={800}
@@ -737,6 +761,8 @@ lerobot-teleoperate \
 
 Gemini 336 是 Gemini 330 系列的新成员。它继承了 Gemini 335 强大的深度性能，并在室内反光区域、高动态场景中的暗区以及户外强光环境下进一步提升了深度成像质量。在机器人应用中，可为感知、定位和操作等任务提供更稳定、更高质量的深度数据。
 
+Gemini 305 也可以按以下 Orbbec 流程尝试接入。Orbbec Python SDK 支持该型号，但本教程尚未提供 Gemini 305 的 LeRobot 实机验证；请先检测相机并确认彩色和深度流配置，再进行遥操作或数据采集。
+
 <div className="rebot-step-flow">
 <div className="rebot-step-flow">
 <section className="rebot-step-item">
@@ -748,6 +774,7 @@ Gemini 336 是 Gemini 330 系列的新成员。它继承了 Gemini 335 强大的
 当前相机支持位于 `DepthCameraSupport` 分支：
 
 ```bash
+cd ~/rebot_lerobot/lerobot
 git checkout DepthCameraSupport
 git pull origin DepthCameraSupport
 ```
@@ -817,7 +844,9 @@ lerobot-find-cameras orbbec
     <h4>运行 Orbbec 示例</h4>
     <p className="rebot-step-label">第 5 步</p>
 
-单 Orbbec 测试：
+单 Orbbec 测试：将两处 `YOUR_CAMERA_SERIAL` 替换为检测到的同一台相机的序列号。下面的分辨率和帧率是示例，并非 Gemini 305 的已验证配置；请根据实际相机支持的彩色和深度流修改，且两个流的帧率需一致。
+
+后续数据采集和推理示例默认使用 OpenCV 相机；使用 Gemini 305 时，请将其中的 `--robot.cameras` 替换为已验证的 Orbbec 配置，并保持采集和推理时的相机键名一致。
 
 ```bash
 lerobot-teleoperate \
@@ -825,10 +854,10 @@ lerobot-teleoperate \
     --robot.port=can0 \
     --robot.id=follower1 \
     --robot.can_adapter=socketcan \
-    --robot.cameras="{
+    --robot.cameras='{
     orbbec_color: {
       type: orbbec_color,
-      serial_number_or_name: "CP9JA530003A",
+      serial_number_or_name: "YOUR_CAMERA_SERIAL",
       width: 640,
       height: 480,
       fps: 30,
@@ -838,7 +867,7 @@ lerobot-teleoperate \
     },
     orbbec_depth: {
       type: orbbec_depth,
-      serial_number_or_name: "CP9JA530003A",
+      serial_number_or_name: "YOUR_CAMERA_SERIAL",
       width: 640,
       height: 400,
       fps: 30,
@@ -846,7 +875,7 @@ lerobot-teleoperate \
       rotation: 0,
       warmup_s: 5
     }
-  }" \
+  }' \
     --teleop.type=rebot_arm_102_leader \
     --teleop.port=/dev/ttyUSB0 \
     --teleop.id=rebot_arm_102_leader \
@@ -863,7 +892,7 @@ lerobot-teleoperate \
 
 * `depth_alpha` 控制深度图缩放比例，建议从 `0.2` 开始，根据显示效果微调。
 * 如果连接三台及以上深度相机，建议将 `fps` 降低至 `15` 以获得更好的稳定性。
-* 建议分辨率保持在 `640x480`，以获得更稳定的显示和数据传输。
+* 彩色流和深度流可以使用不同分辨率，但每组分辨率、帧率和格式必须受相机支持；当前驱动请求彩色 `RGB` 和深度 `Y16` 格式。检测命令输出的是默认配置，不是完整配置列表；可参考 [Orbbec Python SDK](https://github.com/orbbec/pyorbbecsdk) 查询支持的流配置。
 
 </div>
 </section>

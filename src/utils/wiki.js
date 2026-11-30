@@ -1,134 +1,134 @@
 const docList = [
   [
     {
-      "path": "/get_started_with_ripple_l2_pro",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Ripple/L2_Pro/Ripple_boot.png",
-      "title": "Get Started with Ripple",
-      "date": "11/06/2026",
-      "title_cn": "Ripple 入门",
-      "title_ja": "Ripple を使い始める",
-      "title_es": "Primeros pasos con Ripple",
-      "title_pt": "Introdução ao Ripple"
+      "path": "/reticulum_l2_pro_reticulous",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png",
+      "title": "Reticulum on the L2 Pro with Reticulous",
+      "date": "2026-11-27",
+      "title_cn": "在 L2 Pro 上使用 Reticulum 与 Reticulous",
+      "title_ja": "Reticulous を使った L2 Pro 上の Reticulum",
+      "title_es": "Reticulum en el L2 Pro con Reticulous",
+      "title_pt": "Reticulum no L2 Pro com Reticulous"
     },
     {
-      "path": "/jetson/local_decision_model_laya",
-      "image": "https://files.seeedstudio.com/wiki/Jetson/Application/jetson-laya-cover-en-v3-dark.png",
-      "title": "Local Browser Agent on Jetson Orin",
-      "date": "2026-11-04",
-      "title_cn": "在 Jetson Orin 上使用 Laya 和 Qwen 构建本地 AI Agent",
-      "title_ja": "Jetson Orin 上で Laya と Qwen を使ってローカル AI エージェントを構築する",
-      "title_es": "Crea un agente de IA local en Jetson Orin con Laya y Qwen",
-      "title_pt": "Criar um agente de IA local no Jetson Orin com Laya e Qwen"
+      "path": "/meshtastic_long_text_transmission",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/oshimesh/Oshifirst.png",
+      "title": "Long Text Transmission with OSHI Mesh on SenseCAP T1000-E",
+      "date": "2026-11-25",
+      "title_cn": "使用 SenseCAP T1000-E 和 OSHI Mesh 实现长文本传输",
+      "title_ja": "SenseCAP T1000-E と OSHI Mesh を使用した長文メッセージの送信",
+      "title_es": "Transmisión de textos largos con OSHI Mesh en SenseCAP T1000-E",
+      "title_pt": "Transmissão de textos longos com OSHI Mesh no SenseCAP T1000-E"
     }
   ],
   [
     {
-      "path": "/jetson_jetpack_l4t_ubuntu_kernel_uefi",
-      "image": "https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png",
-      "title": "What Is the Relationship Between JetPack, L4T, Ubuntu, Kernel, and UEFI?",
-      "date": "11/02/2026",
-      "title_cn": "JetPack、L4T、Ubuntu、Kernel 和 UEFI 之间是什么关系？",
-      "title_ja": "JetPack、L4T、Ubuntu、Kernel、UEFI の関係とは？",
-      "title_es": "¿Cuál es la relación entre JetPack, L4T, Ubuntu, Kernel y UEFI?",
-      "title_pt": "Qual é a relação entre JetPack, L4T, Ubuntu, Kernel e UEFI?"
+      "path": "/rebot_b601_dm_holoscan_gravity_compensation",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+      "title": "reBot-DM Holoscan5 Gravity Compensation",
+      "date": "2026-11-25",
+      "title_cn": "reBot-DM Holoscan5 重力补偿",
+      "title_ja": "reBot-DM Holoscan5 重力補償",
+      "title_es": "reBot-DM Holoscan5 Compensación de Gravedad",
+      "title_pt": "reBot-DM Holoscan5 Gravity Compensation"
     },
     {
-      "path": "/solutions/crayfish-behavior-recognition",
-      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/crayfish_behavior_recognition/cover-10d95d7f.png",
-      "title": "Aquaculture Crayfish Behavior Recognition: 4-Stage Pipeline and Edge Benchmarks",
-      "date": "2026-10-30",
-      "title_cn": "水产小龙虾争斗识别：4 级漏斗流水线与端侧实测性能",
-      "title_ja": "水産ザリガニ争闘行動認識：4段階ファネルパイプラインとエッジ実測性能",
-      "title_es": "Reconocimiento de Comportamiento de Cangrejo de Río en Acuicultura: Canalización de 4 Etapas y Benchmarks en el Borde",
-      "title_pt": "Reconhecimento de Comportamento de Lagostim em Aquicultura: Pipeline em 4 Estágios e Benchmarks na Borda"
+      "path": "/respeaker_44mm_xiao_i2c_display",
+      "image": "https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_case.png",
+      "title": "I2C OLED Display for reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus",
+      "date": "2026-11-25",
+      "title_cn": "使用 XIAO ESP32-S3 Plus 驱动 reSpeaker XVF3800 44mm 的 I2C OLED 显示屏",
+      "title_ja": "XIAO ESP32-S3 Plus を用いた reSpeaker XVF3800 44mm の I2C OLED ディスプレイ",
+      "title_es": "Pantalla OLED I2C para reSpeaker XVF3800 44mm con XIAO ESP32-S3 Plus",
+      "title_pt": "Display OLED I2C para reSpeaker XVF3800 44mm com XIAO ESP32-S3 Plus"
     }
   ],
   [
     {
-      "path": "/solutions/rehab-posture-analysis",
-      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/rehab_posture_analysis/cover-93765b27.png",
-      "title": "Edge AI Rehabilitation Posture Analysis: 33-Keypoint Pose and Clinical Kinematics",
-      "date": "2026-10-30",
-      "title_cn": "边缘 AI 康复姿态与动作分析：33 关键点与临床运动学评估",
-      "title_ja": "エッジ AI リハビリ姿勢・動作分析：33キーポイント骨格と臨床運動力学評価",
-      "title_es": "Análisis de Postura para Rehabilitación con Edge AI: Pose de 33 Puntos Clave y Cinemática Clínica",
-      "title_pt": "Análise de Postura para Reabilitação com IA de Borda: Pose de 33 Pontos-Chave e Cinemática Clínica"
+      "path": "/xiao_nrf54l15_nfc",
+      "image": "https://files.seeedstudio.com/wiki/XIAO_nRF54L15/NFC/10.gif",
+      "title": "NFC for Seeed Studio XIAO nRF54L15 Series",
+      "date": "2026-11-25",
+      "title_cn": "Seeed Studio XIAO nRF54L15 系列的 NFC",
+      "title_ja": "Seeed Studio XIAO nRF54L15 シリーズ向け NFC",
+      "title_es": "NFC para Seeed Studio XIAO nRF54L15 Serie",
+      "title_pt": "NFC para Seeed Studio XIAO nRF54L15 Series"
     },
     {
-      "path": "/jetson/accelerate_llm_inference_mtp",
-      "image": "https://files.seeedstudio.com/wiki/Jetson/Application/jetson-mtp-cover-en.png",
-      "title": "Speed Up llama.cpp on NVIDIA Jetson AGX Orin with MTP",
-      "date": "2026-10-23",
-      "title_cn": "使用 MTP 加速 NVIDIA Jetson AGX Orin 上的 llama.cpp",
-      "title_ja": "NVIDIA Jetson AGX Orin 上の llama.cpp を MTP で高速化",
-      "title_es": "Acelera llama.cpp en NVIDIA Jetson AGX Orin con MTP",
-      "title_pt": "Acelere o llama.cpp no NVIDIA Jetson AGX Orin com MTP"
+      "path": "/respeaker_44mm_wakeword",
+      "image": "https://files.seeedstudio.com/wiki/reSpeaker_44mm/jarvis.jpg",
+      "title": "Edge AI Voice Satellite: KWS & MultiNet NLU with reSpeaker XVF3800 44mm",
+      "date": "2026-11-24",
+      "title_cn": "边缘 AI 语音卫星：使用 reSpeaker XVF3800 44mm 实现 KWS 与 MultiNet NLU",
+      "title_ja": "エッジ AI 音声サテライト: reSpeaker XVF3800 44mm での KWS & MultiNet NLU",
+      "title_es": "Satélite de voz Edge AI: KWS y MultiNet NLU con reSpeaker XVF3800 44mm",
+      "title_pt": "Satélite de voz Edge AI: KWS e MultiNet NLU com reSpeaker XVF3800 44mm"
     }
   ],
   [
     {
-      "path": "/opendisplay_426_mono_kit",
-      "image": "https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp",
-      "title": "Getting Started with OpenDisplay 4.26\" Mono Kit",
-      "date": "2026-10-22",
-      "title_cn": "OpenDisplay 4.26\" Mono Kit 入门指南",
-      "title_ja": "OpenDisplay 4.26\" Mono Kit 入門ガイド",
-      "title_es": "Primeros pasos con OpenDisplay 4.26\" Mono Kit",
-      "title_pt": "Introdução ao OpenDisplay 4.26\" Mono Kit"
+      "path": "/rebot_t701_ht_ros2",
+      "image": "https://raw.githubusercontent.com/Welt-liu/T701_ROS2_SDK/main/assets/docs/rviz_overview.png",
+      "title": "reBot Arm T701 HT ROS 2 SDK",
+      "date": "11/24/2026",
+      "title_cn": "reBot Arm T701 HT ROS 2 SDK",
+      "title_ja": "reBot Arm T701 HT ROS 2 SDK",
+      "title_es": "reBot Arm T701 HT ROS 2 SDK",
+      "title_pt": "reBot Arm T701 HT ROS 2 SDK"
     },
     {
-      "path": "/opendisplay_73_color_kit",
-      "image": "https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp",
-      "title": "Getting Started with OpenDisplay 7.3\" Color Kit",
-      "date": "2026-10-22",
-      "title_cn": "OpenDisplay 7.3\" Color Kit 入门指南",
-      "title_ja": "OpenDisplay 7.3\" Color Kit のはじめかた",
-      "title_es": "Primeros pasos con OpenDisplay 7.3\" Color Kit",
-      "title_pt": "Introdução ao OpenDisplay 7.3\" Color Kit"
+      "path": "/rebot_arm_b601_rs_python_visual_grasping",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/obb.gif",
+      "title": "reBot-RS Multi-Backend Visual Grasping",
+      "date": "2026-11-23",
+      "title_cn": "reBot-RS 多后端视觉抓取",
+      "title_ja": "reBot-RS マルチバックエンド・ビジュアルグラスピング",
+      "title_es": "reBot-RS Multi-Backend Visual Grasping",
+      "title_pt": "reBot-RS Multi-Backend Visual Grasping"
     }
   ],
   [
     {
-      "path": "/recamera_firgate",
+      "path": "/recamera_2002_development_cpp_skill",
       "image": "https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp",
-      "title": "Integrate reCamera into Frigate",
-      "date": "2026-10-18T00:00:00.000Z",
-      "title_cn": "将 reCamera 集成到 Frigate 中",
-      "title_ja": "reCamera を Frigate に統合する",
-      "title_es": "Integrar reCamera en Frigate",
-      "title_pt": "Integrar a reCamera ao Frigate"
+      "title": "Use the Skill to Develop reCamera 2002 Applications",
+      "date": "2026-11-20",
+      "title_cn": "使用 Skill 开发 reCamera 2002 应用",
+      "title_ja": "スキルを使って reCamera 2002 アプリケーションを開発する",
+      "title_es": "Usa la Skill para desarrollar aplicaciones para reCamera 2002",
+      "title_pt": "Usar a Skill para Desenvolver Aplicações na reCamera 2002"
     },
     {
-      "path": "/t1000e_meshcore_contact_sharing_companion_repeat",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/application/t1000e-meshcore-hero.png",
-      "title": "Extend Your MeshCore Network with T1000-E: Contact Sharing and Companion Repeat",
-      "date": "10/16/2026",
-      "title_cn": "使用 T1000-E 扩展 MeshCore 网络：联系人共享与同伴重复中继",
-      "title_ja": "T1000-E で MeshCore ネットワークを拡張する：連絡先共有と Companion リピート",
-      "title_es": "Amplía tu red MeshCore con T1000-E: compartir contactos y repetición con Companion",
-      "title_pt": "Estenda sua rede MeshCore com o T1000-E: Compartilhamento de Contatos e Companion Repeat"
+      "path": "/respeaker_clip_for_agent",
+      "image": "https://files.seeedstudio.com/wiki/reSpeaker_Clip/clip-for-dsh-1.jpg",
+      "title": "Use reSpeaker Clip for Voice Input in DSH",
+      "date": "2026-11-20",
+      "title_cn": "在 DSH 中使用 reSpeaker Clip 进行语音输入",
+      "title_ja": "DSH で音声入力に reSpeaker Clip を使用する",
+      "title_es": "Usar reSpeaker Clip para entrada de voz en DSH",
+      "title_pt": "Usar o reSpeaker Clip para Entrada de Voz no DSH"
     }
   ],
   [
     {
-      "path": "/respeaker_xvf3800_i2s_usb_bridge",
-      "image": "https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/6-ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3.webp",
-      "title": "reSpeaker XVF3800 USB Audio Bridge with XIAO ESP32S3",
-      "date": "2026-10-12",
-      "title_cn": "reSpeaker XVF3800 搭配 XIAO ESP32S3 的 USB 音频桥",
-      "title_ja": "reSpeaker XVF3800 USB オーディオブリッジ with XIAO ESP32S3",
-      "title_es": "Puente de audio USB reSpeaker XVF3800 con XIAO ESP32S3",
-      "title_pt": "Ponte de Áudio USB reSpeaker XVF3800 com XIAO ESP32S3"
+      "path": "/wio_lr2021_dev_kit_flrc_image_transmission_demo",
+      "image": "https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/1-100038329-Wio-LR2021-Dev-Kit.webp",
+      "title": "Wio-LR2021 Dev Kit FLRC Image Transmission Demo",
+      "date": "2026-11-19",
+      "title_cn": "Wio-LR2021 Dev Kit FLRC 图像传输演示",
+      "title_ja": "Wio-LR2021 Dev Kit FLRC 画像伝送デモ",
+      "title_es": "Demo de transmisión de imágenes por FLRC con Wio-LR2021 Dev Kit",
+      "title_pt": "Demo de Transmissão de Imagem via FLRC com Wio-LR2021 Dev Kit"
     },
     {
-      "path": "/solutions/clip-private-transcription",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/clip_private_transcription/panel-transcript-detail-zh-20261009-a9a0f4d1.jpg",
-      "title": "Private On-Premise Transcription for reSpeaker Clip — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "reSpeaker Clip 本地私有化转写方案：选型、部署与实测数据",
-      "title_ja": "reSpeaker Clip ローカル文字起こし：選定・導入・実測データ",
-      "title_es": "Transcripción privada local para reSpeaker Clip — Selección, despliegue y datos medidos",
-      "title_pt": "Transcrição privada local para reSpeaker Clip — seleção, implantação e dados medidos"
+      "path": "/rebot_arm_b601_dm_bimanual",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS_Bimanual/rs_bimanual.webp",
+      "title": "reBot-DM Bimanual Collaboration",
+      "date": "2026-11-19",
+      "title_cn": "reBot-DM双臂协作",
+      "title_ja": "reBot-DM 両腕協調",
+      "title_es": "Colaboración Bimanual reBot-DM",
+      "title_pt": "Colaboração Bimanual reBot-DM"
     }
   ]
 ];

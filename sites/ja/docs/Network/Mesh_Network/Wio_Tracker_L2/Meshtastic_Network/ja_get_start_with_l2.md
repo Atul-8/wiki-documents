@@ -1,17 +1,17 @@
 ---
-description: Wio Tracker L2 シリーズの使用を開始します。デバイスの設置、ファームウェアの書き込み、デバイス接続について案内します。
-title: Meshtastic を使い始める
+description: Wio Tracker L2 シリーズの使用を開始しましょう。デバイスの設置、ファームウェア書き込み、デバイス接続について案内します。
+title: Meshtastic 入門
 keywords:
   - Meshtastic
 image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
 slug: /get_started_with_meshtastic_wio_tracker_l2
-sku: 114993648,114993649,114993653,114993654
+sku: 100029766
 sidebar_position: 1
 last_update:
-  date: 3/13/2026
-  author: Michelle Huang
+  date: 11/26/2026
+  author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-09-24'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l2/
 ---
 
@@ -24,7 +24,7 @@ import TabItem from '@theme/TabItem';
 :::danger note
 デバイスが以下の状態にあるときは、手動で再起動したり電源を切ったりしないでください。そうしないとデバイスが故障する可能性があります。
 
-1. メッセージ送信プロセスが完了していない
+1. メッセージ送信処理が完了していない
 2. 設定中である
 :::
 
@@ -57,11 +57,11 @@ Setting ページに移動し **->** `Reboot/Shutdown` を選択 **->** Bluetoot
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MUIToBaseUI.png" alt="pir" width={900} height="auto" /></p>
 
 :::tip
-Bluetooth アイコンを `long-press` すると、BaseUI 切り替えポップアップが表示されます。
+Bluetooth アイコンを `長押し` すると、BaseUI 切り替えのポップアップが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/LongPress.gif" alt="pir" width={250} height="auto" /></p>
 
-Bluetooth アイコンをクリックするだけの場合は Bluetooth モードに入ります。その場合は、画面に表示されている Bluetooth アイコンを長押しすると、デバイスは自動的に再起動して MUI に戻ります。
+Bluetooth アイコンをクリックするだけの場合は、Bluetooth モードに入ります。その場合は、画面に表示されている Bluetooth アイコンを長押しすると、デバイスは自動的に再起動して MUI に戻ります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GoBackMUI.gif" alt="pir" width={250} height="auto" /></p>
 
@@ -148,7 +148,7 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 ### LoRa の設定
 
-メッシュ上で通信を開始するには、リージョンを設定する必要があります。この設定はデバイスが使用する周波数帯域を制御し、あなたの地域に合わせて設定する必要があります。
+メッシュネットワークで通信を開始するには、リージョンを設定する必要があります。この設定はデバイスが使用する周波数帯を制御し、あなたの地域に合わせて設定する必要があります。
 
 **リージョン一覧**
 
@@ -161,20 +161,20 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 より包括的な一覧については、[LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/) を参照してください。
 
 :::info
-**EU_868** は、1 時間あたり 10% のデューティサイクル制限を順守する必要があり、ローリング 1 時間ベースで毎分計算されます。この制限に達すると、再び許可されるまでデバイスは送信を停止します。
+**EU_868** は、1 時間あたり 10% のデューティサイクル制限を順守する必要があり、1 時間のローリングウィンドウに対して毎分計算されます。この制限に達すると、再び許可されるまでデバイスは送信を停止します。
 :::
 
 <Tabs>
 
-<TabItem value="7" label="MUI で設定する">
+<TabItem value="7" label="MUI で設定">
 
-`Setting` ページに移動し、`LeoR Region` をクリックすると、デバイスが自動的に再起動します。
+`Setting` ページに移動し、`LeoR Region` をクリックすると、デバイスは自動的に再起動します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/LoRaSetting.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="8" label="BaseUI で設定する">
+<TabItem value="8" label="BaseUI で設定">
 
 `LoRa Info` ページに移動し、`Region` をクリックしてリージョンを選択し、`OK` をクリックします。
 
@@ -182,7 +182,7 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 </TabItem>
 
-<TabItem value="9" label="スマートフォンで設定する">
+<TabItem value="9" label="スマートフォンで設定">
 
 <Tabs>
 <TabItem value="ios" label="IOS App">
@@ -212,7 +212,7 @@ MUI を使用する場合は、スマートフォンとペアリングする前�
 
 **ステップ1. GPS を有効にする**
 
-位置情報を取得するには GPS を有効にする必要があります。これは、`position アイコンを長押し` することでデバイス上で直接設定できます。 
+位置情報を取得するには GPS を有効にする必要があります。これはデバイス上で `位置アイコンを長押し` することで直接設定できます。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
@@ -228,7 +228,7 @@ SD カードをフォーマットし、マップをインストールする必�
 
 **ステップ4. マップを表示する**
 
-マップの読み込みが完了するまで待ちます。Wi-Fi に正常に接続し、位置情報を取得すると、デバイスにオフラインマップが表示されます。
+マップが読み込まれるまで待ちます。Wi-Fi に正常に接続し、位置情報を取得すると、デバイスにオフラインマップが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={450} height="auto" /></p>
 
@@ -238,7 +238,7 @@ SD カードをフォーマットし、マップをインストールする必�
 
 **ステップ1. GPS を有効にする**
 
-位置情報を取得するには GPS を有効にする必要があります。これは、`position アイコンを長押し` することでデバイス上で直接設定できます。 
+位置情報を取得するには GPS を有効にする必要があります。これはデバイス上で `位置アイコンを長押し` することで直接設定できます。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
@@ -256,7 +256,7 @@ Wifi の名前とパスワードを設定します。これはデバイス上で
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiSetting.png" alt="pir" width={450} height="auto" /></p>
 
-Wifi IP が空で Wifi アイコンがグレーのときは Wifi は無効です。Wifi IP が表示され Wifi アイコンが白いときは Wifi は有効です。 
+Wifi IP が空で Wifi アイコンがグレーのときは Wifi は無効です。Wifi IP が表示され、Wifi アイコンが白いときは Wifi は有効です。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiStatus.png" alt="pir" width={900} height="auto" /></p>
 
@@ -268,7 +268,7 @@ Wifi IP が空で Wifi アイコンがグレーのときは Wifi は無効です
 
 **ステップ3. マップを表示する**
 
-マップの読み込みが完了するまで待ちます。Wi-Fi に正常に接続し、位置情報を取得すると、デバイスにオンラインマップが表示されます。
+マップが読み込まれるまで待ちます。Wi-Fi に正常に接続し、位置情報を取得すると、デバイスにオンラインマップが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={300} height="auto" /></p>
 
@@ -298,13 +298,13 @@ Web サイト上でメッセージを送信し、他のノードと通信した�
     シリアル方式を選択します。デバイスマネージャーを開き、デバイスがどのポートに接続されているかを確認します。ポップアップウィンドウでそのポートを選択します。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteSerialConnection.png" alt="pir" width={1000} height="auto" /></p>
 
-    デバイスがリストに表示されます。クリックして接続します。接続に成功すると、ウェブサイト上でデバイスステータスを直接確認できます。
+    デバイスがリストに表示されます。クリックして接続します。接続に成功すると、ウェブサイト上でデバイスのステータスを直接確認できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteConnectionSuccess.png" alt="pir" width={300} height="auto" /></p>
 
 ### GPS の設定
 
-より最新の位置情報を取得するために、更新間隔とブロードキャスト間隔を調整できます。
+更新間隔とブロードキャスト間隔を調整して、より最新の位置情報を取得できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
@@ -317,7 +317,7 @@ IOS の場合は、`Accurate Location` をオンにしてください。そう�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/SensorConnection.png" alt="pir" width={500} height="auto" /></p>
 
-Grove インターフェースを介してセンサーをデバイスに追加できます。以下のセンサーは、本デバイス上の Grove インターフェースとの互換性が確認されています。
+Grove インターフェースを介してセンサーをデバイスに追加できます。以下のセンサーは、デバイス上の Grove インターフェースとの互換性が確認されています。
 
 <table>
   <tr>
@@ -371,6 +371,10 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 </TabItem>
 </Tabs>
 
+例えば、Grove BME280 環境センサー（温度、湿度、気圧）を Grove インターフェースに接続すると、測定値はデバイスのタッチスクリーンに直接表示されます。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BME280.png" alt="BME280 display effect" width={600} height="auto" /></p>
+
 ### その他の機能
 
 <Tabs>
@@ -393,30 +397,30 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 
 | 操作方法 | 効果 |
 |---|---|
-| メッセージアイコンをクリック | メッセージページへ移動 |
-| ノードアイコンをクリック | ノードページへ移動 |
-| 時計アイコンをクリック | 実時間/稼働時間の切り替え |
-| LoRa アイコンを長押し | LoRa 送信 オフ/オン |
-| 通知アイコンを長押し | 通知 有効/無効 |
-| 通知アイコンをクリック | サウンド/バナー/サウンド & バナーの切り替え |
-| GPS アイコンを長押し | GPS オン/オフ |
-| WiFi アイコンを長押し | WiFi オン/オフ |
-| MQTT アイコンを長押し | MQTT オン/オフ |
-| QR コードアイコンをクリック | デバイスの QR コードを表示 |
+| メッセージアイコンをクリック | メッセージページに移動 |
+| ノードアイコンをクリック | ノードページに移動 |
+| 時計アイコンをクリック | リアルタイム/稼働時間の切り替え |
+| LoRa アイコンを長押し| LoRa 送信のオフ/オン|
+| 通知アイコンを長押し| 通知の有効化/無効化|
+| 通知アイコンをクリック| サウンド/バナー/サウンド & バナーの切り替え|
+| GPS アイコンを長押し| GPS のオン/オフ|
+| WiFi アイコンを長押し| WiFi のオン/オフ|
+| MQTT アイコンを長押し| MQTT のオン/オフ|
+| QR コードアイコンをクリック| デバイスの QR コードを表示 |
 
 </TabItem>
 
 <TabItem value="16" label="ノードページ">
 | 操作方法 | 効果 |
 |---|---|
-| ノードをクリック | 詳細情報を表示 |
-| ノードを長押し | プライベートチャットに入る |
-| ノード位置を表示 | マップ上にノード位置を表示 |
+| ノードをクリック| 詳細情報を表示|
+| ノードを長押し| プライベートチャットに入る|
+| ノードの位置を表示| マップ上にノードの位置を表示|
 
 </TabItem>
 
 <TabItem value="17" label="チャンネルページ">
-チャンネルを長押しして通知を無効/有効にします。チャンネルを選択してクリックするとチャットウィンドウに入ります。
+チャンネルを長押しして通知を無効化/有効化します。チャンネルを選択してクリックするとチャットウィンドウに入ります。
 
 </TabItem>
 
@@ -429,20 +433,20 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 
 | 操作方法 | 効果 |
 |---|---|
-| User Short Name | デバイスの短い名前を変更 |
-| User Long Name | デバイスの長い名前を変更 |
+| User Short Name | デバイスの短い名前を変更|
+| User Long Name | デバイスの長い名前を変更|
 | Screen Pin | デバイス起動用のパスワードを設定 |
 | Configuration Pin | 設定変更用のパスワードを設定 |
-| Region | LoRa の地域を設定 |
+| Region | LoRa の地域を設定|
 | Modem Preset| LoRa プリセットを設定 |
-| Channel | チャンネルを編集 |
+| Channel | チャンネルを編集|
 | Device Role | ロールを設定 |
 | WiFi | WiFi SSID とパスワードを設定 |
-| Screen Timeout| 画面のタイムアウトを設定 |
-| Screen Brightness| 画面の明るさを設定 |
-| Theme| ダーク/ライト背景のテーマを切り替え |
-| Screen Calibration | 画面をキャリブレーション |
-| Language| 表示言語を切り替え |
+| Screen Timeout| 画面のタイムアウトを設定|
+| Screen Brightness| 画面の明るさを設定|
+| Theme| 背景をダークとライトの間で切り替え |
+| Screen Calibration | 画面をキャリブレーション|
+| Language| 表示言語を切り替え|
 | Factory Reset | 設定をデフォルトに復元 |
 | NodeDB Reset | ノードデータを消去 |
 | Clear Chat History | チャット履歴を消去 |
@@ -456,9 +460,9 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 |---|---|
 | Mesh Detector| 検出されたアクティブノードを表示 |
 | Signal Scanner| 選択したノードの RSSI と SNR を表示 |
-| Trace Route| 選択したノードのルーティングパスを表示 |
+| Trace Route| 選択したノードへのルーティングパスを表示 |
 | Statistic | パケットデコード情報を表示 |
-| Packet Log | デバイスログを表示 |
+| Packet Log | デバイスログを表示|
 
 </TabItem>
 </Tabs>
@@ -472,46 +476,46 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 <TabItem value="21" label="ホーム">
 | 操作方法 | 効果 |
 |---|---|
-| "Sleep Screen" を選択 | 一時的にディスプレイをオフにし、ユーザーボタン押下で復帰 |
-| "Send Position" を選択 | メッシュ上のノードに対してデバイス位置を手動で通知（検出を高速化） |
+| 「Sleep Screen」を選択 | 一時的にディスプレイをオフにし、ユーザーボタンの押下で復帰 |
+| 「Send Position」を選択 | メッシュ上のノードに対してデバイスの位置を手動で通知（検出を高速化） |
 
 </TabItem>
 
 <TabItem value="23" label="ノード">
 
-"Node Action" に移動します。
+"Node Action" に移動します
 
 | 操作方法 | 効果 |
 |---|---|
-| "Favorite" を選択 | 選択したノードをお気に入りに設定 |
-| "Trace Route" を選択 | 選択したノードへのトレースルートを実行 |
+| 「Favorite」を選択 | 選択したノードをお気に入りに設定|
+| 「Trace Route」を選択 | 選択したノードへのトレースルートを実行 |
 
 </TabItem>
 
-<TabItem value="24" label="位置情報">
+<TabItem value="24" label="位置">
 | 操作方法 | 効果 |
 |---|---|
-| "GPS Toggle" を選択 | GPS オン/オフ |
-| "GPS Format" を選択 | GPS フォーマットを切り替え |
-| "Compass Headings" を選択 | "N" のヘディングを Dynamic、Fixed、Freeze の間で切り替え |
-| "Compass Calibrate" を選択 | 30 秒間のコンパスキャリブレーションを開始 |
+| 「GPS Toggle」を選択 | GPS のオン/オフ|
+| 「GPS Format」を選択 | GPS フォーマットを切り替え|
+| 「Compass Headings」を選択 | 「N」のダイナミック、固定、フリーズヘディングを切り替え |
+| 「Compass Calibrate」を選択 | 30 秒間のコンパスキャリブレーションを開始 |
 </TabItem>
 
 <TabItem value="25" label="LoRa">
 | 操作方法 | 効果 |
 |---|---|
-| "LoRa Region" を選択 | LoRa 地域を選択 |
-| "Device Role" を選択 | デバイスロールを切り替え |
-| "Radio Preset" を選択 | 利用可能なプリセットから選択 |
+| 「LoRa Region」を選択 | LoRa の地域を選択 |
+| 「Device Role」を選択 | デバイスロールを切り替え |
+| 「Radio Preset」を選択 | 利用可能なプリセットから選択|
 
 </TabItem>
 
 <TabItem value="26" label="システム">
 | 操作方法 | 効果 |
 |---|---|
-| "Notifications" を選択 | ビープ音を有効/無効にする |
-| "Bluetooth Toggle" を選択 | Bluetooth を有効/無効にする |
-| "Reboot/Shutdown" を選択 | デバイスを手動で再起動または電源オフ |
+| 「Notifications」を選択 | ビープ音を有効/無効化|
+| 「Bluetooth Toggle」を選択 | Bluetooth を有効/無効化|
+| 「Reboot/Shutdown」を選択 | デバイスを手動で再起動または電源オフ|
 
 </TabItem>
 
@@ -524,11 +528,11 @@ Grove インターフェースを介してセンサーをデバイスに追加�
 
 ### デバイスが BLE 経由でスマートフォンとペアリングできない
 
-- MUI を使用する場合は、スマートフォンとペアリングする前に、まず Bluetooth ペアリングモードに切り替えてください。そうしないと、スマートフォンがデバイスを認識できません。`Setting` ページに移動し、`Reboot/Shutdown` をクリックしてから、`Bluetooth icon` をクリックします。
+- MUI を使用している場合は、スマートフォンとペアリングする前に、まず Bluetooth ペアリングモードに切り替えてください。そうしないと、スマートフォンがデバイスを認識できません。`Setting` ページに移動し、`Reboot/Shutdown` をクリックしてから、`Bluetooth icon` をクリックします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothModeMUI.png" alt="pir" width={800} height="auto" /></p>
 
-- BaseUI を使用する場合、Wifi を設定して有効にした後は、ネットワーク経由でのみスマートフォンのアプリとデバイスを接続できます。 
+- BaseUI を使用している場合、Wifi を設定して有効にした後は、スマートフォンのアプリとデバイスはネットワーク経由でのみ接続できます。 
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Network%20Connection.png" style={{width:350, height:'auto'}}/></div> 
 
@@ -546,16 +550,28 @@ Wifi IP が空で Wifi アイコンがグレーの場合は Wifi が無効です
 
 **説明**
 
-- デバイスの電源を入れた後、しばらくすると自動的に電源が切れる、または再起動する。
-- シリアルポートログがしばらく動作した後に停止する。
+- デバイスの電源を入れた後、しばらくすると自動的に電源が切れる、または再起動します。
+- シリアルポートログがしばらく動作した後に停止します。
 
  これは、メッセージ送信プロセスが完了していない、設定中であるなど、以下の状態のときにデバイスを手動で強制的に再起動または電源オフしたことが原因の可能性があります。
 
 **トラブルシューティング**
 
-フラッシュ消去を実行し、その後最新のファームウェアを書き込みし直す必要があります。
+フラッシュの消去を実行し、その後最新のファームウェアを書き込みし直す必要があります。
 
-### 工場出荷時設定へのリセット
+### ファームウェアを書き込んだ後に画面が真っ黒のままになる
+
+**説明**
+
+- ファームウェアを書き込んだ後、デバイスが正常に起動せず、画面が真っ黒のままになります。
+
+**トラブルシューティング**
+
+- ステップ 1. デバイスをリセットするために `RST` ボタンを 1 回押します。ほとんどの場合、リセット後に画面が点灯します。
+
+- ステップ 2. それでも画面が点灯しない場合は、まず工場出荷時ファームウェアまたは Meshtastic `2.8.2 beta` を書き込み、その後で必要なファームウェアを書き込み直してください。
+
+### 工場出荷時リセット
 
 デフォルト設定に戻したい場合は、工場出荷時リセットを実行できます。工場出荷時リセットを行う方法は 2 つあります。
 
@@ -573,18 +589,18 @@ Wifi IP が空で Wifi アイコンがグレーの場合は Wifi が無効です
 
 <TabItem value="9" label="スマートフォンで設定">
 
-アプリで `Factory Reset` ボタンをクリックします。デバイスは自動的に工場出荷時の設定で再起動します。
+アプリで `Factory Reset` ボタンをクリックします。デバイスは工場出荷時設定で自動的に再起動します。 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
 
 </TabItem>
 
 </Tabs>
 
-### ダイレクトメッセージ失敗
+### ダイレクトメッセージの失敗
 
 #### NodeDB リセット
 
-NodeDB は、現在のメッシュネットワーク内で検出されたノードに関する情報を保存するローカルデータベースです。特定のノードと通信できない状況に遭遇した場合、そのノードに対して、あなたの NodeDB に古い情報が保存されている可能性があります。その場合は更新する必要があります。
+NodeDB は、現在の Mesh ネットワークで検出されたノードに関する情報を保存するローカルデータベースです。特定のノードと通信できない状況に遭遇した場合、そのノードに対して nodedB に古い情報が保存されている可能性があります。その場合は更新する必要があります。
 
 <Tabs>
 
@@ -612,13 +628,13 @@ NodeDB は、現在のメッシュネットワーク内で検出されたノー�
 
 #### ユーザー情報の交換
 
-各ノードは定期的に自分自身のノード情報を送信し、メッシュ内の他のノードがそれを「見て」「認識」できるようにします。2 つのノードが互いに通信できるようにするには、互いのノード情報を交換する必要があります。リスト上の別のノードとプライベートメッセージの送受信ができない場合は、アプリで手動で情報交換を促すことができます。
+各ノードは自分自身のノード情報を定期的に送信し、Mesh 内の他のノードがそれを「見て」「認識」できるようにします。2 つのノードが互いに通信できるようにするには、互いのノード情報を交換する必要があります。リスト上の別のノードとプライベートメッセージの送受信ができない場合は、アプリで手動で情報交換を促すことができます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
 #### 秘密鍵の再生成
 
-各ノードは公開鍵/秘密鍵のペアを持っています。暗号化されたプライベートメッセージを交換するには、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵だけがそれを復号できます。したがって、2 つのノードは互いの公開鍵を知っていればプライベートに通信できます。あるノードがプライベートメッセージの送信に繰り返し失敗する場合は、そのノードの秘密鍵を再生成してみてください。再生成後は、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにします。
+各ノードは公開鍵/秘密鍵ペアを所有しています。暗号化されたプライベートメッセージを交換するには、送信者は受信者の公開鍵でメッセージを暗号化し、その受信者の秘密鍵だけがそれを復号できます。2 つのノードは互いの公開鍵を知ることで、プライベートに通信できるようになります。あるノードがプライベートメッセージの送信に繰り返し失敗する場合は、そのノードの秘密鍵を再生成してみてください。再生成後は、他のデバイスのノードリストからそのノードを削除し、再接続して新しい公開鍵を取得できるようにします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
@@ -634,11 +650,35 @@ NodeDB は、現在のメッシュネットワーク内で検出されたノー�
 
 - **RSSI** はデバイスとその周囲の環境の両方によって決まります。通常のデバイスは -110 dBm 以上で動作します。RSSI が -115 dBm 未満のデバイスは性能が低いと見なされます。
 
-      最良の信号状態を得るために、干渉が最小限で、開けていて障害物のない場所でデバイスを使用してください。
+      最良の信号効果を得るために、干渉が最小限で開けた障害物のない場所でデバイスを使用してください。
 
-## 参考資料
+### バッテリーマッピング
 
-- [消費電力計算](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%202026-11-03.xlsx)
+```bash
+#define OCV_ARRAY 4180, 4040, 3864, 3800, 3745, 3710, 3687, 3663, 3623, 3482, 3300 
+```
+
+### 他のノード上で自分の位置がずれて表示されるのはなぜですか？
+
+これは想定された動作であり、GPS やハードウェアの故障ではありません。各チャンネルには **Position precision** 設定があり、デフォルトは **13 bits** です。これにより、ブロードキャストされる位置はすべて約 ±2.9 km のグリッドに丸められます（共有チャンネル向けのプライバシー保護のデフォルト）。一方、自分のデバイスは Bluetooth 経由でフル精度の測位結果を表示するため、自分の位置は正確に見えますが、他のノードからはずれて見えます。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
+
+フル精度で送信するには、**すべての** デバイスで有効にします：
+
+1. Meshtastic アプリで **Channels** を開き、自分のチャンネルをタップします。
+2. **Precise location** をオンにします（精度を 32 = フル に設定）。
+3. 各デバイスで繰り返します — 設定は送信側に対して有効になります。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
+
+CLI の代替手段：`meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+
+**注意（ファームウェア 2.8+）:** 公開チャンネル（キーなし、デフォルトキー、または 1 バイトキー）は 15 bits（約 729 m）に制限されます。フル精度には、**ランダムキーを使用したプライベートチャンネル** を使用してください。
+
+## リソース
+
+- [消費電力計算](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx)
 
 ## 技術サポート & 製品ディスカッション
 
